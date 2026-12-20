@@ -131,8 +131,19 @@ export async function fetchLyceesNear(lat, lon, radiusKm) {
     offset += pageSize;
   }
 
+  // L'Annuaire de l'éducation peut renvoyer deux fois le même établissement
+  // (même identifiant) : on ne garde que la première occurrence pour que la
+  // liste et le compteur restent justes et que les clés React soient uniques.
+  const seen = new Set();
   return all
     .filter((item) => item.position?.lat != null && item.position?.lon != null)
+    .filter((item) => {
+      const id = item.identifiant_de_l_etablissement;
+      if (!id) return true;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
     .map((item) => ({
       ...item,
       distance: distanceKm(lat, lon, item.position.lat, item.position.lon),
