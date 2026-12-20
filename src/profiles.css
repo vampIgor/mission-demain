@@ -1,0 +1,343 @@
+/* ---------- Choix du profil et puce de profil ---------- */
+
+.picker {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker .topbar-inner {
+  justify-content: space-between;
+}
+
+.picker-top-note {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.picker-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 44px 0 64px;
+}
+
+.picker-card {
+  width: min(700px, 100%);
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px 42px;
+}
+
+.picker-card h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin: 12px 0 12px;
+}
+
+.picker-lead {
+  color: var(--ink-soft);
+  max-width: 54ch;
+}
+
+.picker-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.picker-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.picker-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 16px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.picker-item:hover,
+.picker-item:focus-visible {
+  border-color: var(--coral);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.picker-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #fdf8ef;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.picker-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-item-main strong {
+  display: block;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-item-main small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-item-go {
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+.picker-delete {
+  flex-shrink: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-faint);
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.picker-delete:hover,
+.picker-delete:focus-visible {
+  color: var(--coral-dark);
+  background: #fbe9dd;
+  border-color: #f3cdb9;
+}
+
+.picker-confirm {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.picker-confirm button {
+  flex: 1;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid var(--line);
+  background: #fff;
+}
+
+.picker-confirm-yes {
+  color: #fff;
+  background: var(--coral-dark);
+  border-color: var(--coral-dark);
+}
+
+.picker-confirm-no:hover,
+.picker-confirm-no:focus-visible {
+  border-color: var(--ink-soft);
+}
+
+.picker-form {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
+}
+
+.picker-form-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.picker-form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.picker-form-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.picker-form-row input:focus-visible {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(232, 102, 74, 0.18);
+}
+
+.picker-form-row .btn {
+  flex-shrink: 0;
+}
+
+.picker-form-row .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.picker-hint {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.picker-hint.error {
+  color: var(--coral-dark);
+  font-weight: 600;
+}
+
+/* Puce de profil dans la barre du haut */
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  max-width: 180px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.profile-chip:hover,
+.profile-chip:focus-visible {
+  border-color: var(--coral);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.profile-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #fdf8ef;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.profile-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .profile-chip {
+    padding: 4px;
+  }
+
+  .profile-chip-name {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .picker-top-note {
+    display: none;
+  }
+
+  .picker-main {
+    padding: 22px 0 40px;
+  }
+
+  .picker-card {
+    padding: 26px 20px;
+  }
+
+  .picker-item {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .picker-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .picker-form-row {
+    flex-direction: column;
+  }
+
+  .picker-form-row .btn {
+    justify-content: center;
+  }
+}
+
+/* Sur téléphone, la barre du haut doit garder la puce de profil visible :
+   on masque le nom de la marque et on resserre la navigation. */
+@media (max-width: 600px) {
+  .topbar .brand-name {
+    display: none;
+  }
+
+  .topbar .brand {
+    flex-shrink: 0;
+  }
+
+  .topbar .topbar-inner {
+    gap: 4px;
+  }
+
+  .topbar .nav-link {
+    padding: 6px 5px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .topbar .nav-link svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .topbar .profile-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+}
