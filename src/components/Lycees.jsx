@@ -211,7 +211,7 @@ export default function Lycees({
     event?.preventDefault();
     if (!address.trim()) {
       setStatus('error');
-      setError('ADRESSE_COURTE');
+      setError(ERROR_MESSAGES.ADRESSE_COURTE);
       return;
     }
     setStatus('loading');
