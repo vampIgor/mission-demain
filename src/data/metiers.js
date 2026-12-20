@@ -409,7 +409,7 @@ export function metierLinks(job) {
   return [
     {
       label: 'Fiche métier sur Onisep',
-      url: `https://www.onisep.fr/recherche?context=metier&q=${encodeURIComponent(metierSearchName(job))}`,
+      url: `https://www.onisep.fr/recherche?context=metier&text=${encodeURIComponent(metierSearchName(job))}`,
     },
     {
       label: 'Les formations après la 3ème',
