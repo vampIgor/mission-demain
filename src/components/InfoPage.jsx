@@ -143,6 +143,18 @@ function CreditsContent() {
           une erreur, vérifie sur Onisep ou auprès du lycée. Tu peux aussi le dire à la personne
           qui t’a fait découvrir Mission Demain : ton professeur principal ou le psy-EN de ton lycée.
         </p>
+        <p>
+          Tu as trouvé un problème sur le site ou tu as une idée d’amélioration ? Le projet est
+          ouvert sur GitHub : tu peux le signaler directement dans son espace de suivi.
+        </p>
+        <div className="legal-links">
+          <ExternalTextLink href="https://github.com/vampIgor/mission-demain">
+            Le projet sur GitHub
+          </ExternalTextLink>
+          <ExternalTextLink href="https://github.com/vampIgor/mission-demain/issues/new">
+            Signaler un problème ou proposer une idée
+          </ExternalTextLink>
+        </div>
       </article>
     </div>
   );

@@ -1100,7 +1100,11 @@
   margin-top: 2px;
 }
 
-.footer-links button {
+.footer-links button,
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 0;
   border: 0;
   background: none;
@@ -1113,7 +1117,9 @@
 }
 
 .footer-links button:hover,
-.footer-links button:focus-visible {
+.footer-links button:focus-visible,
+.footer-links a:hover,
+.footer-links a:focus-visible {
   color: #fff;
 }
 
