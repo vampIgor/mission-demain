@@ -252,7 +252,7 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
               <div className="help-links">
                 <a
                   className="text-link"
-                  href="https://www.onisep.fr/formation/apres-la-classe-de-3eme"
+                  href="https://www.onisep.fr/formation"
                   target="_blank"
                   rel="noreferrer"
                 >
