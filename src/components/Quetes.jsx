@@ -56,12 +56,20 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
   const [result, setResult] = useState(null);
   const [openJob, setOpenJob] = useState(null);
   const timers = useRef([]);
+  const resultRef = useRef(null);
 
   useEffect(() => {
     return () => {
       timers.current.forEach((timer) => clearTimeout(timer));
     };
   }, []);
+
+  // Après le lancer, on amène la mission et le métier surprise à l'écran.
+  useEffect(() => {
+    if (!result || !resultRef.current) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    resultRef.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, [result]);
 
   const roll = () => {
     if (rolling) return;
@@ -226,7 +234,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
           </div>
 
           {mission && (
-            <div className="dice-result">
+            <div className="dice-result" ref={resultRef}>
               <div className="mission-card">
                 <div className="mission-head">
                   <span className="mission-emoji" aria-hidden="true">
