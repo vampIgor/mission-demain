@@ -83,7 +83,7 @@ function CreditsContent() {
           <ExternalTextLink href="https://www.onisep.fr/metiers">
             Les métiers sur Onisep
           </ExternalTextLink>
-          <ExternalTextLink href="https://www.onisep.fr/formation/apres-la-classe-de-3eme">
+          <ExternalTextLink href="https://www.onisep.fr/formation">
             Les formations après la 3ème sur Onisep
           </ExternalTextLink>
         </div>

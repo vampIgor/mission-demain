@@ -413,7 +413,7 @@ export function metierLinks(job) {
     },
     {
       label: 'Les formations après la 3ème',
-      url: 'https://www.onisep.fr/formation/apres-la-classe-de-3eme',
+      url: 'https://www.onisep.fr/formation',
     },
   ];
 }
