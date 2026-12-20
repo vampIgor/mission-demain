@@ -1,0 +1,318 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  BriefcaseBusiness,
+  Compass,
+  GraduationCap,
+  Heart,
+  ListChecks,
+  MapPin,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
+import Home from './Home.jsx';
+import Quiz from './Quiz.jsx';
+import Profil from './Profil.jsx';
+import Lycees from './Lycees.jsx';
+import Quetes from './Quetes.jsx';
+import Metiers from './Metiers.jsx';
+import Resultats from './Resultats.jsx';
+import QuestDock from './QuestDock.jsx';
+import InfoPage from './InfoPage.jsx';
+import SiteFooter from './SiteFooter.jsx';
+import { computeProfile, emptyAnswers, isQuizComplete } from '../lib/orientation.js';
+import { addToList, levelInfo, toggleInList, xpTotal } from '../lib/game.js';
+import { compactLycee } from '../lib/lycees.js';
+import {
+  loadSavedLycees,
+  profileInitial,
+  saveSavedLycees,
+} from '../lib/profiles.js';
+
+export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
+  const [view, setView] = useState('accueil');
+  const [answers, setAnswers] = useState(profile.answers);
+  const [game, setGame] = useState(profile.game);
+  const [savedLycees, setSavedLycees] = useState(() => loadSavedLycees(profile.id));
+  const savedLyceesRef = useRef(savedLycees);
+  const [toast, setToast] = useState(null);
+
+  const complete = useMemo(() => isQuizComplete(answers), [answers]);
+  const profileResult = useMemo(() => (complete ? computeProfile(answers) : null), [answers, complete]);
+  const xp = useMemo(() => xpTotal(game), [game]);
+  const level = useMemo(() => levelInfo(xp), [xp]);
+
+  const prevXp = useRef(xp);
+  const prevLevel = useRef(level.index);
+  const toastTimer = useRef(null);
+  const savedAnswers = useRef(profile.answers);
+  const savedGame = useRef(profile.game);
+
+  // Chaque profil garde ses propres réponses et sa propre progression.
+  // On ne réécrit que si elles ont vraiment changé (pas au simple montage).
+  useEffect(() => {
+    if (savedAnswers.current === answers) return;
+    savedAnswers.current = answers;
+    onUpdate(profile.id, { answers });
+  }, [answers, onUpdate, profile.id]);
+
+  useEffect(() => {
+    if (savedGame.current === game) return;
+    savedGame.current = game;
+    onUpdate(profile.id, { game });
+  }, [game, onUpdate, profile.id]);
+
+  useEffect(() => {
+    const gained = xp - prevXp.current;
+    const leveledUp = level.index > prevLevel.current;
+    prevXp.current = xp;
+    prevLevel.current = level.index;
+    if (gained <= 0 && !leveledUp) return undefined;
+    const text = leveledUp
+      ? `Niveau ${level.index + 1} : ${level.name} ${level.emoji}`
+      : gained > 0
+        ? `+${gained} XP`
+        : '';
+    if (!text) return undefined;
+    setToast({ id: Date.now(), text, leveledUp });
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 2200);
+    return () => clearTimeout(toastTimer.current);
+  }, [xp, level]);
+
+  // Dernier écran principal : le bouton « Retour » des pages Crédits et Données
+  // personnelles ramène là où on était.
+  const lastMainView = useRef('accueil');
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [view]);
+
+  useEffect(() => {
+    if (view !== 'credits' && view !== 'donnees') lastMainView.current = view;
+  }, [view]);
+
+  const goTo = (next, anchor) => {
+    const scrollToDice = () =>
+      document.querySelector('.dice-band')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Déjà sur les quêtes : on descend directement au dé.
+    if (next === view && next === 'quetes') {
+      scrollToDice();
+      return;
+    }
+    setView(next);
+    if (next === 'quetes' && anchor === 'dice') {
+      setTimeout(scrollToDice, 120);
+    }
+  };
+
+  const openProfil = () => setView(complete ? 'profil' : 'quiz');
+
+  const retake = () => {
+    setAnswers(emptyAnswers());
+    setView('quiz');
+  };
+
+  const markQuizDone = () => {
+    setGame((current) => (current.quizDone ? current : { ...current, quizDone: true }));
+    setView('profil');
+  };
+
+  const toggleMetier = (id) => setGame((current) => toggleInList(current, 'metiers', id));
+  const togglePack = (id) => setGame((current) => toggleInList(current, 'packs', id));
+  const markSearch = () => setGame((current) => (current.searchDone ? current : { ...current, searchDone: true }));
+  const markOnisep = (id) => setGame((current) => addToList(current, 'onisep', id));
+  const completeMission = (id) => setGame((current) => addToList(current, 'missions', id));
+  const markJeu = (id) => setGame((current) => addToList(current, 'jeux', id));
+
+  // On garde aussi le détail des lycées pour la page « Mes résultats ».
+  // La ref évite de perdre un clic quand deux lycées sont gardés coup sur coup.
+  const updateSavedLycees = useCallback(
+    (updater) => {
+      const next = updater(savedLyceesRef.current);
+      savedLyceesRef.current = next;
+      setSavedLycees(next);
+      saveSavedLycees(profile.id, next);
+    },
+    [profile.id]
+  );
+
+  const toggleLycee = (lycee) => {
+    const id = lycee.identifiant_de_l_etablissement;
+    updateSavedLycees((list) =>
+      list.some((item) => item.id === id)
+        ? list.filter((item) => item.id !== id)
+        : [...list, compactLycee(lycee)]
+    );
+    setGame((current) => toggleInList(current, 'lycees', id));
+  };
+
+  const removeLycee = (id) => {
+    updateSavedLycees((list) => list.filter((item) => item.id !== id));
+    setGame((current) =>
+      (current.lycees || []).includes(id)
+        ? { ...current, lycees: current.lycees.filter((item) => item !== id) }
+        : current
+    );
+  };
+
+  const navItems = [
+    { id: 'accueil', label: 'Accueil', icon: Compass, action: () => goTo('accueil') },
+    { id: 'profil', label: 'Mon profil', icon: Heart, action: openProfil },
+    { id: 'metiers', label: 'Métiers', icon: BriefcaseBusiness, action: () => goTo('metiers') },
+    { id: 'lycees', label: 'Lycées', icon: MapPin, action: () => goTo('lycees') },
+    { id: 'resultats', label: 'Résultats', icon: ListChecks, action: () => goTo('resultats') },
+  ];
+  const activeNav =
+    view === 'quiz' ? 'profil' : view === 'credits' || view === 'donnees' ? null : view;
+
+  return (
+    <div className="app has-dock">
+      <div className="top-sticky">
+        <header className="topbar">
+          <div className="container topbar-inner">
+            <button className="brand" onClick={() => goTo('accueil')} aria-label="Mission Demain, retour à l’accueil">
+              <span className="brand-mark">
+                <GraduationCap size={20} strokeWidth={2.2} />
+              </span>
+              <span className="brand-name">
+                Mission <span>Demain</span>
+              </span>
+            </button>
+
+            <nav className="nav" aria-label="Navigation principale">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    className={`nav-link ${activeNav === item.id ? 'active' : ''}`}
+                    onClick={item.action}
+                    aria-current={activeNav === item.id ? 'page' : undefined}
+                  >
+                    <Icon size={17} strokeWidth={2.1} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <button
+              className="profile-chip"
+              onClick={onSwitchProfile}
+              aria-label={`Profil de ${profile.name}. Changer de profil.`}
+              title="Changer de profil"
+            >
+              <span className="profile-avatar" aria-hidden="true">
+                {profileInitial(profile.name)}
+              </span>
+              <span className="profile-chip-name">{profile.name}</span>
+            </button>
+          </div>
+        </header>
+
+        <QuestDock game={game} view={view} onNavigate={goTo} />
+      </div>
+
+      <main>
+        {view === 'accueil' && (
+          <Home
+            profile={profileResult}
+            complete={complete}
+            game={game}
+            xp={xp}
+            level={level}
+            goTo={goTo}
+            openProfil={openProfil}
+            openDice={() => goTo('quetes', 'dice')}
+          />
+        )}
+
+        {view === 'quiz' && (
+          <Quiz
+            answers={answers}
+            setAnswers={setAnswers}
+            onExit={() => goTo('accueil')}
+            onFinish={markQuizDone}
+          />
+        )}
+
+        {view === 'profil' && (
+          <Profil
+            profile={profileResult}
+            answers={answers}
+            game={game}
+            onToggleMetier={toggleMetier}
+            onTogglePack={togglePack}
+            onRetake={retake}
+            onGoQuiz={() => setView('quiz')}
+            onGoLycees={() => setView('lycees')}
+            onGoMetiers={() => goTo('metiers')}
+          />
+        )}
+
+        {view === 'metiers' && (
+          <Metiers
+            profile={profileResult}
+            game={game}
+            onToggleMetier={toggleMetier}
+            onPlayed={markJeu}
+            onGoQuiz={() => setView('quiz')}
+          />
+        )}
+
+        {view === 'lycees' && (
+          <Lycees
+            profile={profileResult}
+            game={game}
+            profileId={profile.id}
+            onGoQuiz={() => setView('quiz')}
+            onSearchDone={markSearch}
+            onToggleLycee={toggleLycee}
+            onOpenOnisep={markOnisep}
+          />
+        )}
+
+        {view === 'resultats' && (
+          <Resultats
+            profile={profileResult}
+            game={game}
+            savedLycees={savedLycees}
+            onGoQuiz={() => setView('quiz')}
+            onGoProfil={() => goTo('profil')}
+            onGoMetiers={() => goTo('metiers')}
+            onGoLycees={() => goTo('lycees')}
+            onToggleMetier={toggleMetier}
+            onTogglePack={togglePack}
+            onRemoveLycee={removeLycee}
+          />
+        )}
+
+        {view === 'quetes' && (
+          <Quetes
+            game={game}
+            onCompleteMission={completeMission}
+            onNavigate={goTo}
+            onToggleMetier={toggleMetier}
+          />
+        )}
+
+        {(view === 'credits' || view === 'donnees') && (
+          <InfoPage
+            page={view}
+            onBack={() => goTo(lastMainView.current)}
+            backLabel="Retour à l’application"
+          />
+        )}
+      </main>
+
+      {toast && (
+        <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''}`} key={toast.id} role="status" aria-live="polite">
+          {toast.leveledUp ? <Trophy size={18} /> : <Sparkles size={18} />}
+          {toast.text}
+        </div>
+      )}
+
+      <SiteFooter onOpenInfo={(page) => goTo(page)} />
+    </div>
+  );
+}
