@@ -215,7 +215,7 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
         {toast && (
           <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''}`} key={toast.id} role="status" aria-live="polite">
             {toast.leveledUp ? <Trophy size={18} /> : <Sparkles size={18} />}
-            {toast.text}
+            <span className="xp-toast-text">{toast.text}</span>
           </div>
         )}
       </div>

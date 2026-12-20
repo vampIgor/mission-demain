@@ -975,13 +975,19 @@
     padding-bottom: 98px;
   }
 
-  /* Le message d'XP s'affiche sous la barre du haut, pour ne pas masquer les boutons en bas de l'écran. */
+  /* Le message d'XP s'affiche dans la barre du haut, entre le logo et l'avatar :
+     il ne recouvre ni le contenu ni les boutons de la page. */
   .has-dock .xp-toast {
     position: absolute;
-    top: calc(100% + 10px);
-    left: 16px;
-    right: 16px;
+    top: 14px;
+    left: 60px;
+    right: 60px;
     bottom: auto;
+    width: fit-content;
+    max-width: calc(100% - 120px);
+    margin: 0 auto;
+    padding: 9px 16px;
+    font-size: 0.86rem;
     justify-content: center;
   }
 
@@ -1105,6 +1111,11 @@
 @media (max-width: 380px) {
   .qd-level-text {
     display: none;
+  }
+
+  .has-dock .xp-toast {
+    padding: 8px 12px;
+    font-size: 0.78rem;
   }
 
   .game-options.two {
