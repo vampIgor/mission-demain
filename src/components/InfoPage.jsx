@@ -71,12 +71,12 @@ function CreditsContent() {
           <h2>Les métiers et les formations</h2>
         </div>
         <p>
-          Les fiches métiers, les filières et le quiz sont écrits par Cap 2de. Les salaires sont des
+          Les fiches métiers, les filières et le quiz sont écrits par Mission Demain. Les salaires sont des
           ordres de grandeur bruts mensuels pour une personne qui débute. Ils changent selon la
           région, l’entreprise et l’expérience.
         </p>
         <p>
-          Pour les informations officielles, Cap 2de renvoie vers l’Onisep, l’office public
+          Pour les informations officielles, Mission Demain renvoie vers l’Onisep, l’office public
           d’information sur les enseignements et les professions.
         </p>
         <div className="legal-links">
@@ -98,7 +98,7 @@ function CreditsContent() {
         </div>
         <p>
           Les questions du test, les profils, les descriptions des filières et les textes d’aide
-          sont rédigés pour Cap 2de. Les résultats sont des pistes pour réfléchir, pas un avis
+          sont rédigés pour Mission Demain. Les résultats sont des pistes pour réfléchir, pas un avis
           d’orientation officiel.
         </p>
       </article>
@@ -110,7 +110,7 @@ function CreditsContent() {
           </span>
           <h2>Les outils techniques</h2>
         </div>
-        <p>Cap 2de n’a pas de serveur : tout fonctionne dans ton navigateur.</p>
+        <p>Mission Demain n’a pas de serveur : tout fonctionne dans ton navigateur. Le code du site est publié sous licence MIT.</p>
         <ul className="legal-list">
           <li>
             <strong>React</strong>
@@ -141,7 +141,7 @@ function CreditsContent() {
         <p>
           Les informations changent vite : ouvertures de sections, adresses, salaires. Si tu vois
           une erreur, vérifie sur Onisep ou auprès du lycée. Tu peux aussi le dire à la personne
-          qui t’a fait découvrir Cap 2de : ton professeur principal ou le psy-EN de ton lycée.
+          qui t’a fait découvrir Mission Demain : ton professeur principal ou le psy-EN de ton lycée.
         </p>
       </article>
     </div>
@@ -151,7 +151,7 @@ function CreditsContent() {
 function DonneesContent() {
   return (
     <div className="legal-cards">
-      <ul className="legal-badges" aria-label="Les engagements de Cap 2de">
+      <ul className="legal-badges" aria-label="Les engagements de Mission Demain">
         <li>
           <Check size={15} /> Pas de compte
         </li>
@@ -162,7 +162,7 @@ function DonneesContent() {
           <Check size={15} /> Pas de publicité
         </li>
         <li>
-          <Check size={15} /> Pas de serveur Cap 2de
+          <Check size={15} /> Pas de serveur Mission Demain
         </li>
       </ul>
 
@@ -174,7 +174,7 @@ function DonneesContent() {
           <h2>Ce qui est gardé sur ton appareil</h2>
         </div>
         <p>
-          Cap 2de enregistre tes informations dans le stockage local de ton navigateur (appelé
+          Mission Demain enregistre tes informations dans le stockage local de ton navigateur (appelé
           « localStorage »). Elles ne quittent pas ton appareil, et chaque profil a son propre
           espace.
         </p>
@@ -216,7 +216,7 @@ function DonneesContent() {
         </div>
         <ul className="legal-list">
           <li>
-            <strong>Rien n’est envoyé à Cap 2de</strong>
+            <strong>Rien n’est envoyé à Mission Demain</strong>
             <span>Le site n’a pas de serveur et ne reçoit aucune donnée.</span>
           </li>
           <li>
@@ -296,7 +296,7 @@ function DonneesContent() {
           </li>
         </ul>
         <p className="legal-note">
-          Supprimer un profil ne se défait pas : Cap 2de n’en garde aucune copie.
+          Supprimer un profil ne se défait pas : Mission Demain n’en garde aucune copie.
         </p>
       </article>
 
@@ -309,12 +309,12 @@ function DonneesContent() {
         </div>
         <p>
           La loi sur la protection des données (RGPD) te donne le droit de voir tes informations,
-          de les corriger et de les effacer. Comme tout reste dans ton navigateur et que Cap 2de ne
+          de les corriger et de les effacer. Comme tout reste dans ton navigateur et que Mission Demain ne
           collecte rien sur un serveur, tu peux le faire toi-même : regarde tes informations dans
           l’onglet « Résultats » et efface-les en supprimant ton profil.
         </p>
         <p>
-          Aucune information n’est vendue ni transmise à des partenaires. Si Cap 2de t’est proposé
+          Aucune information n’est vendue ni transmise à des partenaires. Si Mission Demain t’est proposé
           par ton établissement, son délégué à la protection des données peut répondre à tes
           questions.
         </p>
@@ -336,13 +336,13 @@ export default function InfoPage({ page, onBack, backLabel = 'Retour' }) {
         )}
         <span className="eyebrow">
           {credits ? <Sparkles size={14} /> : <ShieldCheck size={14} />}
-          {credits ? 'À propos de Cap 2de' : 'Ta vie privée'}
+          {credits ? 'À propos de Mission Demain' : 'Ta vie privée'}
         </span>
         <h1>{credits ? 'Crédits' : 'Données personnelles'}</h1>
         <p className="legal-lead">
           {credits
-            ? 'Cap 2de est un outil gratuit d’aide à l’orientation après la 3ème. Voici d’où viennent les informations et les outils qui le font fonctionner.'
-            : 'Cap 2de fonctionne sans compte et sans serveur. Ce que tu écris reste dans ton navigateur, sur cet appareil, et rien n’est envoyé à Cap 2de.'}
+            ? 'Mission Demain est un outil gratuit d’aide à l’orientation après la 3ème. Voici d’où viennent les informations et les outils qui le font fonctionner.'
+            : 'Mission Demain fonctionne sans compte et sans serveur. Ce que tu écris reste dans ton navigateur, sur cet appareil, et rien n’est envoyé à Mission Demain.'}
         </p>
         <p className="legal-updated">Dernière mise à jour : {UPDATED}</p>
         {credits ? <CreditsContent /> : <DonneesContent />}

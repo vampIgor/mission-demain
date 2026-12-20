@@ -170,12 +170,12 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
       <div className="top-sticky">
         <header className="topbar">
           <div className="container topbar-inner">
-            <button className="brand" onClick={() => goTo('accueil')} aria-label="Cap 2de, retour à l’accueil">
+            <button className="brand" onClick={() => goTo('accueil')} aria-label="Mission Demain, retour à l’accueil">
               <span className="brand-mark">
                 <GraduationCap size={20} strokeWidth={2.2} />
               </span>
               <span className="brand-name">
-                Cap<span>2de</span>
+                Mission <span>Demain</span>
               </span>
             </button>
 

@@ -341,3 +341,30 @@
     font-size: 0.85rem;
   }
 }
+
+/* Entre 681 et 860 px, le nom « Mission Demain » et la navigation avec icônes
+   ne tiennent pas ensemble dans la barre du haut : on masque les icônes et on
+   resserre la barre pour éviter un défilement horizontal. */
+@media (min-width: 681px) and (max-width: 860px) {
+  .topbar-inner {
+    gap: 10px;
+  }
+
+  .topbar .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .topbar .nav {
+    gap: 2px;
+  }
+
+  .topbar .nav-link {
+    padding: 7px 7px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .topbar .nav-link svg {
+    display: none;
+  }
+}

@@ -55,13 +55,13 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
               type="button"
               className="brand"
               onClick={() => setInfo(null)}
-              aria-label="Cap 2de, retour à l’accueil"
+              aria-label="Mission Demain, retour à l’accueil"
             >
               <span className="brand-mark">
                 <GraduationCap size={20} strokeWidth={2.2} />
               </span>
               <span className="brand-name">
-                Cap<span>2de</span>
+                Mission <span>Demain</span>
               </span>
             </button>
             <span className="picker-top-note">Tes réponses restent sur cet appareil</span>
@@ -84,7 +84,7 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
               <GraduationCap size={20} strokeWidth={2.2} />
             </span>
             <span className="brand-name">
-              Cap<span>2de</span>
+              Mission <span>Demain</span>
             </span>
           </div>
           <span className="picker-top-note">Tes réponses restent sur cet appareil</span>

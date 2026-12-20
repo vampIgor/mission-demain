@@ -130,6 +130,7 @@ ul {
   font-weight: 700;
   font-size: 1.4rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-name span {

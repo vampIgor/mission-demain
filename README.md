@@ -2,8 +2,6 @@
 
 **L’orientation après la 3e, sans stress et sans compte.** Un quiz pour mieux se connaître, des pistes de métiers et de filières, les lycées près de chez soi, et une couche ludique (quêtes, XP, badges, dé) pour avancer.
 
-> Dans l’application, le nom affiché est encore **Cap 2de**. Le dépôt s’appelle **Mission Demain** pour couvrir toute la période : 3e, 2de, 1re, terminale.
-
 ## À quoi ça sert ?
 
 Un élève de 3e doit choisir sa voie : lycée général, technologique ou professionnel, avec ou sans internat, près ou loin de chez lui. Le site l’aide à y voir plus clair en trois étapes :
@@ -110,4 +108,4 @@ La page **Données personnelles** de l’application détaille tout cela.
 
 ## Licence
 
-Aucune licence n’est définie pour l’instant.
+Le code de Mission Demain est publié sous la [licence MIT](LICENSE).

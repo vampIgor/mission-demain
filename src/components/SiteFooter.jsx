@@ -10,7 +10,7 @@ export default function SiteFooter({ onOpenInfo }) {
             <GraduationCap size={16} strokeWidth={2.2} />
           </span>
           <div>
-            <strong>Cap 2de</strong>
+            <strong>Mission Demain</strong>
             <p>Ton orientation après la 3ème, sans stress.</p>
           </div>
         </div>
@@ -21,7 +21,7 @@ export default function SiteFooter({ onOpenInfo }) {
             grandeur indicatifs, à préciser sur Onisep.
           </p>
           <p>
-            Cap 2de donne des pistes, pas des réponses toutes faites. Pour aller plus loin,
+            Mission Demain donne des pistes, pas des réponses toutes faites. Pour aller plus loin,
             parle-en à ton professeur principal, au psy-EN ou au CIO de ton secteur.
           </p>
           {onOpenInfo && (
