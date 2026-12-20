@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-react';
+import { Github, GraduationCap } from 'lucide-react';
 
 // Pied de page commun à tous les écrans (choix du profil et application).
 export default function SiteFooter({ onOpenInfo }) {
@@ -24,17 +24,28 @@ export default function SiteFooter({ onOpenInfo }) {
             Mission Demain donne des pistes, pas des réponses toutes faites. Pour aller plus loin,
             parle-en à ton professeur principal, au psy-EN ou au CIO de ton secteur.
           </p>
-          {onOpenInfo && (
-            <div className="footer-links">
-              <button type="button" onClick={() => onOpenInfo('credits')}>
-                Crédits
-              </button>
-              <span aria-hidden="true">·</span>
-              <button type="button" onClick={() => onOpenInfo('donnees')}>
-                Données personnelles
-              </button>
-            </div>
-          )}
+          <div className="footer-links">
+            {onOpenInfo && (
+              <>
+                <button type="button" onClick={() => onOpenInfo('credits')}>
+                  Crédits
+                </button>
+                <span aria-hidden="true">·</span>
+                <button type="button" onClick={() => onOpenInfo('donnees')}>
+                  Données personnelles
+                </button>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
+            <a
+              href="https://github.com/vampIgor/mission-demain"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github size={14} aria-hidden="true" />
+              Un problème ou une idée ? Dis-le sur GitHub
+            </a>
+          </div>
         </div>
       </div>
     </footer>
