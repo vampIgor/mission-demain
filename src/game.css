@@ -50,6 +50,17 @@
   color: #2a1c00;
 }
 
+.xp-toast svg {
+  flex-shrink: 0;
+}
+
+.xp-toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @keyframes toastPop {
   from {
     opacity: 0;
