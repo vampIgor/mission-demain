@@ -31,7 +31,7 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     content = (
       <div className="quiz-step" key={question.id}>
         <p className="quiz-step-label">
-          Question {step + 1} <span>sur {total}</span>
+          Étape {step + 1} <span>sur {total}</span>
         </p>
         <h2 className="quiz-question">
           <span className="quiz-emoji">{question.emoji}</span>
@@ -164,7 +164,7 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
         <div className="quiz-header">
           <span className="eyebrow">Mieux me connaître</span>
           <h1>Fais le point sur toi.</h1>
-          <p>Réponds spontanément. Tu peux revenir en arrière à tout moment.</p>
+          <p>12 questions + 2 étapes. Réponds spontanément, tu peux revenir en arrière à tout moment.</p>
           <span className="quiz-reward">
             <Sparkles size={14} /> +100 XP quand tu as fini
           </span>

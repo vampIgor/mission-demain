@@ -98,7 +98,7 @@ export default function Profil(props) {
             <Sparkles size={28} />
           </div>
           <h1>Ton profil t’attend.</h1>
-          <p>Réponds à 12 questions pour découvrir tes pistes de métiers et de filières.</p>
+          <p>Réponds à 12 questions + 2 étapes pour découvrir tes pistes de métiers et de filières.</p>
           <button className="btn btn-primary btn-lg" onClick={props.onGoQuiz}>
             Faire le test
             <ArrowRight size={18} />

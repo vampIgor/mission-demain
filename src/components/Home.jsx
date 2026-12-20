@@ -20,7 +20,7 @@ const STEPS = [
     color: '#d9703a',
     bg: '#fbe9dd',
     title: 'Je fais le point sur moi',
-    text: '12 questions pour repérer ce que tu aimes faire, tes matières préférées et ta façon de travailler.',
+    text: '12 questions + 2 étapes pour repérer ce que tu aimes faire, tes matières préférées et ta façon de travailler.',
     cta: 'Faire le test',
     action: 'quiz',
   },

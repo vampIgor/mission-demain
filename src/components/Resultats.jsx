@@ -114,7 +114,7 @@ export default function Resultats({
                 <Sparkles size={26} />
               </div>
               <h2>Pas encore de résultat.</h2>
-              <p>Réponds à 12 questions pour découvrir ton profil et les voies qui te correspondent.</p>
+              <p>Réponds à 12 questions + 2 étapes pour découvrir ton profil et les voies qui te correspondent.</p>
               <button className="btn btn-primary" onClick={onGoQuiz}>
                 Faire le test
                 <ArrowRight size={16} />
