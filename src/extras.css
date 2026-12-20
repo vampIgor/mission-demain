@@ -992,6 +992,16 @@
     justify-content: center;
   }
 
+  /* Le message de badge tient sur trois petites lignes dans la barre du haut. */
+  .has-dock .xp-toast.badge {
+    top: 5px;
+    padding: 6px 14px;
+  }
+
+  .has-dock .xp-toast.badge .xp-toast-text {
+    font-size: 0.84rem;
+  }
+
   .quest-dock-inner {
     gap: 8px;
     min-height: 50px;
@@ -1117,6 +1127,14 @@
 
   .has-dock .xp-toast {
     padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .has-dock .xp-toast.badge {
+    padding: 5px 11px;
+  }
+
+  .has-dock .xp-toast.badge .xp-toast-text {
     font-size: 0.78rem;
   }
 

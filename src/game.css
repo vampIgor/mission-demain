@@ -45,7 +45,8 @@
   pointer-events: none;
 }
 
-.xp-toast.levelup {
+.xp-toast.levelup,
+.xp-toast.badge {
   background: linear-gradient(120deg, #c98a1e, #e6a532);
   color: #2a1c00;
 }
@@ -55,6 +56,43 @@
 }
 
 .xp-toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xp-toast-emoji {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.xp-toast-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.18;
+}
+
+.xp-toast-cap {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.xp-toast-body .xp-toast-text {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.xp-toast-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

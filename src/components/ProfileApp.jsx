@@ -20,7 +20,7 @@ import QuestDock from './QuestDock.jsx';
 import InfoPage from './InfoPage.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { computeProfile, emptyAnswers, isQuizComplete } from '../lib/orientation.js';
-import { addToList, levelInfo, toggleInList, xpTotal } from '../lib/game.js';
+import { addToList, badgeList, levelInfo, toggleInList, xpTotal } from '../lib/game.js';
 import { compactLycee } from '../lib/lycees.js';
 import {
   loadSavedLycees,
@@ -34,16 +34,19 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
   const [game, setGame] = useState(profile.game);
   const [savedLycees, setSavedLycees] = useState(() => loadSavedLycees(profile.id));
   const savedLyceesRef = useRef(savedLycees);
-  const [toast, setToast] = useState(null);
+  const [toastQueue, setToastQueue] = useState([]);
+  const toast = toastQueue[0] || null;
+  const toastSeq = useRef(0);
 
   const complete = useMemo(() => isQuizComplete(answers), [answers]);
   const profileResult = useMemo(() => (complete ? computeProfile(answers) : null), [answers, complete]);
   const xp = useMemo(() => xpTotal(game), [game]);
   const level = useMemo(() => levelInfo(xp), [xp]);
+  const unlockedBadges = useMemo(() => badgeList(game, xp).filter((badge) => badge.unlocked), [game, xp]);
 
   const prevXp = useRef(xp);
   const prevLevel = useRef(level.index);
-  const toastTimer = useRef(null);
+  const knownBadges = useRef(null);
   const savedAnswers = useRef(profile.answers);
   const savedGame = useRef(profile.game);
 
@@ -61,23 +64,48 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
     onUpdate(profile.id, { game });
   }, [game, onUpdate, profile.id]);
 
+  // Un badge tout juste débloqué est annoncé avec son nom et sa description.
+  // La liste des badges connus ne fait que grandir : un badge déjà gagné n'est jamais réannoncé.
+  useEffect(() => {
+    const unlockedIds = unlockedBadges.map((badge) => badge.id);
+    if (!knownBadges.current) {
+      knownBadges.current = new Set(unlockedIds);
+      return;
+    }
+    const known = knownBadges.current;
+    const fresh = unlockedBadges.filter((badge) => !known.has(badge.id));
+    unlockedIds.forEach((id) => known.add(id));
+    if (!fresh.length) return;
+    setToastQueue((list) => [
+      ...list,
+      ...fresh.map((badge) => ({ id: (toastSeq.current += 1), kind: 'badge', badge })),
+    ]);
+  }, [unlockedBadges]);
+
   useEffect(() => {
     const gained = xp - prevXp.current;
     const leveledUp = level.index > prevLevel.current;
     prevXp.current = xp;
     prevLevel.current = level.index;
-    if (gained <= 0 && !leveledUp) return undefined;
+    if (gained <= 0 && !leveledUp) return;
     const text = leveledUp
       ? `Niveau ${level.index + 1} : ${level.name} ${level.emoji}`
       : gained > 0
         ? `+${gained} XP`
         : '';
-    if (!text) return undefined;
-    setToast({ id: Date.now(), text, leveledUp });
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 2200);
-    return () => clearTimeout(toastTimer.current);
+    if (!text) return;
+    setToastQueue((list) => [...list, { id: (toastSeq.current += 1), kind: 'xp', text, leveledUp }]);
   }, [xp, level]);
+
+  // Les messages passent l'un après l'autre : un badge débloqué, puis le gain d'XP ou le niveau.
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(
+      () => setToastQueue((list) => list.slice(1)),
+      toast.kind === 'badge' ? 2800 : 2200
+    );
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   // Dernier écran principal : le bouton « Retour » des pages Crédits et Données
   // personnelles ramène là où on était.
@@ -213,9 +241,23 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
         <QuestDock game={game} view={view} onNavigate={goTo} />
 
         {toast && (
-          <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''}`} key={toast.id} role="status" aria-live="polite">
-            {toast.leveledUp ? <Trophy size={18} /> : <Sparkles size={18} />}
-            <span className="xp-toast-text">{toast.text}</span>
+          <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''} ${toast.kind === 'badge' ? 'badge' : ''}`} key={toast.id} role="status" aria-live="polite">
+            {toast.kind === 'badge' ? (
+              <span className="xp-toast-emoji" aria-hidden="true">{toast.badge.emoji}</span>
+            ) : toast.leveledUp ? (
+              <Trophy size={18} />
+            ) : (
+              <Sparkles size={18} />
+            )}
+            {toast.kind === 'badge' ? (
+              <span className="xp-toast-body">
+                <span className="xp-toast-cap">Badge débloqué</span>
+                <span className="xp-toast-text">{toast.badge.label}</span>
+                <span className="xp-toast-sub">{toast.badge.desc}</span>
+              </span>
+            ) : (
+              <span className="xp-toast-text">{toast.text}</span>
+            )}
           </div>
         )}
       </div>
