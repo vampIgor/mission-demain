@@ -211,6 +211,13 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
         </header>
 
         <QuestDock game={game} view={view} onNavigate={goTo} />
+
+        {toast && (
+          <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''}`} key={toast.id} role="status" aria-live="polite">
+            {toast.leveledUp ? <Trophy size={18} /> : <Sparkles size={18} />}
+            {toast.text}
+          </div>
+        )}
       </div>
 
       <main>
@@ -304,13 +311,6 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
           />
         )}
       </main>
-
-      {toast && (
-        <div className={`xp-toast ${toast.leveledUp ? 'levelup' : ''}`} key={toast.id} role="status" aria-live="polite">
-          {toast.leveledUp ? <Trophy size={18} /> : <Sparkles size={18} />}
-          {toast.text}
-        </div>
-      )}
 
       <SiteFooter onOpenInfo={(page) => goTo(page)} />
     </div>
