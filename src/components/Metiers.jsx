@@ -16,7 +16,10 @@ import FicheMetier from './FicheMetier.jsx';
 export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQuiz }) {
   const [query, setQuery] = useState('');
   const [domaine, setDomaine] = useState('all');
+  const [onlyFavs, setOnlyFavs] = useState(false);
   const [openJob, setOpenJob] = useState(null);
+
+  const favorites = game.metiers || [];
 
   const matchById = useMemo(() => {
     const map = {};
@@ -34,6 +37,7 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
       match: matchById[job.id] ?? null,
     }))
       .filter((job) => domaine === 'all' || job.domaine === domaine)
+      .filter((job) => !onlyFavs || favorites.includes(job.id))
       .filter((job) => {
         if (!needle) return true;
         return [job.nom, job.pitch, job.quotidien, job.apres]
@@ -45,9 +49,7 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
         const diff = (b.match ?? -1) - (a.match ?? -1);
         return diff !== 0 ? diff : a.nom.localeCompare(b.nom, 'fr');
       });
-  }, [query, domaine, matchById]);
-
-  const favorites = game.metiers || [];
+  }, [query, domaine, onlyFavs, favorites, matchById]);
 
   return (
     <>
@@ -135,6 +137,15 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                     {DIM_META[key].short}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  className={`filter-chip ${onlyFavs ? 'active' : ''}`}
+                  onClick={() => setOnlyFavs((value) => !value)}
+                  aria-pressed={onlyFavs}
+                >
+                  <Heart size={13} fill={onlyFavs ? 'currentColor' : 'none'} />
+                  Mes favoris ({favorites.length})
+                </button>
               </div>
             </div>
           </div>
@@ -147,10 +158,20 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
           {jobs.length === 0 ? (
             <div className="empty-state small">
               <div className="empty-icon">
-                <Search size={26} />
+                {onlyFavs && favorites.length === 0 ? <Heart size={26} /> : <Search size={26} />}
               </div>
-              <h2>Aucun métier pour cette recherche.</h2>
-              <p>Essaie un autre mot ou choisis « Tous » pour revoir la liste complète.</p>
+              <h2>
+                {onlyFavs && favorites.length === 0
+                  ? 'Aucun métier favori pour l’instant.'
+                  : 'Aucun métier pour cette recherche.'}
+              </h2>
+              <p>
+                {onlyFavs && favorites.length === 0
+                  ? 'Touche le cœur sur un métier pour le retrouver ici, puis reviens avec le filtre « Mes favoris ».'
+                  : onlyFavs
+                    ? 'Aucun de tes favoris ne correspond à cette recherche. Efface la recherche ou change de domaine.'
+                    : 'Essaie un autre mot ou choisis « Tous » pour revoir la liste complète.'}
+              </p>
             </div>
           ) : (
             <div className="jobs-grid">

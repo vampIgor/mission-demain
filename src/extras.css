@@ -641,6 +641,9 @@
 }
 
 .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 7px 13px;
   border-radius: 999px;
   border: 1.5px solid var(--line);
