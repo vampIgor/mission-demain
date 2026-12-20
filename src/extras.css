@@ -170,7 +170,8 @@
   scroll-margin-top: 150px;
 }
 
-.dice-band {
+.dice-band,
+.dice-result {
   scroll-margin-top: 150px;
 }
 
@@ -1061,7 +1062,8 @@
   }
 
   .lycees-results-section,
-  .dice-band {
+  .dice-band,
+  .dice-result {
     scroll-margin-top: 124px;
   }
 
