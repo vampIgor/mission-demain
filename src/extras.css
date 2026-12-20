@@ -1,0 +1,1288 @@
+/* ---------- Barre de quêtes toujours visible ---------- */
+
+.top-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.top-sticky .topbar {
+  position: static;
+}
+
+.quest-dock {
+  background: #fff7e8;
+  border-bottom: 1px solid #f0d9a8;
+  color: #5f4210;
+}
+
+.quest-dock-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 7px 0;
+}
+
+.qd-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b4a12;
+  transition: background 0.16s ease;
+}
+
+.qd-level:hover,
+.qd-level:focus-visible {
+  background: rgba(230, 165, 50, 0.16);
+}
+
+.qd-emoji {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #fff0c9, #ffd98a);
+  font-size: 1.05rem;
+}
+
+.qd-level-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.qd-level-text strong {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.qd-level-text span {
+  font-size: 0.72rem;
+  color: #8a5a0e;
+  white-space: nowrap;
+}
+
+.qd-bar {
+  width: 64px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(138, 90, 14, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.qd-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6c453, #e6a532);
+  transition: width 0.4s ease;
+}
+
+.qd-next {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.qd-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9a6a14;
+}
+
+.qd-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4a3208;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qd-title em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #8a5a0e;
+  margin-left: 4px;
+}
+
+.qd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qd-go .qd-go-short {
+  display: none;
+}
+
+.qd-all {
+  color: #6b4a12;
+  border-color: rgba(138, 90, 14, 0.28);
+}
+
+.qd-all:hover,
+.qd-all:focus-visible {
+  background: rgba(230, 165, 50, 0.16);
+  border-color: rgba(138, 90, 14, 0.45);
+}
+
+.qd-all.active {
+  background: #f6c453;
+  border-color: #e6a532;
+  color: #3d2a00;
+}
+
+.qd-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.qd-all-short {
+  display: none;
+}
+
+/* ---------- Ancrages sous les barres collantes ---------- */
+
+.lycees-results-section {
+  scroll-margin-top: 150px;
+}
+
+.dice-band {
+  scroll-margin-top: 150px;
+}
+
+/* ---------- Cartes métiers : salaire, actions, fiche ---------- */
+
+.job-salaire {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff3e0;
+  color: #8a5a0e;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.job-salaire svg {
+  flex-shrink: 0;
+}
+
+.job-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.job-card-actions .explore-btn {
+  margin-top: 0;
+  flex: 1 1 auto;
+}
+
+.explore-btn.fav.done .lucide-heart {
+  color: var(--coral-dark);
+}
+
+.jobs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.fav-remove {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 102, 74, 0.35);
+  background: #fdeae4;
+  color: var(--coral-dark);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.fav-remove:hover,
+.fav-remove:focus-visible {
+  background: #fbd5c9;
+  transform: translateY(-1px);
+}
+
+/* ---------- Fiche métier (fenêtre) ---------- */
+
+.fiche-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(22, 37, 63, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.18s ease;
+}
+
+.fiche-modal {
+  position: relative;
+  width: min(660px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 26px;
+  padding: 28px 30px;
+  box-shadow: 0 30px 70px rgba(15, 25, 45, 0.35);
+  animation: fadeUp 0.24s ease;
+}
+
+.fiche-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+}
+
+.fiche-close:hover,
+.fiche-close:focus-visible {
+  border-color: var(--coral);
+  color: var(--coral-dark);
+}
+
+.fiche-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-right: 44px;
+}
+
+.fiche-emoji {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: #fbf0e2;
+}
+
+.fiche-head h2 {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  margin-top: 2px;
+}
+
+.fiche-head .match-badge {
+  margin-top: 6px;
+}
+
+.fiche-pitch {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.fiche-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.fiche-block {
+  background: #fbf8f2;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 16px;
+}
+
+.fiche-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fiche-block h3 svg {
+  color: var(--coral);
+  flex-shrink: 0;
+}
+
+.fiche-block p {
+  margin-top: 5px;
+  font-size: 0.93rem;
+}
+
+.fiche-block small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.fiche-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.fiche-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ---------- Jeux des métiers ---------- */
+
+.games-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.games-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-top: 8px;
+}
+
+.games-head p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.games-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.games-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.games-tab:hover,
+.games-tab:focus-visible {
+  border-color: var(--coral);
+  color: var(--ink);
+}
+
+.games-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fdf8ef;
+}
+
+.games-tab.active svg {
+  color: #f6c453;
+}
+
+.game-stage {
+  margin-top: 18px;
+  padding: 20px 22px;
+  background: #fbf8f2;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.game-progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.game-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cream-deep);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.game-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--coral), #f59a62);
+  transition: width 0.3s ease;
+}
+
+.game-clue {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.game-question {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.game-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.game-options.four,
+.game-options.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.game-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.game-option:hover:not(:disabled),
+.game-option:focus-visible:not(:disabled) {
+  border-color: var(--navy);
+  transform: translateY(-1px);
+}
+
+.game-option:disabled {
+  cursor: default;
+}
+
+.game-option.right {
+  border-color: var(--teal);
+  background: #e0f1ea;
+  color: var(--teal-deep);
+}
+
+.game-option.wrong {
+  border-color: var(--coral);
+  background: #fdeae4;
+  color: #9c3a20;
+}
+
+.game-option-emoji {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.game-option small {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.game-feedback {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+}
+
+.game-feedback.good {
+  background: #e0f1ea;
+  color: #1f5a47;
+}
+
+.game-feedback.bad {
+  background: #fdeae4;
+  color: #8f3a22;
+}
+
+.game-feedback p {
+  margin-top: 2px;
+}
+
+.game-feedback-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.game-actions.center {
+  justify-content: center;
+}
+
+.game-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.game-end-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.game-end h3 {
+  font-size: 1.6rem;
+  margin-top: 4px;
+}
+
+.game-end p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  max-width: 44ch;
+}
+
+.game-end .game-reward {
+  color: #9a5b0b;
+  font-weight: 700;
+}
+
+/* ---------- Explorateur de métiers ---------- */
+
+.jobs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.jobs-search {
+  flex: 1 1 280px;
+  max-width: 430px;
+}
+
+.jobs-domains {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.filter-chip:hover,
+.filter-chip:focus-visible {
+  border-color: var(--navy);
+  color: var(--ink);
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fdf8ef;
+}
+
+.jobs-count {
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- Quêtes : prochaine étape ---------- */
+
+.next-quest.top {
+  margin: 0 0 16px;
+}
+
+.quest-card.next {
+  border-color: #f0d9a8;
+  background: #fffaf0;
+  box-shadow: 0 8px 22px rgba(230, 165, 50, 0.12);
+}
+
+.quest-title-row h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.quest-next-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f6c453;
+  color: #4a3100;
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Mes résultats ---------- */
+
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 820px;
+}
+
+.results-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.results-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.results-stat span {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.results-voies {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.results-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.results-card h3 {
+  font-size: 1.5rem;
+}
+
+.results-card > p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.results-voie-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fbf8f2;
+  border: 1px solid var(--line);
+}
+
+.results-voie-top svg {
+  color: var(--coral);
+  flex-shrink: 0;
+}
+
+.results-voie-top strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.results-voies-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.results-voie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.results-voie-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.results-voie-row strong {
+  font-size: 0.8rem;
+  color: var(--navy);
+}
+
+.results-packs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.results-packs li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fbf8f2;
+  border: 1px solid var(--line);
+}
+
+.results-packs small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.results-packs strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.results-packs span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.results-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.results-empty p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.saved-list {
+  display: grid;
+  gap: 12px;
+}
+
+.saved-lycee {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.saved-lycee h3 {
+  font-size: 1.25rem;
+  margin-top: 4px;
+}
+
+.saved-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- Responsive ---------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .has-dock .nav-link {
+    padding: 8px 9px;
+    font-size: 0.86rem;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 980px) {
+  .qd-bar {
+    display: none;
+  }
+
+  .results-voies {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Navigation en barre du bas, à portée de pouce. */
+  .has-dock .topbar {
+    backdrop-filter: none;
+    background: rgba(247, 243, 236, 0.97);
+  }
+
+  .has-dock .topbar-inner {
+    justify-content: space-between;
+  }
+
+  .has-dock .topbar .nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 249, 0.97);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(28, 39, 64, 0.08);
+  }
+
+  .has-dock .topbar .nav-link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 2px;
+    border-radius: 14px;
+    font-size: 0.66rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .has-dock .footer {
+    padding-bottom: 98px;
+  }
+
+  .has-dock .xp-toast {
+    bottom: 82px;
+  }
+
+  .quest-dock-inner {
+    gap: 8px;
+    min-height: 50px;
+    padding: 6px 0;
+  }
+
+  .qd-level {
+    padding: 2px 4px;
+    gap: 6px;
+  }
+
+  .qd-emoji {
+    width: 28px;
+    height: 28px;
+    font-size: 0.95rem;
+  }
+
+  .qd-level-text span {
+    display: none;
+  }
+
+  .qd-level-text strong {
+    font-size: 0.74rem;
+  }
+
+  .qd-label {
+    display: none;
+  }
+
+  .qd-title {
+    font-size: 0.78rem;
+    line-height: 1.2;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .qd-title em {
+    display: none;
+  }
+
+  .qd-go {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
+  .qd-go .qd-go-long {
+    display: none;
+  }
+
+  .qd-go .qd-go-short {
+    display: inline;
+  }
+
+  .qd-all {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .qd-all-quests,
+  .qd-count {
+    display: none;
+  }
+
+  .qd-all-short {
+    display: inline;
+  }
+
+  .lycees-results-section,
+  .dice-band {
+    scroll-margin-top: 124px;
+  }
+
+  .games-card {
+    padding: 22px 18px;
+  }
+
+  .game-stage {
+    padding: 16px;
+  }
+
+  .game-options.four {
+    grid-template-columns: 1fr;
+  }
+
+  .job-card-actions .explore-btn {
+    flex: 1 1 100%;
+  }
+
+  .results-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fiche-modal {
+    padding: 24px 18px;
+    max-height: 90vh;
+  }
+
+  .fiche-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .qd-level-text {
+    display: none;
+  }
+
+  .game-options.two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Pages Crédits et Données personnelles ---------- */
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.footer-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(245, 239, 228, 0.92);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: left;
+}
+
+.footer-links button:hover,
+.footer-links button:focus-visible {
+  color: #fff;
+}
+
+.legal-main {
+  flex: 1;
+}
+
+.legal-page {
+  padding: 32px 0 56px;
+}
+
+.legal-container {
+  max-width: 880px;
+}
+
+.legal-back {
+  margin-bottom: 20px;
+}
+
+.legal-page h1 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.legal-lead {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+}
+
+.legal-updated {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.legal-cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.legal-card {
+  min-width: 0;
+  padding: 24px 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.legal-card-head h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+}
+
+.legal-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fbe9dd;
+  color: var(--coral-dark);
+}
+
+.legal-card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.legal-card p + p {
+  margin-top: 10px;
+}
+
+.legal-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.legal-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0.75;
+}
+
+.legal-list strong {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.legal-list span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.legal-card .legal-note {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fbf4e6;
+  color: #7a5514;
+  font-size: 0.86rem;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+}
+
+.legal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legal-badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #dff1ea;
+  color: var(--teal-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .legal-page {
+    padding: 22px 0 40px;
+  }
+
+  .legal-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .legal-card-head {
+    gap: 10px;
+  }
+
+  .legal-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+}

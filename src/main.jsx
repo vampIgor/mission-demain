@@ -1,0 +1,15 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import './styles.css';
+import './game.css';
+import './profiles.css';
+import './extras.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
