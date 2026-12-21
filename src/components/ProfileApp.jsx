@@ -341,6 +341,7 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
         {view === 'resultats' && (
           <Resultats
             profile={profileResult}
+            profileName={profile.name}
             game={game}
             savedLycees={savedLycees}
             onGoQuiz={() => setView('quiz')}

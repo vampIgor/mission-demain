@@ -9,6 +9,7 @@ import {
   GitCompare,
   Heart,
   MapPin,
+  Printer,
   Route,
   Sparkles,
 } from 'lucide-react';
@@ -44,6 +45,7 @@ function formatDistance(km) {
 
 export default function Resultats({
   profile,
+  profileName,
   game,
   savedLycees,
   onGoQuiz,
@@ -56,6 +58,11 @@ export default function Resultats({
 }) {
   const [openJob, setOpenJob] = useState(null);
   const [compareOpen, setCompareOpen] = useState(false);
+  const printDate = new Intl.DateTimeFormat('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
 
   const favoriteIds = game.metiers || [];
   const favorites = favoriteIds.map(metierById).filter(Boolean);
@@ -69,6 +76,19 @@ export default function Resultats({
     <>
       <section className="section lycees-top results-top">
         <div className="container">
+          {profile && (
+            <div className="print-only print-head">
+              <div>
+                <strong>Mission Demain</strong>
+                <span>Mes résultats après la 3e</span>
+              </div>
+              <div>
+                <strong>{profileName || 'Mon profil'}</strong>
+                <span>Imprimé le {printDate}</span>
+              </div>
+            </div>
+          )}
+
           <div className="section-head left lycees-head">
             <span className="eyebrow">
               <Sparkles size={14} /> Mes résultats
@@ -98,6 +118,18 @@ export default function Resultats({
               <span>lycée{savedIds.length > 1 ? 's' : ''} gardé{savedIds.length > 1 ? 's' : ''}</span>
             </div>
           </div>
+
+          {profile && (
+            <div className="results-print-row no-print">
+              <button type="button" className="btn btn-outline" onClick={() => window.print()}>
+                <Printer size={16} /> Imprimer mes résultats
+              </button>
+              <span>
+                Une page propre à montrer à tes parents ou à ton professeur principal. Ton prénom et
+                la date du jour figureront en haut.
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
