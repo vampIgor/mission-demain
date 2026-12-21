@@ -14,7 +14,6 @@ import {
 import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
 import FicheMetier from './FicheMetier.jsx';
-import SiteLyceeButton from './SiteLyceeButton.jsx';
 
 const VOIE_LABELS = {
   general: 'Lycée général',
@@ -342,7 +341,11 @@ export default function Resultats({
                               <ExternalLink size={14} />
                             </a>
                           )}
-                          {web && <SiteLyceeButton url={web} />}
+                          {web && (
+                            <a className="btn btn-small btn-outline" href={web} target="_blank" rel="noreferrer">
+                              Site du lycée
+                            </a>
+                          )}
                           {maps && (
                             <a className="btn btn-small btn-outline" href={maps} target="_blank" rel="noreferrer">
                               <MapPin size={14} />
@@ -370,6 +373,14 @@ export default function Resultats({
                   jour : retrouve-{missingCount > 1 ? 'les' : 'le'} dans l’onglet Lycées.
                 </p>
               )}
+
+              <div className="results-note">
+                <p>
+                  <strong>Liens officiels :</strong> le site du lycée et la fiche Onisep viennent de
+                  l’annuaire de l’État. Certaines fiches ne sont pas à jour : si un lien ne s’ouvre
+                  pas, cherche le lycée par son nom sur un moteur de recherche.
+                </p>
+              </div>
 
               <div className="results-actions">
                 <button className="btn btn-outline" onClick={onGoLycees}>

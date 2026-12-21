@@ -18,7 +18,7 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 - **Quiz d’intérêts** : 12 questions, 6 dimensions (Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer), les matières aimées et la voie préférée.
 - **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel.
 - **Métiers** : 39 fiches avec le quotidien, le parcours après la 3e, un salaire indicatif et le lien Onisep. On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
-- **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Quand le site d’un lycée ne répond pas, le bouton « Site du lycée » le signale et la fiche Onisep reste disponible.
+- **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
 - **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
 - **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés.
 - **Pages Crédits et Données personnelles** : accessibles depuis le pied de page.
@@ -40,27 +40,6 @@ Pour la version de production :
 npm run build
 npm run preview
 ```
-
-## Sites des lycées injoignables
-
-Certains sites officiels de lycées indiqués par l’Annuaire ne répondent plus. L’app le signale de deux façons :
-
-- **Liste vérifiée** : `src/data/sites-morts.json` contient les hôtes injoignables (toutes leurs adresses testées échouent, après un second essai à 15 s pour celles en délai dépassé ou en erreur réseau, puis une contre-vérification). Pour ces lycées, le bouton « Site du lycée » devient « Site du lycée ne répond pas » et la fiche Onisep reste disponible.
-- **Vérification au clic** : pour les autres lycées, l’app teste le site 4 secondes avant de l’ouvrir. Sans réponse, l’onglet se ferme et le bouton indique « Site du lycée ne répond pas ».
-
-Pour mettre à jour la liste (par exemple une fois par trimestre) :
-
-```bash
-npm run verifier-sites
-```
-
-Pour recontrôler la liste existante (par exemple après un incident réseau) sans relancer tout le scan :
-
-```bash
-node scripts/verifier-sites-lycees.mjs --controler
-```
-
-Le script interroge l’Annuaire de l’éducation, teste les sites dans un ordre mélangé (délai 8 s), relance une fois les adresses en délai dépassé ou en erreur réseau (délai 15 s), contre-vérifie les hôtes candidats puis réécrit `src/data/sites-morts.json`. Les réponses 401, 403 et 429 sont ignorées (pare-feu anti-robots). La liste n’est fiable qu’à la date indiquée dans le fichier : c’est pourquoi le test au clic la complète.
 
 ## Mise en ligne sur GitHub Pages
 
@@ -102,8 +81,6 @@ La page **Données personnelles** de l’application détaille tout cela.
 │       └── deploy.yml        publication sur GitHub Pages
 ├── index.html
 ├── package.json
-├── scripts/
-│   └── verifier-sites-lycees.mjs  vérifie les sites web des lycées
 ├── vite.config.js
 └── src/
     ├── main.jsx                point d’entrée
@@ -118,7 +95,6 @@ La page **Données personnelles** de l’application détaille tout cela.
     │   ├── JeuxMetiers.jsx     les 3 mini-jeux
     │   ├── FicheMetier.jsx     fiche détaillée d’un métier
     │   ├── Lycees.jsx          recherche de lycées autour de chez soi
-    │   ├── SiteLyceeButton.jsx bouton « Site du lycée » (vérifie le site)
     │   ├── Quetes.jsx          quêtes, XP, badges, dé
     │   ├── QuestDock.jsx       barre de quêtes persistante
     │   ├── Resultats.jsx       synthèse (voie, filières, métiers, lycées gardés)
@@ -127,12 +103,10 @@ La page **Données personnelles** de l’application détaille tout cela.
     ├── data/
     │   ├── quiz.js             12 questions
     │   ├── metiers.js          39 métiers, 26 filières, dimensions
-    │   ├── metiers-details.js  salaires et quotidien des métiers
-    │   └── sites-morts.json    hôtes des sites de lycées injoignables
+    │   └── metiers-details.js  salaires et quotidien des métiers
     ├── lib/
     │   ├── orientation.js      calcul du profil et des compatibilités
     │   ├── lycees.js           géocodage et annuaire de l’éducation
-    │   ├── sitesWeb.js         sites de lycées injoignables, test au clic
     │   ├── game.js             XP, niveaux, quêtes, badges, missions
     │   └── profiles.js         stockage local des profils
     ├── styles.css              styles principaux
