@@ -45,7 +45,7 @@ npm run preview
 
 Certains sites officiels de lycées indiqués par l’Annuaire ne répondent plus. L’app le signale de deux façons :
 
-- **Liste vérifiée** : `src/data/sites-morts.json` contient les hôtes injoignables (toutes leurs adresses testées échouent). Pour ces lycées, le bouton « Site du lycée » devient « Site du lycée ne répond pas » et la fiche Onisep reste disponible.
+- **Liste vérifiée** : `src/data/sites-morts.json` contient les hôtes injoignables (toutes leurs adresses testées échouent, après un second essai à 15 s pour celles en délai dépassé ou en erreur réseau, puis une contre-vérification). Pour ces lycées, le bouton « Site du lycée » devient « Site du lycée ne répond pas » et la fiche Onisep reste disponible.
 - **Vérification au clic** : pour les autres lycées, l’app teste le site 4 secondes avant de l’ouvrir. Sans réponse, l’onglet se ferme et le bouton indique « Site du lycée ne répond pas ».
 
 Pour mettre à jour la liste (par exemple une fois par trimestre) :
@@ -54,7 +54,13 @@ Pour mettre à jour la liste (par exemple une fois par trimestre) :
 npm run verifier-sites
 ```
 
-Le script interroge l’Annuaire de l’éducation, teste les sites (délai 8 s) et réécrit `src/data/sites-morts.json`. Les réponses 401, 403 et 429 sont ignorées (pare-feu anti-robots). La liste n’est fiable qu’à la date indiquée dans le fichier : c’est pourquoi le test au clic la complète.
+Pour recontrôler la liste existante (par exemple après un incident réseau) sans relancer tout le scan :
+
+```bash
+node scripts/verifier-sites-lycees.mjs --controler
+```
+
+Le script interroge l’Annuaire de l’éducation, teste les sites dans un ordre mélangé (délai 8 s), relance une fois les adresses en délai dépassé ou en erreur réseau (délai 15 s), contre-vérifie les hôtes candidats puis réécrit `src/data/sites-morts.json`. Les réponses 401, 403 et 429 sont ignorées (pare-feu anti-robots). La liste n’est fiable qu’à la date indiquée dans le fichier : c’est pourquoi le test au clic la complète.
 
 ## Mise en ligne sur GitHub Pages
 
