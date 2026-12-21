@@ -241,6 +241,10 @@ function DonneesContent() {
               code postal tapé.
             </span>
           </li>
+          <li>
+            <strong>Tes questions à poser</strong>
+            <span>Le texte des questions notées dans « Mes résultats », pour les retrouver.</span>
+          </li>
         </ul>
         <p className="legal-note">
           Choisis un surnom plutôt que ton nom complet : une personne qui utilise le même appareil

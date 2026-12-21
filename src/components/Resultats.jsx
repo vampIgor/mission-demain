@@ -17,6 +17,7 @@ import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
 import FicheMetier from './FicheMetier.jsx';
 import ComparateurLycees from './ComparateurLycees.jsx';
+import CarnetQuestions from './CarnetQuestions.jsx';
 
 const VOIE_LABELS = {
   general: 'Lycée général',
@@ -48,6 +49,9 @@ export default function Resultats({
   profileName,
   game,
   savedLycees,
+  questions,
+  onAddQuestion,
+  onRemoveQuestion,
   onGoQuiz,
   onGoProfil,
   onGoMetiers,
@@ -446,6 +450,13 @@ export default function Resultats({
           )}
         </div>
       </section>
+
+      {/* Mes questions */}
+      <CarnetQuestions
+        questions={questions || []}
+        onAdd={onAddQuestion}
+        onRemove={onRemoveQuestion}
+      />
 
       {openJob && (
         <FicheMetier

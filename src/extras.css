@@ -978,10 +978,102 @@
   margin-top: 18px;
 }
 
-.results-print-row span {
-  font-size: 0.84rem;
+  .results-print-row span {
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+  }
+
+/* ---------- Carnet de questions ---------- */
+
+.questions-card {
+  padding: 22px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.question-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.question-form .btn {
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.questions-count {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--ink-soft);
-  max-width: 52ch;
+}
+
+.questions-chars {
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.questions-empty {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.questions-full {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff6ee;
+  border: 1px solid #f4d2bf;
+  font-size: 0.9rem;
+  color: #7a3d22;
+}
+
+.question-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.question-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fbf8f2;
+  border: 1px solid var(--line);
+}
+
+.question-num {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fdf8ef;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.question-list p {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+
+.question-list .fav-remove {
+  width: 30px;
+  height: 30px;
 }
 
 /* ---------- Comparateur de lycées ---------- */
@@ -1811,6 +1903,39 @@
     display: none !important;
   }
 
+  /* Le formulaire reste à l’écran : sur papier, on garde seulement la liste des questions. */
+  .question-form,
+  .questions-full,
+  .questions-empty,
+  .questions-count {
+    display: none !important;
+  }
+
+  .questions-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .question-list {
+    margin-top: 0;
+    gap: 6px;
+  }
+
+  .question-list li {
+    padding: 6px 8px;
+    border-radius: 8px;
+    break-inside: avoid;
+  }
+
+  .question-list p {
+    font-size: 9pt;
+  }
+
+  .question-list .fav-remove {
+    display: none !important;
+  }
+
   .section-head h1 {
     margin-top: 4px;
     font-size: 19pt;
@@ -1961,5 +2086,20 @@
   a {
     color: inherit !important;
     text-decoration: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .question-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .question-form .btn {
+    width: 100%;
+  }
+
+  .questions-card {
+    padding: 18px 16px;
   }
 }

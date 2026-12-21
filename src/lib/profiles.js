@@ -8,6 +8,8 @@ export const MAX_PROFILE_NAME = 24;
 
 export const LYCEE_RADIUS_OPTIONS = [5, 10, 15, 20, 30];
 const DEFAULT_LYCEE_PREFS = { address: '', radius: 15 };
+export const MAX_QUESTION_LENGTH = 200;
+export const MAX_QUESTIONS = 10;
 
 // Identifiant du dernier profil ouvert : il est rouvert directement au chargement.
 export function loadLastProfileId() {
@@ -41,6 +43,38 @@ function lyceesKey(profileId) {
 
 function savedLyceesKey(profileId) {
   return `missiondemain:lycees-gardes:${profileId}`;
+}
+
+function questionsKey(profileId) {
+  return `missiondemain:questions:${profileId}`;
+}
+
+// Carnet de questions : texte simple, sans espaces en trop, 200 caractères
+// maximum par question et 10 questions maximum.
+export function cleanQuestions(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((item) => typeof item === 'string')
+    .map((item) => item.replace(/\s+/g, ' ').trim().slice(0, MAX_QUESTION_LENGTH))
+    .filter(Boolean)
+    .slice(0, MAX_QUESTIONS);
+}
+
+export function loadQuestions(profileId) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(questionsKey(profileId)));
+    return cleanQuestions(saved);
+  } catch {
+    return [];
+  }
+}
+
+export function saveQuestions(profileId, list) {
+  try {
+    localStorage.setItem(questionsKey(profileId), JSON.stringify(cleanQuestions(list)));
+  } catch {
+    // stockage indisponible : la liste reste en mémoire
+  }
 }
 
 // Lycées gardés (nom, adresse, voie...) : utiles pour la page « Mes résultats ».
@@ -183,6 +217,7 @@ export function deleteProfileData(profileId) {
   try {
     localStorage.removeItem(lyceesKey(profileId));
     localStorage.removeItem(savedLyceesKey(profileId));
+    localStorage.removeItem(questionsKey(profileId));
   } catch {
     // stockage indisponible : rien à nettoyer
   }
