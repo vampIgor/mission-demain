@@ -80,6 +80,11 @@ function CreditsContent({ onOpenPage }) {
           Pour les informations officielles, Mission Demain renvoie vers l’Onisep, l’office public
           d’information sur les enseignements et les professions.
         </p>
+        <p>
+          Les photos des fiches métier viennent de Wikimedia Commons, sous licence libre ou domaine
+          public : l’auteur et la licence sont indiqués sous chaque photo. Les témoignages sont des
+          exemples réalistes rédigés pour le site.
+        </p>
         <div className="legal-links">
           <ExternalTextLink href="https://www.onisep.fr/metiers">
             Les métiers sur Onisep

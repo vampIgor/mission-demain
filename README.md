@@ -17,7 +17,7 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 - **Profils locaux** : au chargement, le dernier profil ouvert se rouvre directement s’il existe encore ; le bouton « Changer de profil » (puce en haut à droite) affiche la liste. Chaque profil a son prénom, ses réponses, ses favoris et sa progression, séparés des autres. La suppression demande une confirmation.
 - **Quiz d’intérêts** : 12 questions, 6 dimensions (Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer), les matières aimées et la voie préférée.
 - **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel. Quand « Fabriquer & manipuler » est dans les 3 premiers élans, un métier concret (menuisier, mécanicien, électricien, technicien de maintenance) figure dans les 6 métiers proposés.
-- **Métiers** : 39 fiches avec le quotidien, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche ignore les accents et les majuscules, cherche aussi dans le pitch, le quotidien et le parcours (mots du quotidien comme « bois » ou « réparer »), et propose « Vouliez-vous dire : » avec les métiers proches en cas de faute de frappe (« menusier » → Menuisier·ère). On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
+- **Métiers** : 39 fiches avec une photo, le quotidien, un témoignage d’exemple, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche ignore les accents et les majuscules, cherche aussi dans le pitch, le quotidien et le parcours (mots du quotidien comme « bois » ou « réparer »), et propose « Vouliez-vous dire : » avec les métiers proches en cas de faute de frappe (« menusier » → Menuisier·ère). On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
 - **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
 - **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
 - **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés.
@@ -57,7 +57,8 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
 
 - **Lycées** : Annuaire de l’éducation, publié par le ministère de l’Éducation nationale sur [data.education.gouv.fr](https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/), sous Licence Ouverte Etalab 2.0.
 - **Adresses** : [Base Adresse Nationale](https://adresse.data.gouv.fr/) (adresse.data.gouv.fr et data.geopf.fr).
-- **Métiers et formations** : textes rédigés pour le projet, avec des liens vers les fiches officielles de l’[Onisep](https://www.onisep.fr/metiers). Les salaires sont des ordres de grandeur.
+- **Métiers et formations** : textes rédigés pour le projet, avec des liens vers les fiches officielles de l’[Onisep](https://www.onisep.fr/metiers). Les salaires sont des ordres de grandeur. Les témoignages sont des exemples réalistes rédigés pour le site.
+- **Photos des fiches métier** : images de [Wikimedia Commons](https://commons.wikimedia.org/), sous licence libre ou domaine public (auteur et licence indiqués sous chaque photo).
 - **Outils** : React et Vite (licence MIT), Lucide (licence ISC), Fontsource pour DM Sans et Fraunces (licence SIL Open Font License).
 
 Les crédits complets sont dans la page **Crédits** de l’application.
@@ -80,6 +81,8 @@ La page **Données personnelles** de l’application détaille tout cela.
 │   └── workflows/
 │       └── deploy.yml        publication sur GitHub Pages
 ├── index.html
+├── public/
+│   └── metiers/              photos des fiches métier (16:9)
 ├── package.json
 ├── vite.config.js
 └── src/
@@ -103,7 +106,9 @@ La page **Données personnelles** de l’application détaille tout cela.
     ├── data/
     │   ├── quiz.js             12 questions
     │   ├── metiers.js          39 métiers, 26 filières, dimensions
-    │   └── metiers-details.js  salaires et quotidien des métiers
+    │   ├── metiers-details.js  salaires et quotidien des métiers
+    │   ├── metiers-temoignages.js  témoignages d’exemple des métiers
+    │   └── metiers-medias.js   photos des métiers (auteur, licence, alt)
     ├── lib/
     │   ├── orientation.js      calcul du profil et des compatibilités
     │   ├── lycees.js           géocodage et annuaire de l’éducation
