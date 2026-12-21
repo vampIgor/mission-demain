@@ -2102,4 +2102,19 @@
   .questions-card {
     padding: 18px 16px;
   }
+
+  .quiz-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+/* ---------- Étape des matières : bouton « Passer » ---------- */
+
+.quiz-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }

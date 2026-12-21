@@ -161,9 +161,13 @@ function normalizeAnswers(saved) {
   }
   return {
     q,
-    subjects: Array.isArray(saved.subjects)
-      ? saved.subjects.filter((item) => typeof item === 'string')
-      : [],
+    // `null` = étape des matières passée ; un tableau vide = pas encore répondue.
+    subjects:
+      saved.subjects === null
+        ? null
+        : Array.isArray(saved.subjects)
+          ? saved.subjects.filter((item) => typeof item === 'string')
+          : [],
     voiePref: typeof saved.voiePref === 'string' ? saved.voiePref : null,
   };
 }
