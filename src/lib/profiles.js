@@ -3,10 +3,37 @@ import { emptyGame, normalizeGame } from './game.js';
 import { normalizeSavedLycee } from './lycees.js';
 
 export const PROFILES_KEY = 'missiondemain:profiles';
+export const LAST_PROFILE_KEY = 'missiondemain:last-profile';
 export const MAX_PROFILE_NAME = 24;
 
 export const LYCEE_RADIUS_OPTIONS = [5, 10, 15, 20, 30];
 const DEFAULT_LYCEE_PREFS = { address: '', radius: 15 };
+
+// Identifiant du dernier profil ouvert : il est rouvert directement au chargement.
+export function loadLastProfileId() {
+  try {
+    const id = localStorage.getItem(LAST_PROFILE_KEY);
+    return typeof id === 'string' && id ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLastProfileId(profileId) {
+  try {
+    localStorage.setItem(LAST_PROFILE_KEY, profileId);
+  } catch {
+    // stockage indisponible : on repasse simplement par la liste des profils
+  }
+}
+
+export function clearLastProfileId() {
+  try {
+    localStorage.removeItem(LAST_PROFILE_KEY);
+  } catch {
+    // stockage indisponible : rien à nettoyer
+  }
+}
 
 function lyceesKey(profileId) {
   return `missiondemain:lycees:${profileId}`;
