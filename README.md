@@ -19,8 +19,9 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 - **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel. Quand « Fabriquer & manipuler » est dans les 3 premiers élans, un métier concret (menuisier, mécanicien, électricien, technicien de maintenance) figure dans les 6 métiers proposés.
 - **Métiers** : 39 fiches avec une photo, le quotidien, un témoignage d’exemple, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche ignore les accents et les majuscules, cherche aussi dans le pitch, le quotidien et le parcours (mots du quotidien comme « bois » ou « réparer »), et propose « Vouliez-vous dire : » avec les métiers proches en cas de faute de frappe (« menusier » → Menuisier·ère). On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
 - **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
+- **Comparateur de lycées** : avec au moins 2 lycées gardés, un bouton « Comparer » ouvre un tableau de 2 ou 3 lycées (distance, statut, voies, internat, restauration, apprentissage, adresse, contact, lien Onisep) et un lien « Voir sur une carte » (Google Maps). Tout vient des lycées déjà enregistrés, sans nouvel appel réseau ; les spécialités et les portes ouvertes renvoient vers la fiche Onisep.
 - **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
-- **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés.
+- **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés, avec un comparateur quand 2 lycées ou plus sont gardés.
 - **Pages Crédits et Données personnelles** : accessibles depuis le pied de page. Une page « Signaler un problème ou proposer une idée » (pied de page et Crédits) envoie un message sans compte via le service Forminit (type de message, texte, photo facultative ; navigateur et page joints automatiquement). Le lien GitHub reste disponible, avec la mention qu’un compte GitHub est demandé.
 
 ## Démarrage
@@ -100,6 +101,7 @@ La page **Données personnelles** de l’application détaille tout cela.
     │   ├── Lycees.jsx          recherche de lycées autour de chez soi
     │   ├── Quetes.jsx          quêtes, XP, badges, dé
     │   ├── QuestDock.jsx       barre de quêtes persistante
+    │   ├── ComparateurLycees.jsx  tableau de 2 ou 3 lycées gardés + carte
     │   ├── Resultats.jsx       synthèse (voie, filières, métiers, lycées gardés)
     │   ├── InfoPage.jsx        pages Crédits et Données personnelles
     │   └── SiteFooter.jsx      pied de page commun

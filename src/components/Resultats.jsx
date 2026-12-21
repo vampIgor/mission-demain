@@ -6,6 +6,7 @@ import {
   Check,
   ExternalLink,
   GraduationCap,
+  GitCompare,
   Heart,
   MapPin,
   Route,
@@ -14,6 +15,7 @@ import {
 import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
 import FicheMetier from './FicheMetier.jsx';
+import ComparateurLycees from './ComparateurLycees.jsx';
 
 const VOIE_LABELS = {
   general: 'Lycée général',
@@ -53,6 +55,7 @@ export default function Resultats({
   onRemoveLycee,
 }) {
   const [openJob, setOpenJob] = useState(null);
+  const [compareOpen, setCompareOpen] = useState(false);
 
   const favoriteIds = game.metiers || [];
   const favorites = favoriteIds.map(metierById).filter(Boolean);
@@ -295,6 +298,25 @@ export default function Resultats({
             </div>
           ) : (
             <>
+              {detailed.length >= 2 && (
+                <div className="compare-cta">
+                  <div>
+                    <strong>Compare tes lycées</strong>
+                    <p>
+                      Mets 2 ou 3 lycées côte à côte : distance, statut, voies, internat,
+                      restauration et contact.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setCompareOpen(true)}
+                  >
+                    <GitCompare size={16} /> Comparer
+                  </button>
+                </div>
+              )}
+
               <div className="saved-list">
                 {detailed.map((lycee) => {
                   const voies = lyceeVoies(lycee);
@@ -400,6 +422,10 @@ export default function Resultats({
           onToggle={onToggleMetier}
           onClose={() => setOpenJob(null)}
         />
+      )}
+
+      {compareOpen && detailed.length >= 2 && (
+        <ComparateurLycees lycees={detailed} onClose={() => setCompareOpen(false)} />
       )}
     </>
   );
