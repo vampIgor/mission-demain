@@ -1720,6 +1720,106 @@
   }
 }
 
+/* ---------- Pages Crédits et Données : résumé et blocs « Voir plus » ---------- */
+
+.legal-summary {
+  max-width: 64ch;
+  margin-top: 14px;
+  padding: 16px 20px;
+  background: #fff6ee;
+  border: 1px solid #f4d2bf;
+  border-left: 4px solid var(--coral);
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.legal-summary strong {
+  font-weight: 800;
+}
+
+.legal-details {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.legal-details-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 10px;
+}
+
+.legal-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.legal-details-summary:focus-visible {
+  outline: 3px solid rgba(232, 102, 74, 0.35);
+  outline-offset: 4px;
+}
+
+.legal-details-summary .legal-card-head {
+  margin-bottom: 0;
+  gap: 12px;
+  min-width: 0;
+}
+
+.legal-details-summary h2 {
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.2;
+}
+
+.legal-details-summary .legal-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.legal-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--coral-dark);
+  white-space: nowrap;
+}
+
+.legal-chevron {
+  transition: transform 0.18s ease;
+}
+
+.legal-details[open] .legal-chevron {
+  transform: rotate(180deg);
+}
+
+.legal-more-open {
+  display: none;
+}
+
+.legal-details[open] .legal-more-closed {
+  display: none;
+}
+
+.legal-details[open] .legal-more-open {
+  display: inline;
+}
+
+.legal-details-body {
+  margin-top: 14px;
+}
+
+.legal-details-body .legal-badges {
+  margin-bottom: 12px;
+}
+
 /* ---------- Formulaire de signalement (page Signalement) ---------- */
 
 .legal-links button.text-link {

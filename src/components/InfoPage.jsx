@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   BriefcaseBusiness,
   Check,
+  ChevronDown,
   Clock,
   Database,
   ExternalLink,
@@ -28,16 +29,32 @@ function ExternalTextLink({ href, children }) {
   );
 }
 
+// Bloc « Voir plus » : le détail reste accessible en un clic, sans rien supprimer.
+function PlusBlock({ icon: Icon, title, children }) {
+  return (
+    <details className="legal-card legal-details">
+      <summary className="legal-details-summary">
+        <span className="legal-card-head">
+          <span className="legal-icon">
+            <Icon size={19} />
+          </span>
+          <h2>{title}</h2>
+        </span>
+        <span className="legal-more">
+          <span className="legal-more-closed">Voir plus</span>
+          <span className="legal-more-open">Voir moins</span>
+          <ChevronDown size={18} className="legal-chevron" aria-hidden="true" />
+        </span>
+      </summary>
+      <div className="legal-details-body">{children}</div>
+    </details>
+  );
+}
+
 function CreditsContent({ onOpenPage }) {
   return (
     <div className="legal-cards">
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Database size={19} />
-          </span>
-          <h2>Les lycées et les adresses</h2>
-        </div>
+      <PlusBlock icon={Database} title="Les lycées et les adresses">
         <p>
           Les lycées affichés viennent de l’Annuaire de l’éducation, publié par le ministère de
           l’Éducation nationale. Les adresses sont retrouvées avec la Base Adresse Nationale.
@@ -62,15 +79,9 @@ function CreditsContent({ onOpenPage }) {
             La Base Adresse Nationale
           </ExternalTextLink>
         </div>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <BriefcaseBusiness size={19} />
-          </span>
-          <h2>Les métiers et les formations</h2>
-        </div>
+      <PlusBlock icon={BriefcaseBusiness} title="Les métiers et les formations">
         <p>
           Les fiches métiers, les filières et le quiz sont écrits par Mission Demain. Les salaires sont des
           ordres de grandeur bruts mensuels pour une personne qui débute. Ils changent selon la
@@ -93,29 +104,17 @@ function CreditsContent({ onOpenPage }) {
             Les formations après la 3ème sur Onisep
           </ExternalTextLink>
         </div>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <PenLine size={19} />
-          </span>
-          <h2>Les textes du site</h2>
-        </div>
+      <PlusBlock icon={PenLine} title="Les textes du site">
         <p>
           Les questions du test, les profils, les descriptions des filières et les textes d’aide
           sont rédigés pour Mission Demain. Les résultats sont des pistes pour réfléchir, pas un avis
           d’orientation officiel.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Laptop size={19} />
-          </span>
-          <h2>Les outils techniques</h2>
-        </div>
+      <PlusBlock icon={Laptop} title="Les outils techniques">
         <p>Mission Demain n’a pas de serveur : tout fonctionne dans ton navigateur. Le code du site est publié sous licence MIT.</p>
         <ul className="legal-list">
           <li>
@@ -142,7 +141,7 @@ function CreditsContent({ onOpenPage }) {
             </span>
           </li>
         </ul>
-      </article>
+      </PlusBlock>
 
       <article className="legal-card">
         <div className="legal-card-head">
@@ -188,28 +187,21 @@ function CreditsContent({ onOpenPage }) {
 function DonneesContent() {
   return (
     <div className="legal-cards">
-      <ul className="legal-badges" aria-label="Les engagements de Mission Demain">
-        <li>
-          <Check size={15} /> Pas de compte
-        </li>
-        <li>
-          <Check size={15} /> Pas de cookie de suivi
-        </li>
-        <li>
-          <Check size={15} /> Pas de publicité
-        </li>
-        <li>
-          <Check size={15} /> Pas de serveur Mission Demain
-        </li>
-      </ul>
-
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <HardDrive size={19} />
-          </span>
-          <h2>Ce qui est gardé sur ton appareil</h2>
-        </div>
+      <PlusBlock icon={HardDrive} title="Ce qui est gardé sur ton appareil">
+        <ul className="legal-badges" aria-label="Les engagements de Mission Demain">
+          <li>
+            <Check size={15} /> Pas de compte
+          </li>
+          <li>
+            <Check size={15} /> Pas de cookie de suivi
+          </li>
+          <li>
+            <Check size={15} /> Pas de publicité
+          </li>
+          <li>
+            <Check size={15} /> Pas de serveur Mission Demain
+          </li>
+        </ul>
         <p>
           Mission Demain enregistre tes informations dans le stockage local de ton navigateur (appelé
           « localStorage »). Elles ne quittent pas ton appareil, et chaque profil a son propre
@@ -250,15 +242,9 @@ function DonneesContent() {
           Choisis un surnom plutôt que ton nom complet : une personne qui utilise le même appareil
           peut ouvrir le navigateur et voir ces informations.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Globe size={19} />
-          </span>
-          <h2>Ce qui part sur Internet</h2>
-        </div>
+      <PlusBlock icon={Globe} title="Ce qui part sur Internet">
         <ul className="legal-list">
           <li>
             <strong>Pas de serveur Mission Demain</strong>
@@ -297,43 +283,25 @@ function DonneesContent() {
           Aucune publicité, aucun outil de statistiques, aucun cookie de suivi. Les polices sont
           installées avec le site : rien n’est chargé depuis un service extérieur.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Users size={19} />
-          </span>
-          <h2>Qui peut voir tes informations</h2>
-        </div>
+      <PlusBlock icon={Users} title="Qui peut voir tes informations">
         <p>
           Toi, et toute personne qui utilise cet appareil. Les profils ne sont pas protégés par un
           mot de passe : chacun se choisit sur l’écran d’accueil. Sur un ordinateur partagé (CDI,
           salle informatique), pense à supprimer ton profil à la fin si tu ne veux pas qu’on le
           retrouve.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Clock size={19} />
-          </span>
-          <h2>Combien de temps</h2>
-        </div>
+      <PlusBlock icon={Clock} title="Combien de temps">
         <p>
           Jusqu’à ce que tu supprimes ton profil ou que tu effaces les données de ton navigateur.
           Il n’y a pas de date d’expiration automatique, et aucune copie n’est gardée ailleurs.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <Trash2 size={19} />
-          </span>
-          <h2>Supprimer tes informations</h2>
-        </div>
+      <PlusBlock icon={Trash2} title="Supprimer tes informations">
         <ul className="legal-list">
           <li>
             <strong>Supprimer un profil</strong>
@@ -354,15 +322,9 @@ function DonneesContent() {
         <p className="legal-note">
           Supprimer un profil ne se défait pas : Mission Demain n’en garde aucune copie.
         </p>
-      </article>
+      </PlusBlock>
 
-      <article className="legal-card">
-        <div className="legal-card-head">
-          <span className="legal-icon">
-            <ShieldCheck size={19} />
-          </span>
-          <h2>Tes droits</h2>
-        </div>
+      <PlusBlock icon={ShieldCheck} title="Tes droits">
         <p>
           La loi sur la protection des données (RGPD) te donne le droit de voir tes informations,
           de les corriger et de les effacer. Comme tout reste dans ton navigateur et que Mission Demain ne
@@ -374,7 +336,7 @@ function DonneesContent() {
           par ton établissement, son délégué à la protection des données peut répondre à tes
           questions.
         </p>
-      </article>
+      </PlusBlock>
     </div>
   );
 }
@@ -417,10 +379,22 @@ export default function InfoPage({ page, onBack, backLabel = 'Retour', onOpenPag
           </>
         ) : (
           <>
-            <p className="legal-lead">
-              {credits
-                ? 'Mission Demain est un outil gratuit d’aide à l’orientation après la 3ème. Voici d’où viennent les informations et les outils qui le font fonctionner.'
-                : 'Mission Demain fonctionne sans compte et sans serveur. Ce que tu écris reste dans ton navigateur, sur cet appareil, et rien n’est envoyé à Mission Demain.'}
+            <p className="legal-summary">
+              {credits ? (
+                <>
+                  <strong>Qui fournit quoi :</strong> les lycées viennent de l’Annuaire de
+                  l’éducation (ministère de l’Éducation nationale) et les adresses de la Base
+                  Adresse Nationale. Les fiches métiers, les filières et le quiz sont écrits par
+                  Mission Demain, avec des liens vers Onisep. Les photos viennent de Wikimedia
+                  Commons, sous licence libre.
+                </>
+              ) : (
+                <>
+                  <strong>Pas de compte, pas de cookie de suivi, pas de publicité.</strong> Tout ce
+                  que tu écris reste sur cet appareil, dans ton navigateur. Rien n’est envoyé à
+                  Mission Demain, sauf le formulaire de signalement si tu l’utilises.
+                </>
+              )}
             </p>
             <p className="legal-updated">Dernière mise à jour : {UPDATED}</p>
             {credits ? <CreditsContent onOpenPage={onOpenPage} /> : <DonneesContent />}
