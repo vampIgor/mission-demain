@@ -8,7 +8,6 @@ import {
   Check,
   CircleAlert,
   ExternalLink,
-  Globe,
   GraduationCap,
   Mail,
   MapPin,
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import { fetchLyceesNear, geocodeAddress, hasVoie, lyceeVoies } from '../lib/lycees.js';
 import { LYCEE_RADIUS_OPTIONS as RADIUS_OPTIONS, loadLyceesPrefs, saveLyceesPrefs } from '../lib/profiles.js';
+import SiteLyceeButton from './SiteLyceeButton.jsx';
 
 const ERROR_MESSAGES = {
   ADRESSE_COURTE: 'Écris une adresse ou un code postal un peu plus complet.',
@@ -140,12 +140,7 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
               <ExternalLink size={14} />
             </a>
           )}
-          {web && (
-            <a className="btn btn-small btn-outline" href={web} target="_blank" rel="noreferrer">
-              <Globe size={14} />
-              Site du lycée
-            </a>
-          )}
+          {web && <SiteLyceeButton url={web} />}
           <a className="btn btn-small btn-outline" href={mapsUrl} target="_blank" rel="noreferrer">
             <MapPin size={14} />
             Itinéraire

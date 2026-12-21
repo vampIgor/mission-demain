@@ -14,6 +14,7 @@ import {
 import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
 import FicheMetier from './FicheMetier.jsx';
+import SiteLyceeButton from './SiteLyceeButton.jsx';
 
 const VOIE_LABELS = {
   general: 'Lycée général',
@@ -341,11 +342,7 @@ export default function Resultats({
                               <ExternalLink size={14} />
                             </a>
                           )}
-                          {web && (
-                            <a className="btn btn-small btn-outline" href={web} target="_blank" rel="noreferrer">
-                              Site du lycée
-                            </a>
-                          )}
+                          {web && <SiteLyceeButton url={web} />}
                           {maps && (
                             <a className="btn btn-small btn-outline" href={maps} target="_blank" rel="noreferrer">
                               <MapPin size={14} />

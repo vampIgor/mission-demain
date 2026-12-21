@@ -1,3 +1,22 @@
+/* ---------- Sites des lycées injoignables (#15) ---------- */
+
+.btn.site-lycee-indispo {
+  opacity: 0.6;
+  cursor: default;
+  border-style: dashed;
+}
+
+.btn.site-lycee-indispo:hover {
+  transform: none;
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.btn.site-lycee-verif {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
 /* ---------- Barre de quêtes toujours visible ---------- */
 
 .top-sticky {
