@@ -226,6 +226,10 @@ function DonneesContent() {
             </span>
           </li>
           <li>
+            <strong>Le dernier profil ouvert</strong>
+            <span>Pour rouvrir directement ton espace au prochain chargement.</span>
+          </li>
+          <li>
             <strong>Tes lycées gardés et ta dernière recherche</strong>
             <span>
               Le nom, l’adresse et les voies des lycées gardés, ainsi que la dernière adresse ou le

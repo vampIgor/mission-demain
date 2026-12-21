@@ -14,7 +14,7 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 
 ## Ce que l’app sait faire
 
-- **Profils locaux** : un écran de choix à chaque arrivée. Chaque profil a son prénom, ses réponses, ses favoris et sa progression, séparés des autres. La suppression demande une confirmation.
+- **Profils locaux** : au chargement, le dernier profil ouvert se rouvre directement s’il existe encore ; le bouton « Changer de profil » (puce en haut à droite) affiche la liste. Chaque profil a son prénom, ses réponses, ses favoris et sa progression, séparés des autres. La suppression demande une confirmation.
 - **Quiz d’intérêts** : 12 questions, 6 dimensions (Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer), les matières aimées et la voie préférée.
 - **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel. Quand « Fabriquer & manipuler » est dans les 3 premiers élans, un métier concret (menuisier, mécanicien, électricien, technicien de maintenance) figure dans les 6 métiers proposés.
 - **Métiers** : 39 fiches avec le quotidien, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche ignore les accents et les majuscules, cherche aussi dans le pitch, le quotidien et le parcours (mots du quotidien comme « bois » ou « réparer »), et propose « Vouliez-vous dire : » avec les métiers proches en cas de faute de frappe (« menusier » → Menuisier·ère). On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
@@ -65,7 +65,7 @@ Les crédits complets sont dans la page **Crédits** de l’application.
 ## Données personnelles
 
 - Rien n’est envoyé à l’éditeur du site : pas de serveur, pas de compte.
-- Tout est stocké dans le navigateur, profil par profil : prénom, réponses au test, progression, favoris, lycées gardés, dernière adresse ou code postal.
+- Tout est stocké dans le navigateur, profil par profil : prénom, réponses au test, progression, favoris, lycées gardés, dernière adresse ou code postal. Le dernier profil ouvert est mémorisé pour être rouvert au chargement.
 - La recherche de lycées envoie l’adresse ou le code postal aux services publics (Base Adresse Nationale, Annuaire de l’éducation).
 - Pas de publicité, pas de statistiques, pas de cookies de suivi.
 - Un profil se supprime avec sa puce en haut à droite, ou en effaçant les données du navigateur.

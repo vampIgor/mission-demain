@@ -1,15 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
 import ProfilePicker from './components/ProfilePicker.jsx';
 import ProfileApp from './components/ProfileApp.jsx';
-import { createProfile, deleteProfileData, loadProfiles, saveProfiles } from './lib/profiles.js';
+import {
+  clearLastProfileId,
+  createProfile,
+  deleteProfileData,
+  loadLastProfileId,
+  loadProfiles,
+  saveLastProfileId,
+  saveProfiles,
+} from './lib/profiles.js';
 
 export default function App() {
   const [profiles, setProfiles] = useState(loadProfiles);
-  const [activeId, setActiveId] = useState(null);
+  // Au chargement, on rouvre le dernier profil utilisé s’il existe encore.
+  const [activeId, setActiveId] = useState(() => {
+    const lastId = loadLastProfileId();
+    return loadProfiles().some((profile) => profile.id === lastId) ? lastId : null;
+  });
 
   useEffect(() => {
     saveProfiles(profiles);
   }, [profiles]);
+
+  useEffect(() => {
+    if (activeId) saveLastProfileId(activeId);
+  }, [activeId]);
 
   const active = profiles.find((profile) => profile.id === activeId) || null;
 
@@ -26,6 +42,7 @@ export default function App() {
   const handleDelete = (id) => {
     setProfiles((list) => list.filter((profile) => profile.id !== id));
     deleteProfileData(id);
+    if (loadLastProfileId() === id) clearLastProfileId();
   };
 
   if (!active) {
