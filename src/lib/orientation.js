@@ -3,6 +3,7 @@ import {
   DIM_META,
   DIM_ORDER,
   METIERS,
+  metierDomaine,
   PACKS_GENERAL,
   PACKS_TECHNO,
   PACKS_PRO,
@@ -53,12 +54,24 @@ export function computeProfile(answers) {
   const meta = DIM_META[top];
 
   // 2. Métiers : compatibilité pondérée avec le profil
-  const metiers = METIERS.map((job) => ({
+  const classement = METIERS.map((job) => ({
     ...job,
     match: Math.round(clamp(weightedScore(dims, job.riasec), 0, 99)),
-  }))
-    .sort((a, b) => b.match - a.match)
-    .slice(0, 6);
+  })).sort((a, b) => b.match - a.match);
+
+  const metiers = classement.slice(0, 6);
+  // Si « Fabriquer & manipuler » est dans les 3 premiers élans, on réserve une
+  // place à un métier concret (R en 1er : menuisier, mécanicien, électricien,
+  // technicien de maintenance). Sans cela, un profil très « Aidant·e » n'aurait
+  // que des métiers du soin ou du social.
+  const estMetierConcret = (job) => metierDomaine(job) === 'R' && (job.riasec.R || 0) >= 3;
+  if (ranked.slice(0, 3).includes('R') && !metiers.some(estMetierConcret)) {
+    const meilleurConcret = classement.find(estMetierConcret);
+    if (meilleurConcret) {
+      metiers[metiers.length - 1] = meilleurConcret;
+      metiers.sort((a, b) => b.match - a.match);
+    }
+  }
 
   // 3. Filières : score + petits bonus selon les matières aimées
   const liked = new Set(answers.subjects || []);
