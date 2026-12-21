@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, SkipForward, Sparkles } from 'lucide-react';
 import { ANSWER_LABELS, QUESTIONS, SUBJECTS, VOIE_PREFS } from '../data/quiz.js';
 
 export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
@@ -64,6 +64,12 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     );
   } else if (step === QUESTIONS.length) {
     const selected = answers.subjects || [];
+    // Passer l’étape des matières : `null` veut dire « pas de réponse ».
+    // Les filières sont alors calculées sans bonus matières.
+    const skipSubjects = () => {
+      setAnswers({ ...answers, subjects: selected.length > 0 ? selected : null });
+      setStep(step + 1);
+    };
     content = (
       <div className="quiz-step" key="subjects">
         <p className="quiz-step-label">
@@ -74,8 +80,9 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
           Quelles matières tu aimes bien ?
         </h2>
         <p className="quiz-help">
-          Choisis-en au moins une. Pense aux matières où tu te sens à l’aise, même si tu n’as pas
-          toujours les meilleures notes.
+          Choisis-en une ou plusieurs. Pense aux matières où tu te sens à l’aise, même si tu n’as
+          pas toujours les meilleures notes. Tu peux aussi passer cette étape si tu ne sais pas
+          quoi cocher.
         </p>
         <div className="subject-grid">
           {SUBJECTS.map((subject) => {
@@ -101,14 +108,20 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
               ? 'Aucune matière choisie'
               : `${selected.length} matière${selected.length > 1 ? 's' : ''} choisie${selected.length > 1 ? 's' : ''}`}
           </span>
-          <button
-            className="btn btn-primary"
-            disabled={selected.length === 0}
-            onClick={() => setStep(step + 1)}
-          >
-            Continuer
-            <ArrowRight size={17} />
-          </button>
+          <div className="quiz-footer-actions">
+            <button type="button" className="btn btn-ghost" onClick={skipSubjects}>
+              Passer
+              <SkipForward size={16} />
+            </button>
+            <button
+              className="btn btn-primary"
+              disabled={selected.length === 0}
+              onClick={() => setStep(step + 1)}
+            >
+              Continuer
+              <ArrowRight size={17} />
+            </button>
+          </div>
         </div>
       </div>
     );

@@ -28,7 +28,11 @@ export function emptyAnswers() {
 export function isQuizComplete(answers) {
   if (!answers || !answers.q) return false;
   const allQuestions = QUESTIONS.every((question) => typeof answers.q[question.id] === 'number');
-  return allQuestions && Array.isArray(answers.subjects) && answers.subjects.length > 0;
+  // L’étape des matières peut être passée : `subjects` vaut alors `null`.
+  // Un tableau vide veut dire que l’étape n’est pas encore répondue.
+  const subjectsDone =
+    answers.subjects === null || (Array.isArray(answers.subjects) && answers.subjects.length > 0);
+  return allQuestions && subjectsDone;
 }
 
 export function computeProfile(answers) {
