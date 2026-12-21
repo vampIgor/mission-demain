@@ -1352,3 +1352,113 @@
     border-radius: 12px;
   }
 }
+
+/* ---------- Formulaire de signalement (page Signalement) ---------- */
+
+.legal-links button.text-link {
+  cursor: pointer;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 22px 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.report-field label,
+.report-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.report-help {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.report-field select,
+.report-field textarea,
+.report-field input[type='file'] {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.report-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.report-field input[type='file'] {
+  font-size: 0.85rem;
+  padding: 9px 10px;
+}
+
+.report-field select:focus-visible,
+.report-field textarea:focus-visible,
+.report-field input[type='file']:focus-visible {
+  outline: 3px solid rgba(232, 102, 74, 0.35);
+  outline-offset: 1px;
+}
+
+.report-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b42318;
+}
+
+.report-submit {
+  align-self: flex-start;
+}
+
+.report-done {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: #dff1ea;
+  border: 1px solid rgba(44, 146, 114, 0.25);
+  border-radius: 18px;
+}
+
+.report-done h3 {
+  margin: 0 0 4px;
+  color: var(--teal-deep);
+}
+
+.report-done p {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .report-form {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+}

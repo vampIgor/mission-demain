@@ -1,4 +1,4 @@
-import { Github, GraduationCap } from 'lucide-react';
+import { Github, GraduationCap, MessageCircle } from 'lucide-react';
 
 // Pied de page commun à tous les écrans (choix du profil et application).
 export default function SiteFooter({ onOpenInfo }) {
@@ -37,13 +37,19 @@ export default function SiteFooter({ onOpenInfo }) {
                 <span aria-hidden="true">·</span>
               </>
             )}
+            {onOpenInfo && (
+              <button type="button" onClick={() => onOpenInfo('signaler')}>
+                <MessageCircle size={14} aria-hidden="true" />
+                Un problème ou une idée ? Écris-nous (sans compte)
+              </button>
+            )}
             <a
               href="https://github.com/vampIgor/mission-demain"
               target="_blank"
               rel="noreferrer"
             >
               <Github size={14} aria-hidden="true" />
-              Un problème ou une idée ? Dis-le sur GitHub
+              Ou dis-le sur GitHub
             </a>
           </div>
         </div>

@@ -28,6 +28,17 @@ import {
   saveSavedLycees,
 } from '../lib/profiles.js';
 
+// Nom lisible de chaque écran, joint au formulaire de signalement.
+const VIEW_LABELS = {
+  accueil: 'Accueil',
+  quiz: 'Quiz',
+  profil: 'Mon profil',
+  metiers: 'Métiers',
+  lycees: 'Lycées',
+  resultats: 'Résultats',
+  quetes: 'Quêtes',
+};
+
 export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
   const [view, setView] = useState('accueil');
   const [answers, setAnswers] = useState(profile.answers);
@@ -107,8 +118,8 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  // Dernier écran principal : le bouton « Retour » des pages Crédits et Données
-  // personnelles ramène là où on était.
+  // Dernier écran principal : le bouton « Retour » des pages Crédits, Données
+  // personnelles et Signalement ramène là où on était.
   const lastMainView = useRef('accueil');
 
   useEffect(() => {
@@ -116,7 +127,9 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
   }, [view]);
 
   useEffect(() => {
-    if (view !== 'credits' && view !== 'donnees') lastMainView.current = view;
+    if (view !== 'credits' && view !== 'donnees' && view !== 'signaler') {
+      lastMainView.current = view;
+    }
   }, [view]);
 
   const goTo = (next, anchor) => {
@@ -191,7 +204,11 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
     { id: 'resultats', label: 'Résultats', icon: ListChecks, action: () => goTo('resultats') },
   ];
   const activeNav =
-    view === 'quiz' ? 'profil' : view === 'credits' || view === 'donnees' ? null : view;
+    view === 'quiz'
+      ? 'profil'
+      : view === 'credits' || view === 'donnees' || view === 'signaler'
+        ? null
+        : view;
 
   return (
     <div className="app has-dock">
@@ -345,11 +362,13 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
           />
         )}
 
-        {(view === 'credits' || view === 'donnees') && (
+        {(view === 'credits' || view === 'donnees' || view === 'signaler') && (
           <InfoPage
             page={view}
             onBack={() => goTo(lastMainView.current)}
             backLabel="Retour à l’application"
+            onOpenPage={(page) => goTo(page)}
+            reportSource={VIEW_LABELS[lastMainView.current] || lastMainView.current}
           />
         )}
       </main>

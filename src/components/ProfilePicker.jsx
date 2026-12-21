@@ -68,7 +68,13 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
           </div>
         </header>
         <main className="legal-main">
-          <InfoPage page={info} onBack={() => setInfo(null)} backLabel="Retour à l’accueil" />
+          <InfoPage
+            page={info}
+            onBack={() => setInfo(null)}
+            backLabel="Retour à l’accueil"
+            onOpenPage={setInfo}
+            reportSource="Choix du profil"
+          />
         </main>
         <SiteFooter onOpenInfo={setInfo} />
       </div>
