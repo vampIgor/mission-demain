@@ -15,6 +15,7 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
+import Signalement from './Signalement.jsx';
 
 const UPDATED = 'Décembre 2026';
 
@@ -27,7 +28,7 @@ function ExternalTextLink({ href, children }) {
   );
 }
 
-function CreditsContent() {
+function CreditsContent({ onOpenPage }) {
   return (
     <div className="legal-cards">
       <article className="legal-card">
@@ -128,6 +129,13 @@ function CreditsContent() {
             <strong>Fontsource</strong>
             <span>Polices DM Sans et Fraunces (licence SIL Open Font License).</span>
           </li>
+          <li>
+            <strong>Forminit</strong>
+            <span>
+              Formulaire de signalement : service externe qui envoie le message par e-mail à
+              l’auteur du site (hébergé dans l’Union européenne).
+            </span>
+          </li>
         </ul>
       </article>
 
@@ -144,15 +152,27 @@ function CreditsContent() {
           qui t’a fait découvrir Mission Demain : ton professeur principal ou le psy-EN de ton lycée.
         </p>
         <p>
-          Tu as trouvé un problème sur le site ou tu as une idée d’amélioration ? Le projet est
-          ouvert sur GitHub : tu peux le signaler directement dans son espace de suivi.
+          Tu as trouvé un problème sur le site ou tu as une idée d’amélioration ? Tu peux nous
+          écrire sans compte : le formulaire est sur le site, et ton message part par e-mail à
+          l’auteur de Mission Demain. Ne mets pas d’information personnelle dans le message (ni
+          ton nom, ni ton adresse, ni le nom de ton lycée).
+        </p>
+        <p>
+          Tu peux aussi ouvrir un ticket sur GitHub, mais GitHub demande un compte. Si tu n’en as
+          pas, demande à un adulte (professeur, parent) de t’aider à en créer un.
         </p>
         <div className="legal-links">
+          {onOpenPage && (
+            <button type="button" className="text-link" onClick={() => onOpenPage('signaler')}>
+              Écrire un message (sans compte)
+              <MessageCircle size={14} />
+            </button>
+          )}
           <ExternalTextLink href="https://github.com/vampIgor/mission-demain">
             Le projet sur GitHub
           </ExternalTextLink>
           <ExternalTextLink href="https://github.com/vampIgor/mission-demain/issues/new">
-            Signaler un problème ou proposer une idée
+            Signaler un problème ou proposer une idée (compte GitHub)
           </ExternalTextLink>
         </div>
       </article>
@@ -228,8 +248,19 @@ function DonneesContent() {
         </div>
         <ul className="legal-list">
           <li>
-            <strong>Rien n’est envoyé à Mission Demain</strong>
-            <span>Le site n’a pas de serveur et ne reçoit aucune donnée.</span>
+            <strong>Pas de serveur Mission Demain</strong>
+            <span>
+              Le site n’a pas de serveur. Seul le formulaire de signalement, si tu l’envoies,
+              transmet ton message (voir ci-dessous).
+            </span>
+          </li>
+          <li>
+            <strong>Le formulaire de signalement</strong>
+            <span>
+              Seulement si tu envoies un message : le texte, la photo éventuelle, la page et ton
+              navigateur partent vers Forminit, un service externe qui les envoie par e-mail à
+              l’auteur de Mission Demain.
+            </span>
           </li>
           <li>
             <strong>La recherche de lycées</strong>
@@ -335,8 +366,9 @@ function DonneesContent() {
   );
 }
 
-export default function InfoPage({ page, onBack, backLabel = 'Retour' }) {
+export default function InfoPage({ page, onBack, backLabel = 'Retour', onOpenPage, reportSource }) {
   const credits = page === 'credits';
+  const signaler = page === 'signaler';
   return (
     <div className="legal-page">
       <div className="container legal-container">
@@ -347,17 +379,40 @@ export default function InfoPage({ page, onBack, backLabel = 'Retour' }) {
           </button>
         )}
         <span className="eyebrow">
-          {credits ? <Sparkles size={14} /> : <ShieldCheck size={14} />}
-          {credits ? 'À propos de Mission Demain' : 'Ta vie privée'}
+          {signaler ? <MessageCircle size={14} /> : credits ? <Sparkles size={14} /> : <ShieldCheck size={14} />}
+          {signaler ? 'Sans compte' : credits ? 'À propos de Mission Demain' : 'Ta vie privée'}
         </span>
-        <h1>{credits ? 'Crédits' : 'Données personnelles'}</h1>
-        <p className="legal-lead">
-          {credits
-            ? 'Mission Demain est un outil gratuit d’aide à l’orientation après la 3ème. Voici d’où viennent les informations et les outils qui le font fonctionner.'
-            : 'Mission Demain fonctionne sans compte et sans serveur. Ce que tu écris reste dans ton navigateur, sur cet appareil, et rien n’est envoyé à Mission Demain.'}
-        </p>
-        <p className="legal-updated">Dernière mise à jour : {UPDATED}</p>
-        {credits ? <CreditsContent /> : <DonneesContent />}
+        <h1>
+          {signaler
+            ? 'Signaler un problème ou proposer une idée'
+            : credits
+              ? 'Crédits'
+              : 'Données personnelles'}
+        </h1>
+        {signaler ? (
+          <>
+            <p className="legal-lead">
+              Tu n’as pas besoin de compte. Écris ton message ci-dessous : il est envoyé par e-mail
+              à l’auteur de Mission Demain.
+            </p>
+            <Signalement
+              source={reportSource}
+              onBack={onBack}
+              backLabel={backLabel}
+              onOpenPage={onOpenPage}
+            />
+          </>
+        ) : (
+          <>
+            <p className="legal-lead">
+              {credits
+                ? 'Mission Demain est un outil gratuit d’aide à l’orientation après la 3ème. Voici d’où viennent les informations et les outils qui le font fonctionner.'
+                : 'Mission Demain fonctionne sans compte et sans serveur. Ce que tu écris reste dans ton navigateur, sur cet appareil, et rien n’est envoyé à Mission Demain.'}
+            </p>
+            <p className="legal-updated">Dernière mise à jour : {UPDATED}</p>
+            {credits ? <CreditsContent onOpenPage={onOpenPage} /> : <DonneesContent />}
+          </>
+        )}
       </div>
     </div>
   );
