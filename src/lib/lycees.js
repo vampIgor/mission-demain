@@ -166,6 +166,14 @@ export function hasVoie(lycee, voie) {
   return false;
 }
 
+// Oui (1) / Non (0) / inconnu (null) : l'Annuaire donne 1 ou 0, mais un lycée
+// gardé avant la mise à jour n'a pas encore l'information.
+function triState(value) {
+  if (value === 1 || value === '1' || value === true) return 1;
+  if (value === 0 || value === '0' || value === false) return 0;
+  return null;
+}
+
 // Version allégée d'un lycée, gardée sur l'appareil pour la page « Mes résultats ».
 export function compactLycee(lycee) {
   return {
@@ -184,6 +192,12 @@ export function compactLycee(lycee) {
     distance: typeof lycee.distance === 'number' ? lycee.distance : null,
     ficheOnisep: lycee.fiche_onisep || '',
     web: lycee.web || '',
+    // Contact et options : déjà fournis par la recherche, utiles pour comparer.
+    telephone: lycee.telephone || '',
+    mail: lycee.mail || '',
+    hebergement: triState(lycee.hebergement),
+    restauration: triState(lycee.restauration),
+    apprentissage: triState(lycee.apprentissage),
   };
 }
 
@@ -206,5 +220,10 @@ export function normalizeSavedLycee(raw) {
     distance: typeof raw.distance === 'number' ? raw.distance : null,
     ficheOnisep: text(raw.ficheOnisep),
     web: text(raw.web),
+    telephone: text(raw.telephone),
+    mail: text(raw.mail),
+    hebergement: triState(raw.hebergement),
+    restauration: triState(raw.restauration),
+    apprentissage: triState(raw.apprentissage),
   };
 }
