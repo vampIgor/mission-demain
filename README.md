@@ -18,7 +18,7 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 - **Quiz d’intérêts** : 12 questions, 6 dimensions (Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer), les matières aimées et la voie préférée.
 - **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel.
 - **Métiers** : 39 fiches avec le quotidien, le parcours après la 3e, un salaire indicatif et le lien Onisep. On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
-- **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep.
+- **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
 - **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
 - **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés.
 - **Pages Crédits et Données personnelles** : accessibles depuis le pied de page.

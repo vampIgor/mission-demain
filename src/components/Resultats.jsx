@@ -374,6 +374,14 @@ export default function Resultats({
                 </p>
               )}
 
+              <div className="results-note">
+                <p>
+                  <strong>Liens officiels :</strong> le site du lycée et la fiche Onisep viennent de
+                  l’annuaire de l’État. Certaines fiches ne sont pas à jour : si un lien ne s’ouvre
+                  pas, cherche le lycée par son nom sur un moteur de recherche.
+                </p>
+              </div>
+
               <div className="results-actions">
                 <button className="btn btn-outline" onClick={onGoLycees}>
                   <MapPin size={16} />

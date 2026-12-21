@@ -494,6 +494,11 @@ export default function Lycees({
                       choisir.
                     </p>
                     <p>
+                      <strong>Liens officiels :</strong> le site du lycée et la fiche Onisep viennent
+                      de l’annuaire de l’État. Certaines fiches ne sont pas à jour : si un lien ne
+                      s’ouvre pas, cherche le lycée par son nom sur un moteur de recherche.
+                    </p>
+                    <p>
                       Données : Annuaire de l’éducation (Ministère de l’Éducation nationale), licence
                       ouverte. Adresses : Base Adresse Nationale.
                     </p>
