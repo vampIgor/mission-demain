@@ -674,6 +674,13 @@
   color: var(--ink-soft);
 }
 
+.jobs-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 /* ---------- Quêtes : prochaine étape ---------- */
 
 .next-quest.top {

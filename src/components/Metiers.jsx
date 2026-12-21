@@ -8,7 +8,8 @@ import {
   Sparkles,
   BriefcaseBusiness,
 } from 'lucide-react';
-import { DIM_META, DIM_ORDER, METIERS, metierDomaine } from '../data/metiers.js';
+import { DIM_META, DIM_ORDER, METIERS, metierDomaine, metierSearchName } from '../data/metiers.js';
+import { chercherMetiers, preparerRecherche } from '../lib/rechercheMetiers.js';
 import { XP } from '../lib/game.js';
 import JeuxMetiers from './JeuxMetiers.jsx';
 import FicheMetier from './FicheMetier.jsx';
@@ -29,8 +30,11 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
     return map;
   }, [profile]);
 
+  const indexRecherche = useMemo(() => preparerRecherche(METIERS), []);
+  const recherche = useMemo(() => chercherMetiers(indexRecherche, query), [indexRecherche, query]);
+  const suggestions = recherche.suggestions;
+
   const jobs = useMemo(() => {
-    const needle = query.trim().toLowerCase();
     return METIERS.map((job) => ({
       ...job,
       domaine: metierDomaine(job),
@@ -38,18 +42,12 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
     }))
       .filter((job) => domaine === 'all' || job.domaine === domaine)
       .filter((job) => !onlyFavs || favorites.includes(job.id))
-      .filter((job) => {
-        if (!needle) return true;
-        return [job.nom, job.pitch, job.quotidien, job.apres]
-          .join(' ')
-          .toLowerCase()
-          .includes(needle);
-      })
+      .filter((job) => !recherche.ids || recherche.ids.has(job.id))
       .sort((a, b) => {
         const diff = (b.match ?? -1) - (a.match ?? -1);
         return diff !== 0 ? diff : a.nom.localeCompare(b.nom, 'fr');
       });
-  }, [query, domaine, onlyFavs, favorites, matchById]);
+  }, [domaine, onlyFavs, favorites, matchById, recherche]);
 
   return (
     <>
@@ -163,14 +161,33 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
               <h2>
                 {onlyFavs && favorites.length === 0
                   ? 'Aucun métier favori pour l’instant.'
-                  : 'Aucun métier pour cette recherche.'}
+                  : suggestions.length > 0
+                    ? 'Vouliez-vous dire :'
+                    : 'Aucun métier pour cette recherche.'}
               </h2>
+              {suggestions.length > 0 && !(onlyFavs && favorites.length === 0) && (
+                <div className="jobs-suggestions">
+                  {suggestions.map((job) => (
+                    <button
+                      key={job.id}
+                      type="button"
+                      className="suggest-btn"
+                      onClick={() => setQuery(metierSearchName(job))}
+                    >
+                      <span aria-hidden="true">{job.emoji}</span>
+                      {job.nom}
+                    </button>
+                  ))}
+                </div>
+              )}
               <p>
                 {onlyFavs && favorites.length === 0
                   ? 'Touche le cœur sur un métier pour le retrouver ici, puis reviens avec le filtre « Mes favoris ».'
-                  : onlyFavs
-                    ? 'Aucun de tes favoris ne correspond à cette recherche. Efface la recherche ou change de domaine.'
-                    : 'Essaie un autre mot ou choisis « Tous » pour revoir la liste complète.'}
+                  : suggestions.length > 0
+                    ? 'Touche un métier pour l’afficher, ou essaie un autre mot.'
+                    : onlyFavs
+                      ? 'Aucun de tes favoris ne correspond à cette recherche. Efface la recherche ou change de domaine.'
+                      : 'Essaie un autre mot ou choisis « Tous » pour revoir la liste complète.'}
               </p>
             </div>
           ) : (
