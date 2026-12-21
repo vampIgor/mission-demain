@@ -1,4 +1,5 @@
 import { METIER_DETAILS } from './metiers-details.js';
+import { TEMOIGNAGES_METIERS } from './metiers-temoignages.js';
 
 export const DIM_META = {
   R: {
@@ -381,8 +382,12 @@ const METIERS_BASE = [
   },
 ];
 
-// On ajoute à chaque métier son salaire indicatif et son quotidien.
-export const METIERS = METIERS_BASE.map((job) => ({ ...job, ...METIER_DETAILS[job.id] }));
+// On ajoute à chaque métier son salaire indicatif, son quotidien et son témoignage.
+export const METIERS = METIERS_BASE.map((job) => ({
+  ...job,
+  ...METIER_DETAILS[job.id],
+  temoignage: TEMOIGNAGES_METIERS[job.id],
+}));
 
 export function metierById(id) {
   return METIERS.find((job) => job.id === id) || null;

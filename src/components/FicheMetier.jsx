@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Banknote, BriefcaseBusiness, ExternalLink, Heart, Route, X } from 'lucide-react';
+import { Banknote, BriefcaseBusiness, ExternalLink, Heart, Quote, Route, X } from 'lucide-react';
 import { metierLinks } from '../data/metiers.js';
+import { MEDIAS_METIERS, metierPhotoUrl } from '../data/metiers-medias.js';
 import { XP } from '../lib/game.js';
 
 export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
@@ -17,6 +18,8 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
 
   if (!job) return null;
   const links = metierLinks(job);
+  const media = MEDIAS_METIERS[job.id];
+  const temoignage = job.temoignage;
   const salaire =
     typeof job.salaireMin === 'number' ? `${job.salaire} brut / mois` : 'Variable selon l’entreprise';
 
@@ -46,6 +49,24 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
 
         <p className="fiche-pitch">{job.pitch}</p>
 
+        {media && (
+          <figure className="fiche-photo">
+            <img
+              src={metierPhotoUrl(job.id)}
+              alt={media.alt}
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <figcaption>
+              Photo : {media.auteur} · {media.licence} ·{' '}
+              <a href={media.source} target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+            </figcaption>
+          </figure>
+        )}
+
         <div className="fiche-grid">
           <div className="fiche-block">
             <h3>
@@ -69,6 +90,19 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
             <small>Ordre de grandeur : ça dépend de la région, de l’entreprise et de l’expérience.</small>
           </div>
         </div>
+
+        {temoignage && (
+          <div className="fiche-block fiche-temoignage">
+            <h3>
+              <Quote size={15} /> Témoignage
+            </h3>
+            <blockquote>
+              <p>«&nbsp;{temoignage.texte}&nbsp;»</p>
+              <footer>{temoignage.auteur}</footer>
+            </blockquote>
+            <small>Exemple réaliste rédigé pour le site.</small>
+          </div>
+        )}
 
         <div className="fiche-links">
           {links.map((link) => (

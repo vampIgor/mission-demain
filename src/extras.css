@@ -356,6 +356,59 @@
   color: var(--ink-faint);
 }
 
+.fiche-photo {
+  margin: 16px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f1ece3;
+}
+
+.fiche-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.fiche-photo figcaption {
+  padding: 6px 12px 7px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--ink-faint);
+}
+
+.fiche-photo figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.fiche-temoignage {
+  margin-top: 10px;
+  border-left: 3px solid var(--coral);
+}
+
+.fiche-temoignage blockquote {
+  margin: 6px 0 0;
+}
+
+.fiche-temoignage blockquote p {
+  margin: 0;
+  font-style: italic;
+}
+
+.fiche-temoignage blockquote footer {
+  margin-top: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.fiche-temoignage small {
+  margin-top: 6px;
+}
+
 .fiche-links {
   display: flex;
   flex-wrap: wrap;
