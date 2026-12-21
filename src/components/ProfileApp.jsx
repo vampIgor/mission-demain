@@ -23,8 +23,11 @@ import { computeProfile, emptyAnswers, isQuizComplete } from '../lib/orientation
 import { addToList, badgeList, levelInfo, toggleInList, xpTotal } from '../lib/game.js';
 import { compactLycee } from '../lib/lycees.js';
 import {
+  loadQuestions,
   loadSavedLycees,
   profileInitial,
+  MAX_QUESTIONS,
+  saveQuestions,
   saveSavedLycees,
 } from '../lib/profiles.js';
 
@@ -44,6 +47,7 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
   const [answers, setAnswers] = useState(profile.answers);
   const [game, setGame] = useState(profile.game);
   const [savedLycees, setSavedLycees] = useState(() => loadSavedLycees(profile.id));
+  const [questions, setQuestions] = useState(() => loadQuestions(profile.id));
   const savedLyceesRef = useRef(savedLycees);
   const [toastQueue, setToastQueue] = useState([]);
   const toast = toastQueue[0] || null;
@@ -196,6 +200,24 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
     );
   };
 
+  // Carnet de questions : enregistré dans l’espace du profil, comme les lycées gardés.
+  const addQuestion = (text) => {
+    setQuestions((list) => {
+      if (list.length >= MAX_QUESTIONS) return list;
+      const next = [...list, text];
+      saveQuestions(profile.id, next);
+      return next;
+    });
+  };
+
+  const removeQuestion = (index) => {
+    setQuestions((list) => {
+      const next = list.filter((_, position) => position !== index);
+      saveQuestions(profile.id, next);
+      return next;
+    });
+  };
+
   const navItems = [
     { id: 'accueil', label: 'Accueil', icon: Compass, action: () => goTo('accueil') },
     { id: 'profil', label: 'Mon profil', icon: Heart, action: openProfil },
@@ -344,6 +366,9 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
             profileName={profile.name}
             game={game}
             savedLycees={savedLycees}
+            questions={questions}
+            onAddQuestion={addQuestion}
+            onRemoveQuestion={removeQuestion}
             onGoQuiz={() => setView('quiz')}
             onGoProfil={() => goTo('profil')}
             onGoMetiers={() => goTo('metiers')}

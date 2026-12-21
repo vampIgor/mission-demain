@@ -21,7 +21,7 @@ Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de 
 - **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
 - **Comparateur de lycées** : avec au moins 2 lycées gardés, un bouton « Comparer » ouvre un tableau de 2 ou 3 lycées (distance, statut, voies, internat, restauration, apprentissage, adresse, contact, lien Onisep) et un lien « Voir sur une carte » (Google Maps). Tout vient des lycées déjà enregistrés, sans nouvel appel réseau ; les spécialités et les portes ouvertes renvoient vers la fiche Onisep.
 - **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
-- **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés, avec un comparateur quand 2 lycées ou plus sont gardés. Quand le test est fait, un bouton « Imprimer mes résultats » ouvre l’impression du navigateur (ou l’enregistrement en PDF) : une feuille de style d’impression masque le menu, le pied de page et les boutons, et affiche en tête le prénom du profil et la date du jour.
+- **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés, avec un comparateur quand 2 lycées ou plus sont gardés. Un carnet « Mes questions » permet d’ajouter et de supprimer jusqu’à 10 questions à poser au professeur principal, au psy-EN ou au CIO (200 caractères par question), gardées dans le profil. Quand le test est fait, un bouton « Imprimer mes résultats » ouvre l’impression du navigateur (ou l’enregistrement en PDF) : une feuille de style d’impression masque le menu, le pied de page et les boutons, et affiche en tête le prénom du profil et la date du jour.
 - **Pages Crédits et Données personnelles** : accessibles depuis le pied de page. Une page « Signaler un problème ou proposer une idée » (pied de page et Crédits) envoie un message sans compte via le service Forminit (type de message, texte, photo facultative ; navigateur et page joints automatiquement). Le lien GitHub reste disponible, avec la mention qu’un compte GitHub est demandé.
 
 ## Démarrage
@@ -67,7 +67,7 @@ Les crédits complets sont dans la page **Crédits** de l’application.
 ## Données personnelles
 
 - Rien n’est envoyé à l’éditeur du site : pas de serveur, pas de compte.
-- Tout est stocké dans le navigateur, profil par profil : prénom, réponses au test, progression, favoris, lycées gardés, dernière adresse ou code postal. Le dernier profil ouvert est mémorisé pour être rouvert au chargement.
+- Tout est stocké dans le navigateur, profil par profil : prénom, réponses au test, progression, favoris, lycées gardés, questions à poser, dernière adresse ou code postal. Le dernier profil ouvert est mémorisé pour être rouvert au chargement.
 - La recherche de lycées envoie l’adresse ou le code postal aux services publics (Base Adresse Nationale, Annuaire de l’éducation).
 - Pas de publicité, pas de statistiques, pas de cookies de suivi.
 - Un profil se supprime avec sa puce en haut à droite, ou en effaçant les données du navigateur.
@@ -101,6 +101,7 @@ La page **Données personnelles** de l’application détaille tout cela.
     │   ├── Lycees.jsx          recherche de lycées autour de chez soi
     │   ├── Quetes.jsx          quêtes, XP, badges, dé
     │   ├── QuestDock.jsx       barre de quêtes persistante
+    │   ├── CarnetQuestions.jsx   carnet de questions à poser (ajout, suppression)
     │   ├── ComparateurLycees.jsx  tableau de 2 ou 3 lycées gardés + carte
     │   ├── Resultats.jsx       synthèse (voie, filières, métiers, lycées gardés)
     │   ├── InfoPage.jsx        pages Crédits et Données personnelles
