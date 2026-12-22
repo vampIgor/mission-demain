@@ -121,4 +121,4 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
 - Textes visibles en français simple, avec des phrases courtes et des mots simples.
 - Pour les textes traduits : `const t = useT();` puis `t('espace.clé')` dans les composants, et les dictionnaires dans `src/i18n/<langue>/<espace>.js`. Ajouter une clé dans les 6 langues ; le français sert de référence et de repli. Les variables s’écrivent `{nom}`, les pluriels `{ one: '…', other: '…' }` avec `{count}`.
 - Les textes des données (métiers, filières, photos) sont dans l’espace `donnees` des dictionnaires et appliqués à l’affichage par `src/lib/localiser.js` ; les fichiers de `src/data/` restent en français et servent de référence.
-- Ne pas traduire : les noms propres et sigles (Mission Demain, Onisep, psy-EN, CIO, CAP, BTS, XP…), ni les contenus éditoriaux laissés en français (lycées, pages d’information, témoignages cités).
+- Ne pas traduire : les noms propres et sigles (Mission Demain, Onisep, psy-EN, CIO, CAP, BTS, XP…), ni les contenus éditoriaux laissés en français (lycées, témoignages cités).
