@@ -17,6 +17,7 @@ import {
 import { DIM_META } from '../data/metiers.js';
 import { XP } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
+import { localiserMetier, localiserPack } from '../lib/localiser.js';
 import FicheMetier from './FicheMetier.jsx';
 
 const VOIE_INFO = {
@@ -31,22 +32,23 @@ function packSubtitle(pack) {
 
 function PackCard({ pack, featured, liked, onToggle }) {
   const t = useT();
+  const p = localiserPack(pack, t);
   return (
     <article className={`pack-card ${featured ? 'featured' : ''} ${liked ? 'liked' : ''}`}>
       <div className="pack-head">
         <div>
           {featured && <span className="pack-star">{t('profil.packs.featured')}</span>}
-          <h4>{pack.nom}</h4>
-          <p className="pack-sub">{packSubtitle(pack)}</p>
+          <h4>{p.nom}</h4>
+          <p className="pack-sub">{packSubtitle(p)}</p>
         </div>
-        <span className="match-badge">{pack.match}%</span>
+        <span className="match-badge">{p.match}%</span>
       </div>
 
-      {pack.specs ? (
+      {p.specs ? (
         <div className="pack-specs">
           <span className="pack-label">{t('profil.packs.specs')}</span>
           <div className="spec-list">
-            {pack.specs.map((spec) => (
+            {p.specs.map((spec) => (
               <span className="spec-chip" key={spec}>
                 {spec}
               </span>
@@ -54,12 +56,12 @@ function PackCard({ pack, featured, liked, onToggle }) {
           </div>
         </div>
       ) : (
-        <p className="pack-desc">{pack.desc}</p>
+        <p className="pack-desc">{p.desc}</p>
       )}
 
       <div className="pack-examples">
         <span className="pack-label">{t('profil.packs.examples')}</span>
-        <p>{pack.examples}</p>
+        <p>{p.examples}</p>
       </div>
 
       <button
@@ -201,7 +203,8 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
           </div>
 
           <div className="jobs-grid">
-            {profile.metiers.map((job) => {
+            {profile.metiers.map((baseJob) => {
+              const job = localiserMetier(baseJob, t);
               const liked = game.metiers.includes(job.id);
               return (
                 <article className={`job-card ${liked ? 'seen' : ''}`} key={job.id}>

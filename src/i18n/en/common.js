@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Site language',
   contentNotice:
-    'Some detailed content (career sheets, study paths, schools and information pages) is still in French for now.',
+    'Some detailed content (schools and information pages) is still in French for now.',
   brandHome: 'Mission Demain, back to home',
   nav: {
     home: 'Home',

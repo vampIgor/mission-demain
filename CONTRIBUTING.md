@@ -80,10 +80,11 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
     │   ├── game.js             XP, niveaux, quêtes, badges, missions
     │   ├── profiles.js         stockage local des profils
     │   ├── lang.js             langues, traduction, dates et nombres localisés
-    │   └── i18n.jsx            contexte React (I18nProvider, useT, useI18n)
+    │   ├── i18n.jsx            contexte React (I18nProvider, useT, useI18n)
+    │   └── localiser.js        traduit à l’affichage les métiers et les filières
     ├── i18n/
     │   ├── fr.js, en.js, es.js, it.js, pt.js, de.js   langues disponibles
-    │   └── <langue>/<espace>.js   dictionnaires (common, chrome, picker, home, quiz, profil, metiers, jeux, quetes, lycees, resultats, legal)
+    │   └── <langue>/<espace>.js   dictionnaires (common, chrome, picker, home, quiz, profil, metiers, jeux, quetes, lycees, resultats, legal, donnees)
     ├── styles.css              styles principaux
     ├── game.css                styles de la partie ludique
     ├── profiles.css            styles des profils
@@ -119,4 +120,5 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
 - Styles dans les fichiers CSS existants (`styles.css`, `extras.css`, `game.css`, `profiles.css`) ; les classes sont en français (`fiche-photo`, `question-list`…).
 - Textes visibles en français simple, avec des phrases courtes et des mots simples.
 - Pour les textes traduits : `const t = useT();` puis `t('espace.clé')` dans les composants, et les dictionnaires dans `src/i18n/<langue>/<espace>.js`. Ajouter une clé dans les 6 langues ; le français sert de référence et de repli. Les variables s’écrivent `{nom}`, les pluriels `{ one: '…', other: '…' }` avec `{count}`.
-- Ne pas traduire : les noms propres et sigles (Mission Demain, Onisep, psy-EN, CIO, CAP, BTS, XP…), ni les contenus éditoriaux laissés en français (fiches métiers, filières, quêtes, lycées, pages d’information).
+- Les textes des données (métiers, filières, photos) sont dans l’espace `donnees` des dictionnaires et appliqués à l’affichage par `src/lib/localiser.js` ; les fichiers de `src/data/` restent en français et servent de référence.
+- Ne pas traduire : les noms propres et sigles (Mission Demain, Onisep, psy-EN, CIO, CAP, BTS, XP…), ni les contenus éditoriaux laissés en français (lycées, pages d’information, témoignages cités).

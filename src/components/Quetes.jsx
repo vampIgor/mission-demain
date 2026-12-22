@@ -22,6 +22,7 @@ import {
   xpTotal,
 } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
+import { localiserMetier } from '../lib/localiser.js';
 
 const PIP_MAP = {
   1: [4],
@@ -97,6 +98,10 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
 
   const mission = result?.mission;
   const missionDone = mission ? game.missions.includes(mission.id) : false;
+  const surprise = useMemo(
+    () => (result ? localiserMetier(result.metier, t) : null),
+    [result, t]
+  );
 
   return (
     <>
@@ -267,44 +272,44 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
               <div className="mission-card random-job">
                 <div className="mission-head">
                   <span className="mission-emoji" aria-hidden="true">
-                    {result.metier.emoji}
+                    {surprise.emoji}
                   </span>
                   <div>
                     <span className="pack-label">{t('quetes.surprise.label')}</span>
-                    <h3>{result.metier.nom}</h3>
+                    <h3>{surprise.nom}</h3>
                   </div>
                 </div>
-                <p>{result.metier.pitch}</p>
+                <p>{surprise.pitch}</p>
                 <div className="job-salaire">
                   <Banknote size={14} />
-                  {typeof result.metier.salaireMin === 'number'
-                    ? t('quetes.surprise.salary', { salaire: result.metier.salaire })
+                  {typeof surprise.salaireMin === 'number'
+                    ? t('quetes.surprise.salary', { salaire: surprise.salaire })
                     : t('quetes.surprise.salaryVariable')}
                 </div>
                 <div className="job-after">
                   <span>{t('quetes.surprise.after')}</span>
-                  <p>{result.metier.apres}</p>
+                  <p>{surprise.apres}</p>
                 </div>
                 <div className="job-card-actions">
                   <button
                     type="button"
                     className="explore-btn"
-                    onClick={() => setOpenJob(result.metier)}
+                    onClick={() => setOpenJob(surprise)}
                   >
                     <BookOpen size={15} /> {t('quetes.surprise.seeSheet')}
                   </button>
                   {onToggleMetier && (
                     <button
                       type="button"
-                      className={`explore-btn fav ${game.metiers.includes(result.metier.id) ? 'done' : ''}`}
-                      onClick={() => onToggleMetier(result.metier.id)}
-                      aria-pressed={game.metiers.includes(result.metier.id)}
+                      className={`explore-btn fav ${game.metiers.includes(surprise.id) ? 'done' : ''}`}
+                      onClick={() => onToggleMetier(surprise.id)}
+                      aria-pressed={game.metiers.includes(surprise.id)}
                     >
                       <Heart
                         size={15}
-                        fill={game.metiers.includes(result.metier.id) ? 'currentColor' : 'none'}
+                        fill={game.metiers.includes(surprise.id) ? 'currentColor' : 'none'}
                       />
-                      {game.metiers.includes(result.metier.id)
+                      {game.metiers.includes(surprise.id)
                         ? t('quetes.surprise.liked')
                         : t('quetes.surprise.like', { xp: XP.metier })}
                     </button>

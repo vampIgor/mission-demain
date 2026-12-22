@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Banknote, BriefcaseBusiness, ExternalLink, Heart, Quote, Route, X } from 'lucide-react';
-import { metierLinks } from '../data/metiers.js';
+import { metierById, metierLinks } from '../data/metiers.js';
 import { MEDIAS_METIERS, metierPhotoUrl } from '../data/metiers-medias.js';
 import { XP } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
+import { localiserMetier } from '../lib/localiser.js';
 
 export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
   const t = useT();
@@ -19,12 +20,14 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
   }, [onClose]);
 
   if (!job) return null;
-  const links = metierLinks(job);
+  const source = metierById(job.id) || job;
+  const fiche = localiserMetier(job, t);
+  const links = metierLinks(source);
   const media = MEDIAS_METIERS[job.id];
   const temoignage = job.temoignage;
   const salaire =
-    typeof job.salaireMin === 'number'
-      ? t('metiers.list.salary', { salaire: job.salaire })
+    typeof fiche.salaireMin === 'number'
+      ? t('metiers.list.salary', { salaire: fiche.salaire })
       : t('metiers.fiche.salaryVariable');
 
   return (
@@ -33,7 +36,7 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
         className="fiche-modal"
         role="dialog"
         aria-modal="true"
-        aria-label={t('metiers.fiche.dialogAria', { nom: job.nom })}
+        aria-label={t('metiers.fiche.dialogAria', { nom: fiche.nom })}
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -51,20 +54,20 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
           </span>
           <div>
             <span className="pack-label">{t('metiers.fiche.label')}</span>
-            <h2>{job.nom}</h2>
+            <h2>{fiche.nom}</h2>
             {typeof match === 'number' && (
               <span className="match-badge soft">{t('metiers.fiche.compat', { match })}</span>
             )}
           </div>
         </div>
 
-        <p className="fiche-pitch">{job.pitch}</p>
+        <p className="fiche-pitch">{fiche.pitch}</p>
 
         {media && (
           <figure className="fiche-photo">
             <img
               src={metierPhotoUrl(job.id)}
-              alt={media.alt}
+              alt={t(`donnees.photos.${job.id}`)}
               width="640"
               height="360"
               loading="lazy"
@@ -83,13 +86,13 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
             <h3>
               <BriefcaseBusiness size={15} /> {t('metiers.fiche.daily')}
             </h3>
-            <p>{job.quotidien}</p>
+            <p>{fiche.quotidien}</p>
           </div>
           <div className="fiche-block">
             <h3>
               <Route size={15} /> {t('metiers.fiche.after')}
             </h3>
-            <p>{job.apres}</p>
+            <p>{fiche.apres}</p>
           </div>
           <div className="fiche-block">
             <h3>
@@ -118,7 +121,7 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
         <div className="fiche-links">
           {links.map((link) => (
             <a key={link.url} className="text-link" href={link.url} target="_blank" rel="noreferrer">
-              {link.label}
+              {t(link.labelKey)}
               <ExternalLink size={14} />
             </a>
           ))}

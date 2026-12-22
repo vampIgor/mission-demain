@@ -11,12 +11,13 @@ import {
 import { DIM_ORDER, METIERS, metierDomaine, metierSearchName } from '../data/metiers.js';
 import { chercherMetiers, preparerRecherche } from '../lib/rechercheMetiers.js';
 import { XP } from '../lib/game.js';
-import { useT } from '../lib/i18n.jsx';
+import { useI18n } from '../lib/i18n.jsx';
+import { localiserMetiers } from '../lib/localiser.js';
 import JeuxMetiers from './JeuxMetiers.jsx';
 import FicheMetier from './FicheMetier.jsx';
 
 export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQuiz }) {
-  const t = useT();
+  const { t, lang } = useI18n();
   const [query, setQuery] = useState('');
   const [domaine, setDomaine] = useState('all');
   const [onlyFavs, setOnlyFavs] = useState(false);
@@ -32,12 +33,13 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
     return map;
   }, [profile]);
 
-  const indexRecherche = useMemo(() => preparerRecherche(METIERS), []);
+  const jobsLocalises = useMemo(() => localiserMetiers(METIERS, t), [t]);
+  const indexRecherche = useMemo(() => preparerRecherche(jobsLocalises), [jobsLocalises]);
   const recherche = useMemo(() => chercherMetiers(indexRecherche, query), [indexRecherche, query]);
   const suggestions = recherche.suggestions;
 
   const jobs = useMemo(() => {
-    return METIERS.map((job) => ({
+    return jobsLocalises.map((job) => ({
       ...job,
       domaine: metierDomaine(job),
       match: matchById[job.id] ?? null,
@@ -47,9 +49,9 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
       .filter((job) => !recherche.ids || recherche.ids.has(job.id))
       .sort((a, b) => {
         const diff = (b.match ?? -1) - (a.match ?? -1);
-        return diff !== 0 ? diff : a.nom.localeCompare(b.nom, 'fr');
+        return diff !== 0 ? diff : a.nom.localeCompare(b.nom, lang);
       });
-  }, [domaine, onlyFavs, favorites, matchById, recherche]);
+  }, [domaine, onlyFavs, favorites, matchById, recherche, jobsLocalises, lang]);
 
   return (
     <>

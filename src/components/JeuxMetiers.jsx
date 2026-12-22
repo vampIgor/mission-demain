@@ -3,6 +3,7 @@ import { ArrowRight, Check, Gamepad2, RefreshCw, X } from 'lucide-react';
 import { METIERS } from '../data/metiers.js';
 import { XP } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
+import { localiserMetiers } from '../lib/localiser.js';
 
 const ROUND_SIZE = 5;
 
@@ -29,11 +30,11 @@ function lowerFirst(text) {
   return text ? text.charAt(0).toLowerCase() + text.slice(1) : text;
 }
 
-function buildDevine(t) {
-  const jobs = sample(METIERS, ROUND_SIZE);
-  return jobs.map((job) => {
+function buildDevine(t, jobs) {
+  const picked = sample(jobs, ROUND_SIZE);
+  return picked.map((job) => {
     const wrong = sample(
-      METIERS.filter((item) => item.id !== job.id && item.pitch !== job.pitch),
+      jobs.filter((item) => item.id !== job.id && item.pitch !== job.pitch),
       3
     );
     return {
@@ -48,14 +49,14 @@ function buildDevine(t) {
   });
 }
 
-function buildVraiFaux(t) {
-  const withSalary = METIERS.filter((job) => typeof job.salaireMin === 'number');
+function buildVraiFaux(t, jobs) {
+  const withSalary = jobs.filter((job) => typeof job.salaireMin === 'number');
   const questions = [];
   const used = new Set();
 
   while (questions.length < ROUND_SIZE) {
     const job = sample(
-      METIERS.filter((item) => !used.has(item.id)),
+      jobs.filter((item) => !used.has(item.id)),
       1
     )[0];
     if (!job) break;
@@ -107,7 +108,7 @@ function buildVraiFaux(t) {
       });
     } else {
       const other = sample(
-        METIERS.filter((item) => item.id !== job.id && item.apres !== job.apres),
+        jobs.filter((item) => item.id !== job.id && item.apres !== job.apres),
         1
       )[0];
       if (!other) continue;
@@ -129,8 +130,8 @@ function buildVraiFaux(t) {
   return questions;
 }
 
-function buildDuel(t) {
-  const withSalary = METIERS.filter((job) => typeof job.salaireMin === 'number');
+function buildDuel(t, jobs) {
+  const withSalary = jobs.filter((job) => typeof job.salaireMin === 'number');
   const questions = [];
   const used = new Set();
 
@@ -164,10 +165,10 @@ function buildDuel(t) {
   return questions;
 }
 
-function buildRound(gameId, t) {
-  if (gameId === 'vraifaux') return buildVraiFaux(t);
-  if (gameId === 'duel') return buildDuel(t);
-  return buildDevine(t);
+function buildRound(gameId, t, jobs) {
+  if (gameId === 'vraifaux') return buildVraiFaux(t, jobs);
+  if (gameId === 'duel') return buildDuel(t, jobs);
+  return buildDevine(t, jobs);
 }
 
 export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
@@ -180,7 +181,8 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(false);
 
-  const round = useMemo(() => buildRound(active, t), [active, seed, t]);
+  const jobs = useMemo(() => localiserMetiers(METIERS, t), [t]);
+  const round = useMemo(() => buildRound(active, t, jobs), [active, seed, t, jobs]);
   const question = round[index] || null;
 
   const restart = (gameId = active) => {
