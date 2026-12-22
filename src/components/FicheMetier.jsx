@@ -3,8 +3,10 @@ import { Banknote, BriefcaseBusiness, ExternalLink, Heart, Quote, Route, X } fro
 import { metierLinks } from '../data/metiers.js';
 import { MEDIAS_METIERS, metierPhotoUrl } from '../data/metiers-medias.js';
 import { XP } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 
 export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
+  const t = useT();
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -21,7 +23,9 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
   const media = MEDIAS_METIERS[job.id];
   const temoignage = job.temoignage;
   const salaire =
-    typeof job.salaireMin === 'number' ? `${job.salaire} brut / mois` : 'Variable selon l’entreprise';
+    typeof job.salaireMin === 'number'
+      ? t('metiers.list.salary', { salaire: job.salaire })
+      : t('metiers.fiche.salaryVariable');
 
   return (
     <div className="fiche-overlay" onClick={onClose}>
@@ -29,10 +33,15 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
         className="fiche-modal"
         role="dialog"
         aria-modal="true"
-        aria-label={`Fiche métier : ${job.nom}`}
+        aria-label={t('metiers.fiche.dialogAria', { nom: job.nom })}
         onClick={(event) => event.stopPropagation()}
       >
-        <button className="fiche-close" ref={closeRef} onClick={onClose} aria-label="Fermer la fiche">
+        <button
+          className="fiche-close"
+          ref={closeRef}
+          onClick={onClose}
+          aria-label={t('metiers.fiche.closeAria')}
+        >
           <X size={18} />
         </button>
 
@@ -41,9 +50,11 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
             {job.emoji}
           </span>
           <div>
-            <span className="pack-label">Fiche métier</span>
+            <span className="pack-label">{t('metiers.fiche.label')}</span>
             <h2>{job.nom}</h2>
-            {typeof match === 'number' && <span className="match-badge soft">{match}% de compatibilité</span>}
+            {typeof match === 'number' && (
+              <span className="match-badge soft">{t('metiers.fiche.compat', { match })}</span>
+            )}
           </div>
         </div>
 
@@ -59,7 +70,7 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
               loading="lazy"
             />
             <figcaption>
-              Photo : {media.auteur} · {media.licence} ·{' '}
+              {t('metiers.fiche.photo')} {media.auteur} · {media.licence} ·{' '}
               <a href={media.source} target="_blank" rel="noreferrer">
                 Wikimedia Commons
               </a>
@@ -70,37 +81,37 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
         <div className="fiche-grid">
           <div className="fiche-block">
             <h3>
-              <BriefcaseBusiness size={15} /> Ce que tu fais au quotidien
+              <BriefcaseBusiness size={15} /> {t('metiers.fiche.daily')}
             </h3>
             <p>{job.quotidien}</p>
           </div>
           <div className="fiche-block">
             <h3>
-              <Route size={15} /> Après la 3ème
+              <Route size={15} /> {t('metiers.fiche.after')}
             </h3>
             <p>{job.apres}</p>
           </div>
           <div className="fiche-block">
             <h3>
-              <Banknote size={15} /> Salaire de départ
+              <Banknote size={15} /> {t('metiers.fiche.salaryTitle')}
             </h3>
             <p>
               <strong>{salaire}</strong>
             </p>
-            <small>Ordre de grandeur : ça dépend de la région, de l’entreprise et de l’expérience.</small>
+            <small>{t('metiers.fiche.salaryNote')}</small>
           </div>
         </div>
 
         {temoignage && (
           <div className="fiche-block fiche-temoignage">
             <h3>
-              <Quote size={15} /> Témoignage
+              <Quote size={15} /> {t('metiers.fiche.testimonial')}
             </h3>
             <blockquote>
               <p>«&nbsp;{temoignage.texte}&nbsp;»</p>
               <footer>{temoignage.auteur}</footer>
             </blockquote>
-            <small>Exemple réaliste rédigé pour le site.</small>
+            <small>{t('metiers.fiche.testimonialNote')}</small>
           </div>
         )}
 
@@ -121,10 +132,10 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
             aria-pressed={liked}
           >
             <Heart size={16} fill={liked ? 'currentColor' : 'none'} />
-            {liked ? 'Dans mes favoris' : `Ajouter à mes favoris +${XP.metier} XP`}
+            {liked ? t('metiers.fiche.liked') : t('metiers.fiche.addFav', { xp: XP.metier })}
           </button>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
-            Fermer
+            {t('metiers.fiche.close')}
           </button>
         </div>
       </div>

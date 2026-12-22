@@ -15,21 +15,10 @@ import {
 } from 'lucide-react';
 import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
+import { useI18n } from '../lib/i18n.jsx';
 import FicheMetier from './FicheMetier.jsx';
 import ComparateurLycees from './ComparateurLycees.jsx';
 import CarnetQuestions from './CarnetQuestions.jsx';
-
-const VOIE_LABELS = {
-  general: 'Lycée général',
-  techno: 'Lycée technologique',
-  pro: 'Lycée professionnel / CAP',
-};
-
-const VOIE_SHORT = {
-  general: 'Général',
-  techno: 'Techno',
-  pro: 'Pro',
-};
 
 function safeUrl(url) {
   if (!url) return null;
@@ -38,10 +27,14 @@ function safeUrl(url) {
   return `https://${trimmed}`;
 }
 
-function formatDistance(km) {
+function formatDistance(km, t, formatNumber) {
   if (typeof km !== 'number') return null;
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km.toFixed(1).replace('.', ',')} km`;
+  if (km < 1) {
+    return t('lycees.distance.meters', { value: formatNumber(Math.round(km * 1000)) });
+  }
+  return t('lycees.distance.km', {
+    value: formatNumber(km, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  });
 }
 
 export default function Resultats({
@@ -60,13 +53,14 @@ export default function Resultats({
   onTogglePack,
   onRemoveLycee,
 }) {
+  const { t, formatDate, formatNumber } = useI18n();
   const [openJob, setOpenJob] = useState(null);
   const [compareOpen, setCompareOpen] = useState(false);
-  const printDate = new Intl.DateTimeFormat('fr-FR', {
+  const printDate = formatDate(new Date(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  }).format(new Date());
+  });
 
   const favoriteIds = game.metiers || [];
   const favorites = favoriteIds.map(metierById).filter(Boolean);
@@ -75,6 +69,7 @@ export default function Resultats({
   const savedIds = game.lycees || [];
   const detailed = savedDetails.filter((item) => savedIds.includes(item.id));
   const missingCount = savedIds.filter((id) => !detailed.some((item) => item.id === id)).length;
+  const voiesCount = profile ? profile.voies.length : 0;
 
   return (
     <>
@@ -84,54 +79,48 @@ export default function Resultats({
             <div className="print-only print-head">
               <div>
                 <strong>Mission Demain</strong>
-                <span>Mes résultats après la 3e</span>
+                <span>{t('resultats.print.title')}</span>
               </div>
               <div>
-                <strong>{profileName || 'Mon profil'}</strong>
-                <span>Imprimé le {printDate}</span>
+                <strong>{profileName || t('resultats.print.profileFallback')}</strong>
+                <span>{t('resultats.print.printedOn', { date: printDate })}</span>
               </div>
             </div>
           )}
 
           <div className="section-head left lycees-head">
             <span className="eyebrow">
-              <Sparkles size={14} /> Mes résultats
+              <Sparkles size={14} /> {t('resultats.header.eyebrow')}
             </span>
-            <h1>Retrouve tout ce que tu as trouvé.</h1>
-            <p>
-              Tes voies, tes métiers favoris et tes lycées gardés sont réunis ici. Ils restent
-              enregistrés sur cet appareil, dans ton profil.
-            </p>
+            <h1>{t('resultats.header.title')}</h1>
+            <p>{t('resultats.header.intro')}</p>
           </div>
 
           <div className="results-summary">
             <div className="results-stat">
-              <strong>{profile ? profile.voies.length : 0}</strong>
-              <span>voie{profile ? 's' : ''} comparée{profile && profile.voies.length > 1 ? 's' : ''}</span>
+              <strong>{voiesCount}</strong>
+              <span>{t('resultats.stats.voies', { count: voiesCount })}</span>
             </div>
             <div className="results-stat">
               <strong>{likedPacks.length}</strong>
-              <span>filière{likedPacks.length > 1 ? 's' : ''} aimée{likedPacks.length > 1 ? 's' : ''}</span>
+              <span>{t('resultats.stats.packs', { count: likedPacks.length })}</span>
             </div>
             <div className="results-stat">
               <strong>{favorites.length}</strong>
-              <span>métier{favorites.length > 1 ? 's' : ''} favori{favorites.length > 1 ? 's' : ''}</span>
+              <span>{t('resultats.stats.metiers', { count: favorites.length })}</span>
             </div>
             <div className="results-stat">
               <strong>{savedIds.length}</strong>
-              <span>lycée{savedIds.length > 1 ? 's' : ''} gardé{savedIds.length > 1 ? 's' : ''}</span>
+              <span>{t('resultats.stats.lycees', { count: savedIds.length })}</span>
             </div>
           </div>
 
           {profile && (
             <div className="results-print-row no-print">
               <button type="button" className="btn btn-outline" onClick={() => window.print()}>
-                <Printer size={16} /> Imprimer mes résultats
+                <Printer size={16} /> {t('resultats.printRow.button')}
               </button>
-              <span>
-                Une page propre à montrer à tes parents ou à ton professeur principal. Ton prénom et
-                la date du jour figureront en haut.
-              </span>
+              <span>{t('resultats.printRow.note')}</span>
             </div>
           )}
         </div>
@@ -142,9 +131,9 @@ export default function Resultats({
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <Route size={14} /> Mes voies
+              <Route size={14} /> {t('resultats.voies.eyebrow')}
             </span>
-            <h2>La voie qui te correspond</h2>
+            <h2>{t('resultats.voies.title')}</h2>
           </div>
 
           {!profile ? (
@@ -152,32 +141,32 @@ export default function Resultats({
               <div className="empty-icon">
                 <Sparkles size={26} />
               </div>
-              <h2>Pas encore de résultat.</h2>
-              <p>Réponds à 12 questions + 2 étapes pour découvrir ton profil et les voies qui te correspondent.</p>
+              <h2>{t('resultats.voies.emptyTitle')}</h2>
+              <p>{t('resultats.voies.emptyBody')}</p>
               <button className="btn btn-primary" onClick={onGoQuiz}>
-                Faire le test
+                {t('resultats.voies.ctaQuiz')}
                 <ArrowRight size={16} />
               </button>
             </div>
           ) : (
             <div className="results-voies">
               <article className="results-card voie-main">
-                <span className="pack-label">Ton profil dominant</span>
+                <span className="pack-label">{t('resultats.voies.dominant')}</span>
                 <h3>{profile.archetype}</h3>
                 <p>{profile.summary}</p>
                 <div className="results-voie-top">
                   <GraduationCap size={18} />
                   <div>
-                    <span className="pack-label">Voie conseillée</span>
+                    <span className="pack-label">{t('resultats.voies.recommended')}</span>
                     <strong>
-                      {VOIE_LABELS[profile.voies[0].id]} · {profile.voies[0].match}%
+                      {t(`resultats.voieLabels.${profile.voies[0].id}`)} · {profile.voies[0].match}%
                     </strong>
                   </div>
                 </div>
                 <div className="results-voies-bars">
                   {profile.voies.map((voie) => (
                     <div className="results-voie-row" key={voie.id}>
-                      <span>{VOIE_LABELS[voie.id]}</span>
+                      <span>{t(`resultats.voieLabels.${voie.id}`)}</span>
                       <div className="bar-track">
                         <i style={{ width: `${Math.max(voie.match, 5)}%` }} />
                       </div>
@@ -186,21 +175,18 @@ export default function Resultats({
                   ))}
                 </div>
                 <button className="btn btn-outline btn-small" onClick={onGoProfil}>
-                  Voir mon profil complet
+                  {t('resultats.voies.fullProfile')}
                   <ArrowRight size={15} />
                 </button>
               </article>
 
               <article className="results-card">
-                <span className="pack-label">Filières que tu as aimées</span>
+                <span className="pack-label">{t('resultats.packs.label')}</span>
                 {likedPacks.length === 0 ? (
                   <div className="results-empty">
-                    <p>
-                      Tu n’as pas encore mis de cœur à une filière. Dans ton profil, choisis une voie
-                      puis touche « J’aime cette piste ».
-                    </p>
+                    <p>{t('resultats.packs.empty')}</p>
                     <button className="btn btn-small btn-outline" onClick={onGoProfil}>
-                      Voir les filières
+                      {t('resultats.packs.see')}
                       <ArrowRight size={14} />
                     </button>
                   </div>
@@ -218,8 +204,8 @@ export default function Resultats({
                             type="button"
                             className="fav-remove"
                             onClick={() => onTogglePack(pack.id)}
-                            aria-label={`Retirer ${pack.nom} de mes filières aimées`}
-                            title="Retirer"
+                            aria-label={t('resultats.packs.removeAria', { name: pack.nom })}
+                            title={t('resultats.packs.removeTitle')}
                           >
                             <Heart size={15} fill="currentColor" />
                           </button>
@@ -227,7 +213,7 @@ export default function Resultats({
                       ))}
                     </ul>
                     <button className="btn btn-small btn-outline" onClick={onGoProfil}>
-                      Voir toutes les filières
+                      {t('resultats.packs.seeAll')}
                       <ArrowRight size={14} />
                     </button>
                   </>
@@ -243,10 +229,10 @@ export default function Resultats({
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <BriefcaseBusiness size={14} /> Mes métiers favoris
+              <BriefcaseBusiness size={14} /> {t('resultats.metiers.eyebrow')}
             </span>
-            <h2>Les métiers qui te plaisent</h2>
-            <p>Les fiches que tu as ajoutées avec le cœur, sur ton profil ou dans l’onglet Métiers.</p>
+            <h2>{t('resultats.metiers.title')}</h2>
+            <p>{t('resultats.metiers.intro')}</p>
           </div>
 
           {favorites.length === 0 ? (
@@ -254,10 +240,10 @@ export default function Resultats({
               <div className="empty-icon">
                 <BriefcaseBusiness size={26} />
               </div>
-              <h2>Aucun métier favori pour l’instant.</h2>
-              <p>Parcours les fiches métiers, regarde le salaire et les études, puis touche le cœur.</p>
+              <h2>{t('resultats.metiers.emptyTitle')}</h2>
+              <p>{t('resultats.metiers.emptyBody')}</p>
               <button className="btn btn-primary" onClick={onGoMetiers}>
-                Découvrir les métiers
+                {t('resultats.metiers.cta')}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -273,8 +259,8 @@ export default function Resultats({
                       type="button"
                       className="fav-remove"
                       onClick={() => onToggleMetier(job.id)}
-                      aria-label={`Retirer ${job.nom} de mes favoris`}
-                      title="Retirer des favoris"
+                      aria-label={t('resultats.metiers.removeAria', { name: job.nom })}
+                      title={t('resultats.metiers.removeTitle')}
                     >
                       <Heart size={15} fill="currentColor" />
                     </button>
@@ -284,13 +270,13 @@ export default function Resultats({
                   <div className="job-salaire">
                     <span>
                       {typeof job.salaireMin === 'number'
-                        ? `${job.salaire} brut / mois`
-                        : 'Salaire variable'}
+                        ? t('resultats.metiers.salary', { salary: job.salaire })
+                        : t('resultats.metiers.salaryVariable')}
                     </span>
                   </div>
                   <div className="job-card-actions">
                     <button type="button" className="explore-btn" onClick={() => setOpenJob(job)}>
-                      <BookOpen size={15} /> Voir la fiche
+                      <BookOpen size={15} /> {t('resultats.metiers.seeCard')}
                     </button>
                   </div>
                 </article>
@@ -301,7 +287,7 @@ export default function Resultats({
           {favorites.length > 0 && (
             <div className="jobs-more">
               <button className="btn btn-outline" onClick={onGoMetiers}>
-                Explorer d’autres métiers
+                {t('resultats.metiers.more')}
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -314,10 +300,10 @@ export default function Resultats({
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <MapPin size={14} /> Mes lycées gardés
+              <MapPin size={14} /> {t('resultats.lycees.eyebrow')}
             </span>
-            <h2>Les lycées de ta liste</h2>
-            <p>Les lycées que tu as gardés pendant ta recherche. Tu peux en retirer ou en ajouter.</p>
+            <h2>{t('resultats.lycees.title')}</h2>
+            <p>{t('resultats.lycees.intro')}</p>
           </div>
 
           {savedIds.length === 0 ? (
@@ -325,10 +311,10 @@ export default function Resultats({
               <div className="empty-icon teal">
                 <MapPin size={26} />
               </div>
-              <h2>Ta liste de lycées est vide.</h2>
-              <p>Cherche les lycées autour de chez toi, puis touche « Garder ce lycée ».</p>
+              <h2>{t('resultats.lycees.emptyTitle')}</h2>
+              <p>{t('resultats.lycees.emptyBody')}</p>
               <button className="btn btn-primary" onClick={onGoLycees}>
-                Chercher un lycée
+                {t('resultats.lycees.cta')}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -337,18 +323,15 @@ export default function Resultats({
               {detailed.length >= 2 && (
                 <div className="compare-cta">
                   <div>
-                    <strong>Compare tes lycées</strong>
-                    <p>
-                      Mets 2 ou 3 lycées côte à côte : distance, statut, voies, internat,
-                      restauration et contact.
-                    </p>
+                    <strong>{t('resultats.lycees.compareTitle')}</strong>
+                    <p>{t('resultats.lycees.compareBody')}</p>
                   </div>
                   <button
                     type="button"
                     className="btn btn-primary"
                     onClick={() => setCompareOpen(true)}
                   >
-                    <GitCompare size={16} /> Comparer
+                    <GitCompare size={16} /> {t('resultats.lycees.compareCta')}
                   </button>
                 </div>
               )}
@@ -364,7 +347,7 @@ export default function Resultats({
                           `${lycee.lat},${lycee.lon}`
                         )}`
                       : null;
-                  const distance = formatDistance(lycee.distance);
+                  const distance = formatDistance(lycee.distance, t, formatNumber);
                   return (
                     <article className="saved-lycee" key={lycee.id}>
                       <div className="saved-lycee-main">
@@ -375,15 +358,21 @@ export default function Resultats({
                                 lycee.statut === 'Public' ? 'tag-public' : 'tag-prive'
                               }`}
                             >
-                              {lycee.statut}
+                              {lycee.statut === 'Public'
+                                ? t('lycees.statutPublic')
+                                : t('lycees.statutPrive')}
                             </span>
                           )}
                           {voies.map((voie) => (
                             <span className="tag tag-voie" key={voie}>
-                              {VOIE_SHORT[voie]}
+                              {t(`resultats.voieShort.${voie}`)}
                             </span>
                           ))}
-                          {distance && <span className="tag tag-saved">À {distance}</span>}
+                          {distance && (
+                            <span className="tag tag-saved">
+                              {t('resultats.lycees.atDistance', { distance })}
+                            </span>
+                          )}
                         </div>
                         <h3>{lycee.nom}</h3>
                         <p className="lycee-address">
@@ -395,19 +384,19 @@ export default function Resultats({
                         <div className="lycee-actions">
                           {onisep && (
                             <a className="btn btn-small btn-primary" href={onisep} target="_blank" rel="noreferrer">
-                              Fiche Onisep
+                              {t('resultats.lycees.onisep')}
                               <ExternalLink size={14} />
                             </a>
                           )}
                           {web && (
                             <a className="btn btn-small btn-outline" href={web} target="_blank" rel="noreferrer">
-                              Site du lycée
+                              {t('resultats.lycees.website')}
                             </a>
                           )}
                           {maps && (
                             <a className="btn btn-small btn-outline" href={maps} target="_blank" rel="noreferrer">
                               <MapPin size={14} />
-                              Itinéraire
+                              {t('resultats.lycees.itinerary')}
                             </a>
                           )}
                           <button
@@ -415,7 +404,7 @@ export default function Resultats({
                             className="btn btn-small btn-ghost fav-remove-btn"
                             onClick={() => onRemoveLycee(lycee.id)}
                           >
-                            <Heart size={14} /> Retirer de ma liste
+                            <Heart size={14} /> {t('resultats.lycees.remove')}
                           </button>
                         </div>
                       </div>
@@ -426,24 +415,21 @@ export default function Resultats({
 
               {missingCount > 0 && (
                 <p className="saved-note">
-                  <Check size={14} /> {missingCount} autre{missingCount > 1 ? 's' : ''} lycée
-                  {missingCount > 1 ? 's' : ''} gardé{missingCount > 1 ? 's' : ''} avant la mise à
-                  jour : retrouve-{missingCount > 1 ? 'les' : 'le'} dans l’onglet Lycées.
+                  <Check size={14} /> {t('resultats.lycees.missing', { count: missingCount })}
                 </p>
               )}
 
               <div className="results-note">
                 <p>
-                  <strong>Liens officiels :</strong> le site du lycée et la fiche Onisep viennent de
-                  l’annuaire de l’État. Certaines fiches ne sont pas à jour : si un lien ne s’ouvre
-                  pas, cherche le lycée par son nom sur un moteur de recherche.
+                  <strong>{t('lycees.notes.officialStrong')}</strong>{' '}
+                  {t('lycees.notes.official')}
                 </p>
               </div>
 
               <div className="results-actions">
                 <button className="btn btn-outline" onClick={onGoLycees}>
                   <MapPin size={16} />
-                  Chercher d’autres lycées
+                  {t('resultats.lycees.searchMore')}
                 </button>
               </div>
             </>

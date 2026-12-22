@@ -1,0 +1,58 @@
+export default {
+  die: {
+    aria: 'Würfel: {value}',
+    roll: 'Würfel werfen',
+    reroll: 'Würfel neu werfen',
+    rolling: 'Der Würfel dreht sich…',
+    rollingHint: 'Es dreht sich!',
+    resultHint: 'Du hast eine {face} gewürfelt',
+    readyHint: 'Bereit, dein Glück zu versuchen?',
+  },
+  hero: {
+    eyebrow: 'Meine Quests',
+    kicker: 'Dein Orientierungsabenteuer',
+    title: 'Stufe {level} · {name}',
+    text: 'Jede Aktion bringt dir Erfahrung und hilft dir, klarer zu sehen. Du kannst alles in beliebiger Reihenfolge machen.',
+    xpValue: '{xp} XP',
+    xpLabel: 'gesammelt',
+    max: 'Höchste Stufe erreicht',
+    toNext: 'Noch {xp} XP bis „{next}“',
+  },
+  stats: {
+    quests: 'erledigte Quests',
+    badges: 'freigeschaltete Abzeichen',
+    missions: 'geschaffte Würfelmissionen',
+  },
+  board: {
+    eyebrow: 'Die Quest-Tafel',
+    title: 'Was machst du jetzt?',
+    text: 'Hake die Quests ab, während du entdeckst. Jede Quest bringt XP und ein Abzeichen, wenn sie erledigt ist.',
+    next: 'Empfohlener nächster Schritt:',
+    nextBadge: 'Nächster Schritt',
+    review: 'Ansehen',
+  },
+  diceBand: {
+    eyebrow: 'Der Orientierungswürfel',
+    title: 'Keine Idee? Wirf den Würfel.',
+    text: 'Der Würfel gibt dir eine Mission und einen zufälligen Beruf zum Entdecken. Du kannst so oft neu werfen, wie du willst.',
+  },
+  mission: {
+    label: 'Deine Mission',
+    done: 'Mission schon geschafft',
+    complete: 'Mission geschafft! +{xp} XP',
+  },
+  surprise: {
+    label: 'Überraschungsberuf',
+    salary: '{salaire} brutto / Monat',
+    salaryVariable: 'Gehalt variiert je nach Unternehmen',
+    after: 'Nach der 9. Klasse',
+    seeSheet: 'Profil ansehen',
+    liked: 'In meinen Favoriten',
+    like: 'Favorit +{xp} XP',
+  },
+  badges: {
+    eyebrow: 'Meine Abzeichen',
+    title: 'Deine Abzeichensammlung',
+    text: 'Sie werden von selbst freigeschaltet, wenn du vorankommst. Die grauen warten noch auf dich.',
+  },
+};

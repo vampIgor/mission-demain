@@ -1,0 +1,58 @@
+export default {
+  die: {
+    aria: 'Dé : {value}',
+    roll: 'Lancer le dé',
+    reroll: 'Relancer le dé',
+    rolling: 'Le dé tourne…',
+    rollingHint: 'Ça tourne !',
+    resultHint: 'Tu as fait un {face}',
+    readyHint: 'Prêt·e à tenter ta chance ?',
+  },
+  hero: {
+    eyebrow: 'Mes quêtes',
+    kicker: 'Ton aventure orientation',
+    title: 'Niveau {level} · {name}',
+    text: 'Chaque action te fait gagner de l’expérience et t’aide à y voir plus clair. Tu peux tout faire dans l’ordre que tu veux.',
+    xpValue: '{xp} XP',
+    xpLabel: 'gagnés',
+    max: 'Niveau maximum atteint',
+    toNext: 'Encore {xp} XP avant « {next} »',
+  },
+  stats: {
+    quests: 'quêtes terminées',
+    badges: 'badges débloqués',
+    missions: 'missions du dé réussies',
+  },
+  board: {
+    eyebrow: 'Le tableau des quêtes',
+    title: 'Qu’est-ce que tu fais maintenant ?',
+    text: 'Coche les quêtes au fil de tes découvertes. Chaque quête rapporte de l’XP et un badge quand elle est terminée.',
+    next: 'Prochaine étape conseillée :',
+    nextBadge: 'Prochaine étape',
+    review: 'Revoir',
+  },
+  diceBand: {
+    eyebrow: 'Le dé de l’orientation',
+    title: 'Pas d’idée ? Lance le dé.',
+    text: 'Le dé te donne une mission à relever et un métier au hasard à découvrir. Tu peux relancer autant de fois que tu veux.',
+  },
+  mission: {
+    label: 'Ta mission',
+    done: 'Mission déjà réussie',
+    complete: 'Mission faite ! +{xp} XP',
+  },
+  surprise: {
+    label: 'Métier surprise',
+    salary: '{salaire} brut / mois',
+    salaryVariable: 'Salaire variable selon l’entreprise',
+    after: 'Après la 3ème',
+    seeSheet: 'Voir la fiche',
+    liked: 'Dans mes favoris',
+    like: 'Favori +{xp} XP',
+  },
+  badges: {
+    eyebrow: 'Mes badges',
+    title: 'Ta collection de badges',
+    text: 'Ils se débloquent tout seuls quand tu avances. Les grisés t’attendent encore.',
+  },
+};

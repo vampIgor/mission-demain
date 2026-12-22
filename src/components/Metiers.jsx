@@ -11,10 +11,12 @@ import {
 import { DIM_META, DIM_ORDER, METIERS, metierDomaine, metierSearchName } from '../data/metiers.js';
 import { chercherMetiers, preparerRecherche } from '../lib/rechercheMetiers.js';
 import { XP } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 import JeuxMetiers from './JeuxMetiers.jsx';
 import FicheMetier from './FicheMetier.jsx';
 
 export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQuiz }) {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [domaine, setDomaine] = useState('all');
   const [onlyFavs, setOnlyFavs] = useState(false);
@@ -55,13 +57,10 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
         <div className="container">
           <div className="section-head left lycees-head">
             <span className="eyebrow">
-              <BriefcaseBusiness size={14} /> Métiers
+              <BriefcaseBusiness size={14} /> {t('metiers.head.eyebrow')}
             </span>
-            <h1>Explore les métiers, à ta façon.</h1>
-            <p>
-              Jeux, fiches et favoris : découvre des métiers qui ne te ressemblent pas forcément,
-              puis garde ceux qui t’intéressent. Tu peux tout faire dans l’ordre que tu veux.
-            </p>
+            <h1>{t('metiers.head.title')}</h1>
+            <p>{t('metiers.head.text')}</p>
           </div>
 
           {!profile && (
@@ -70,11 +69,10 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                 <Sparkles size={18} />
               </span>
               <p>
-                <strong>Astuce :</strong> fais le test de 3 minutes pour voir quels métiers
-                correspondent le mieux à ton profil.
+                <strong>{t('metiers.invite.strong')}</strong> {t('metiers.invite.text')}
               </p>
               <button className="btn btn-small btn-primary" onClick={onGoQuiz}>
-                Faire le test
+                {t('metiers.invite.cta')}
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -92,38 +90,35 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <Search size={14} /> Tous les métiers
+              <Search size={14} /> {t('metiers.list.eyebrow')}
             </span>
-            <h2>{METIERS.length} métiers à explorer</h2>
-            <p>
-              Cherche un métier ou choisis un domaine. Ouvre une fiche pour voir le quotidien, les
-              études, le salaire indicatif et les liens utiles.
-            </p>
+            <h2>{t('metiers.list.title', { count: METIERS.length })}</h2>
+            <p>{t('metiers.list.text')}</p>
           </div>
 
           <div className="jobs-toolbar">
             <label className="field jobs-search">
-              <span className="field-label">Rechercher un métier</span>
+              <span className="field-label">{t('metiers.list.searchLabel')}</span>
               <div className="input-wrap">
                 <Search size={18} />
                 <input
                   type="text"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Ex : cuisine, santé, numérique…"
+                  placeholder={t('metiers.list.searchPlaceholder')}
                 />
               </div>
             </label>
 
             <div className="filter-group jobs-domains">
-              <span className="filter-label">Domaine</span>
+              <span className="filter-label">{t('metiers.list.domain')}</span>
               <div className="filter-chips">
                 <button
                   type="button"
                   className={`filter-chip ${domaine === 'all' ? 'active' : ''}`}
                   onClick={() => setDomaine('all')}
                 >
-                  Tous
+                  {t('metiers.list.all')}
                 </button>
                 {DIM_ORDER.map((key) => (
                   <button
@@ -142,15 +137,15 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                   aria-pressed={onlyFavs}
                 >
                   <Heart size={13} fill={onlyFavs ? 'currentColor' : 'none'} />
-                  Mes favoris ({favorites.length})
+                  {t('metiers.list.favs', { count: favorites.length })}
                 </button>
               </div>
             </div>
           </div>
 
           <p className="jobs-count" role="status">
-            {jobs.length} métier{jobs.length > 1 ? 's' : ''} affiché{jobs.length > 1 ? 's' : ''}
-            {favorites.length > 0 && ` · ${favorites.length} dans tes favoris`}
+            {t('metiers.list.count', { count: jobs.length })}
+            {favorites.length > 0 && ` · ${t('metiers.list.favCount', { count: favorites.length })}`}
           </p>
 
           {jobs.length === 0 ? (
@@ -160,10 +155,10 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
               </div>
               <h2>
                 {onlyFavs && favorites.length === 0
-                  ? 'Aucun métier favori pour l’instant.'
+                  ? t('metiers.list.empty.favTitle')
                   : suggestions.length > 0
-                    ? 'Vouliez-vous dire :'
-                    : 'Aucun métier pour cette recherche.'}
+                    ? t('metiers.list.empty.suggestTitle')
+                    : t('metiers.list.empty.noneTitle')}
               </h2>
               {suggestions.length > 0 && !(onlyFavs && favorites.length === 0) && (
                 <div className="jobs-suggestions">
@@ -182,12 +177,12 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
               )}
               <p>
                 {onlyFavs && favorites.length === 0
-                  ? 'Touche le cœur sur un métier pour le retrouver ici, puis reviens avec le filtre « Mes favoris ».'
+                  ? t('metiers.list.empty.favText')
                   : suggestions.length > 0
-                    ? 'Touche un métier pour l’afficher, ou essaie un autre mot.'
+                    ? t('metiers.list.empty.suggestText')
                     : onlyFavs
-                      ? 'Aucun de tes favoris ne correspond à cette recherche. Efface la recherche ou change de domaine.'
-                      : 'Essaie un autre mot ou choisis « Tous » pour revoir la liste complète.'}
+                      ? t('metiers.list.empty.filteredText')
+                      : t('metiers.list.empty.noneText')}
               </p>
             </div>
           ) : (
@@ -195,7 +190,9 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
               {jobs.map((job) => {
                 const liked = favorites.includes(job.id);
                 const salaire =
-                  typeof job.salaireMin === 'number' ? `${job.salaire} brut / mois` : 'Salaire variable';
+                  typeof job.salaireMin === 'number'
+                    ? t('metiers.list.salary', { salaire: job.salaire })
+                    : t('metiers.list.salaryVariable');
                 return (
                   <article className={`job-card ${liked ? 'seen' : ''}`} key={job.id}>
                     <div className="job-top">
@@ -215,9 +212,9 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                         type="button"
                         className="explore-btn"
                         onClick={() => setOpenJob(job)}
-                        aria-label={`Voir la fiche de ${job.nom}`}
+                        aria-label={t('metiers.list.seeSheetAria', { nom: job.nom })}
                       >
-                        <BookOpen size={15} /> Voir la fiche
+                        <BookOpen size={15} /> {t('metiers.list.seeSheet')}
                       </button>
                       <button
                         type="button"
@@ -226,7 +223,9 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                         aria-pressed={liked}
                       >
                         <Heart size={15} fill={liked ? 'currentColor' : 'none'} />
-                        {liked ? 'Dans mes favoris' : `Favori +${XP.metier} XP`}
+                        {liked
+                          ? t('metiers.list.liked')
+                          : t('metiers.list.like', { xp: XP.metier })}
                       </button>
                     </div>
                   </article>
@@ -237,9 +236,7 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
 
           <div className="results-note">
             <p>
-              <strong>Bon à savoir :</strong> les salaires sont des ordres de grandeur (brut par mois
-              en début de carrière). Ils changent selon la région, l’entreprise et l’expérience. Pour
-              chaque métier, la fiche Onisep donne plus de détails.
+              <strong>{t('metiers.note.strong')}</strong> {t('metiers.note.before')}
             </p>
           </div>
         </div>

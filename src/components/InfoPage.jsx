@@ -17,8 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import Signalement from './Signalement.jsx';
-
-const UPDATED = 'Décembre 2026';
+import { useI18n, useT } from '../lib/i18n.jsx';
 
 function ExternalTextLink({ href, children }) {
   return (
@@ -31,6 +30,7 @@ function ExternalTextLink({ href, children }) {
 
 // Bloc « Voir plus » : le détail reste accessible en un clic, sans rien supprimer.
 function PlusBlock({ icon: Icon, title, children }) {
+  const t = useT();
   return (
     <details className="legal-card legal-details">
       <summary className="legal-details-summary">
@@ -41,8 +41,8 @@ function PlusBlock({ icon: Icon, title, children }) {
           <h2>{title}</h2>
         </span>
         <span className="legal-more">
-          <span className="legal-more-closed">Voir plus</span>
-          <span className="legal-more-open">Voir moins</span>
+          <span className="legal-more-closed">{t('legal.showMore')}</span>
+          <span className="legal-more-open">{t('legal.showLess')}</span>
           <ChevronDown size={18} className="legal-chevron" aria-hidden="true" />
         </span>
       </summary>
@@ -341,28 +341,34 @@ function DonneesContent() {
   );
 }
 
-export default function InfoPage({ page, onBack, backLabel = 'Retour', onOpenPage, reportSource }) {
+export default function InfoPage({ page, onBack, backLabel, onOpenPage, reportSource }) {
+  const { t, formatDate } = useI18n();
   const credits = page === 'credits';
   const signaler = page === 'signaler';
+  const updated = formatDate(new Date(2026, 11, 1), { month: 'long', year: 'numeric' });
   return (
     <div className="legal-page">
       <div className="container legal-container">
         {onBack && (
           <button type="button" className="btn btn-small btn-ghost legal-back" onClick={onBack}>
             <ArrowLeft size={15} />
-            {backLabel}
+            {backLabel || t('legal.back')}
           </button>
         )}
         <span className="eyebrow">
           {signaler ? <MessageCircle size={14} /> : credits ? <Sparkles size={14} /> : <ShieldCheck size={14} />}
-          {signaler ? 'Sans compte' : credits ? 'À propos de Mission Demain' : 'Ta vie privée'}
+          {signaler
+            ? t('legal.eyebrows.report')
+            : credits
+              ? t('legal.eyebrows.credits')
+              : t('legal.eyebrows.privacy')}
         </span>
         <h1>
           {signaler
-            ? 'Signaler un problème ou proposer une idée'
+            ? t('legal.titles.report')
             : credits
-              ? 'Crédits'
-              : 'Données personnelles'}
+              ? t('legal.titles.credits')
+              : t('legal.titles.privacy')}
         </h1>
         {signaler ? (
           <>
@@ -396,7 +402,7 @@ export default function InfoPage({ page, onBack, backLabel = 'Retour', onOpenPag
                 </>
               )}
             </p>
-            <p className="legal-updated">Dernière mise à jour : {UPDATED}</p>
+            <p className="legal-updated">{t('legal.updated', { date: updated })}</p>
             {credits ? <CreditsContent onOpenPage={onOpenPage} /> : <DonneesContent />}
           </>
         )}

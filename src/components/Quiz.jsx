@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, SkipForward, Sparkles } from 'lucide-react';
 import { ANSWER_LABELS, QUESTIONS, SUBJECTS, VOIE_PREFS } from '../data/quiz.js';
+import { useT } from '../lib/i18n.jsx';
 
 export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
+  const t = useT();
   const [step, setStep] = useState(0);
   const total = QUESTIONS.length + 2;
 
@@ -31,14 +33,14 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     content = (
       <div className="quiz-step" key={question.id}>
         <p className="quiz-step-label">
-          Étape {step + 1} <span>sur {total}</span>
+          {t('quiz.step.label', { step: step + 1 })} <span>{t('quiz.step.of', { total })}</span>
         </p>
         <h2 className="quiz-question">
           <span className="quiz-emoji">{question.emoji}</span>
           {question.text}
         </h2>
-        <p className="quiz-help">Ça te plaît de faire ça ? Réponds au feeling.</p>
-        <div className="answer-list" role="group" aria-label="Choisis une réponse">
+        <p className="quiz-help">{t('quiz.help')}</p>
+        <div className="answer-list" role="group" aria-label={t('quiz.answerGroup')}>
           {ANSWER_LABELS.map((answer, index) => (
             <button
               key={answer.value}
@@ -73,17 +75,14 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     content = (
       <div className="quiz-step" key="subjects">
         <p className="quiz-step-label">
-          Tes matières <span>étape {step + 1} sur {total}</span>
+          {t('quiz.subjects.stepLabel')}{' '}
+          <span>{t('quiz.subjects.stepOf', { step: step + 1, total })}</span>
         </p>
         <h2 className="quiz-question">
           <span className="quiz-emoji">📚</span>
-          Quelles matières tu aimes bien ?
+          {t('quiz.subjects.title')}
         </h2>
-        <p className="quiz-help">
-          Choisis-en une ou plusieurs. Pense aux matières où tu te sens à l’aise, même si tu n’as
-          pas toujours les meilleures notes. Tu peux aussi passer cette étape si tu ne sais pas
-          quoi cocher.
-        </p>
+        <p className="quiz-help">{t('quiz.subjects.help')}</p>
         <div className="subject-grid">
           {SUBJECTS.map((subject) => {
             const active = selected.includes(subject.id);
@@ -105,12 +104,12 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
         <div className="quiz-footer">
           <span className="quiz-count">
             {selected.length === 0
-              ? 'Aucune matière choisie'
-              : `${selected.length} matière${selected.length > 1 ? 's' : ''} choisie${selected.length > 1 ? 's' : ''}`}
+              ? t('quiz.subjects.none')
+              : t('quiz.subjects.count', { count: selected.length })}
           </span>
           <div className="quiz-footer-actions">
             <button type="button" className="btn btn-ghost" onClick={skipSubjects}>
-              Passer
+              {t('quiz.subjects.skip')}
               <SkipForward size={16} />
             </button>
             <button
@@ -118,7 +117,7 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
               disabled={selected.length === 0}
               onClick={() => setStep(step + 1)}
             >
-              Continuer
+              {t('quiz.subjects.continue')}
               <ArrowRight size={17} />
             </button>
           </div>
@@ -130,15 +129,14 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     content = (
       <div className="quiz-step" key="voie">
         <p className="quiz-step-label">
-          Ton idée <span>étape {step + 1} sur {total}</span>
+          {t('quiz.voie.stepLabel')}{' '}
+          <span>{t('quiz.voie.stepOf', { step: step + 1, total })}</span>
         </p>
         <h2 className="quiz-question">
           <span className="quiz-emoji">🧭</span>
-          Et après la 3ème, tu te vois plutôt…
+          {t('quiz.voie.title')}
         </h2>
-        <p className="quiz-help">
-          Il n’y a pas de mauvaise réponse. C’est juste pour affiner tes pistes.
-        </p>
+        <p className="quiz-help">{t('quiz.voie.help')}</p>
         <div className="pref-list">
           {VOIE_PREFS.map((option) => {
             const active = pref === option.id;
@@ -161,10 +159,10 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
           })}
         </div>
         <div className="quiz-footer">
-          <span className="quiz-count">Tu pourras changer d’avis !</span>
+          <span className="quiz-count">{t('quiz.voie.note')}</span>
           <button className="btn btn-primary" disabled={!pref} onClick={onFinish}>
             <Sparkles size={17} />
-            Voir mon profil
+            {t('quiz.voie.submit')}
           </button>
         </div>
       </div>
@@ -175,16 +173,16 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
     <section className="quiz-section">
       <div className="container quiz-container">
         <div className="quiz-header">
-          <span className="eyebrow">Mieux me connaître</span>
-          <h1>Fais le point sur toi.</h1>
-          <p>12 questions + 2 étapes. Réponds spontanément, tu peux revenir en arrière à tout moment.</p>
+          <span className="eyebrow">{t('quiz.eyebrow')}</span>
+          <h1>{t('quiz.title')}</h1>
+          <p>{t('quiz.lead')}</p>
           <span className="quiz-reward">
-            <Sparkles size={14} /> +100 XP quand tu as fini
+            <Sparkles size={14} /> {t('quiz.reward')}
           </span>
         </div>
 
         <div className="quiz-progress">
-          <button className="icon-btn" onClick={goBack} aria-label="Revenir à l’étape précédente">
+          <button className="icon-btn" onClick={goBack} aria-label={t('quiz.backAria')}>
             <ArrowLeft size={18} />
           </button>
           <div className="progress-track" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>

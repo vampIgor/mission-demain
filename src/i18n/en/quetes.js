@@ -1,0 +1,58 @@
+export default {
+  die: {
+    aria: 'Die: {value}',
+    roll: 'Roll the die',
+    reroll: 'Roll the die again',
+    rolling: 'The die is rolling…',
+    rollingHint: 'Rolling!',
+    resultHint: 'You rolled a {face}',
+    readyHint: 'Ready to try your luck?',
+  },
+  hero: {
+    eyebrow: 'My quests',
+    kicker: 'Your guidance adventure',
+    title: 'Level {level} · {name}',
+    text: 'Every action earns you experience and helps you see things more clearly. You can do everything in any order you like.',
+    xpValue: '{xp} XP',
+    xpLabel: 'earned',
+    max: 'Top level reached',
+    toNext: '{xp} XP to go before “{next}”',
+  },
+  stats: {
+    quests: 'quests done',
+    badges: 'badges unlocked',
+    missions: 'dice missions completed',
+  },
+  board: {
+    eyebrow: 'The quest board',
+    title: 'What are you doing now?',
+    text: 'Tick off quests as you discover things. Each quest earns you XP and a badge when it’s done.',
+    next: 'Recommended next step:',
+    nextBadge: 'Next step',
+    review: 'Review',
+  },
+  diceBand: {
+    eyebrow: 'The guidance die',
+    title: 'No idea? Roll the die.',
+    text: 'The die gives you a mission to take on and a random career to discover. You can roll again as many times as you like.',
+  },
+  mission: {
+    label: 'Your mission',
+    done: 'Mission already completed',
+    complete: 'Mission done! +{xp} XP',
+  },
+  surprise: {
+    label: 'Surprise career',
+    salary: '{salaire} gross / month',
+    salaryVariable: 'Salary varies by company',
+    after: 'After 3ème',
+    seeSheet: 'See the sheet',
+    liked: 'In my favourites',
+    like: 'Favourite +{xp} XP',
+  },
+  badges: {
+    eyebrow: 'My badges',
+    title: 'Your badge collection',
+    text: 'They unlock by themselves as you move forward. Grey ones are still waiting for you.',
+  },
+};
