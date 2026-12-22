@@ -52,93 +52,71 @@ function PlusBlock({ icon: Icon, title, children }) {
 }
 
 function CreditsContent({ onOpenPage }) {
+  const t = useT();
   return (
     <div className="legal-cards">
-      <PlusBlock icon={Database} title="Les lycées et les adresses">
-        <p>
-          Les lycées affichés viennent de l’Annuaire de l’éducation, publié par le ministère de
-          l’Éducation nationale. Les adresses sont retrouvées avec la Base Adresse Nationale.
-        </p>
+      <PlusBlock icon={Database} title={t('legal.credits.sourcesTitle')}>
+        <p>{t('legal.credits.sourcesText')}</p>
         <ul className="legal-list">
           <li>
-            <strong>Lycées (nom, adresse, voies, contact, fiche Onisep)</strong>
-            <span>
-              Annuaire de l’éducation, data.education.gouv.fr, sous Licence Ouverte Etalab 2.0.
-            </span>
+            <strong>{t('legal.credits.schoolsStrong')}</strong>
+            <span>{t('legal.credits.schoolsText')}</span>
           </li>
           <li>
-            <strong>Adresses et coordonnées</strong>
-            <span>Base Adresse Nationale (adresse.data.gouv.fr et data.geopf.fr).</span>
+            <strong>{t('legal.credits.addressesStrong')}</strong>
+            <span>{t('legal.credits.addressesText')}</span>
           </li>
         </ul>
         <div className="legal-links">
           <ExternalTextLink href="https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/">
-            L’Annuaire de l’éducation
+            {t('legal.credits.linkEducation')}
           </ExternalTextLink>
           <ExternalTextLink href="https://adresse.data.gouv.fr/">
-            La Base Adresse Nationale
+            {t('legal.credits.linkBan')}
           </ExternalTextLink>
         </div>
       </PlusBlock>
 
-      <PlusBlock icon={BriefcaseBusiness} title="Les métiers et les formations">
-        <p>
-          Les fiches métiers, les filières et le quiz sont écrits par Mission Demain. Les salaires sont des
-          ordres de grandeur bruts mensuels pour une personne qui débute. Ils changent selon la
-          région, l’entreprise et l’expérience.
-        </p>
-        <p>
-          Pour les informations officielles, Mission Demain renvoie vers l’Onisep, l’office public
-          d’information sur les enseignements et les professions.
-        </p>
-        <p>
-          Les photos des fiches métier viennent de Wikimedia Commons, sous licence libre ou domaine
-          public : l’auteur et la licence sont indiqués sous chaque photo. Les témoignages sont des
-          exemples réalistes rédigés pour le site.
-        </p>
+      <PlusBlock icon={BriefcaseBusiness} title={t('legal.credits.jobsTitle')}>
+        <p>{t('legal.credits.jobsText1')}</p>
+        <p>{t('legal.credits.jobsText2')}</p>
+        <p>{t('legal.credits.jobsText3')}</p>
         <div className="legal-links">
           <ExternalTextLink href="https://www.onisep.fr/metiers">
-            Les métiers sur Onisep
+            {t('legal.credits.linkOnisepJobs')}
           </ExternalTextLink>
           <ExternalTextLink href="https://www.onisep.fr/formation">
-            Les formations après la 3ème sur Onisep
+            {t('legal.credits.linkOnisepTraining')}
           </ExternalTextLink>
         </div>
       </PlusBlock>
 
-      <PlusBlock icon={PenLine} title="Les textes du site">
-        <p>
-          Les questions du test, les profils, les descriptions des filières et les textes d’aide
-          sont rédigés pour Mission Demain. Les résultats sont des pistes pour réfléchir, pas un avis
-          d’orientation officiel.
-        </p>
+      <PlusBlock icon={PenLine} title={t('legal.credits.textsTitle')}>
+        <p>{t('legal.credits.textsText')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={Laptop} title="Les outils techniques">
-        <p>Mission Demain n’a pas de serveur : tout fonctionne dans ton navigateur. Le code du site est publié sous licence MIT.</p>
+      <PlusBlock icon={Laptop} title={t('legal.credits.toolsTitle')}>
+        <p>{t('legal.credits.toolsText')}</p>
         <ul className="legal-list">
           <li>
             <strong>React</strong>
-            <span>Affichage de l’application (licence MIT).</span>
+            <span>{t('legal.credits.reactText')}</span>
           </li>
           <li>
             <strong>Vite</strong>
-            <span>Préparation et lancement du site (licence MIT).</span>
+            <span>{t('legal.credits.viteText')}</span>
           </li>
           <li>
             <strong>Lucide</strong>
-            <span>Icônes (licence ISC).</span>
+            <span>{t('legal.credits.lucideText')}</span>
           </li>
           <li>
             <strong>Fontsource</strong>
-            <span>Polices DM Sans et Fraunces (licence SIL Open Font License).</span>
+            <span>{t('legal.credits.fontsourceText')}</span>
           </li>
           <li>
             <strong>Forminit</strong>
-            <span>
-              Formulaire de signalement : service externe qui envoie le message par e-mail à
-              l’auteur du site (hébergé dans l’Union européenne).
-            </span>
+            <span>{t('legal.credits.forminitText')}</span>
           </li>
         </ul>
       </PlusBlock>
@@ -148,35 +126,23 @@ function CreditsContent({ onOpenPage }) {
           <span className="legal-icon">
             <MessageCircle size={19} />
           </span>
-          <h2>Une erreur repérée ?</h2>
+          <h2>{t('legal.credits.errorTitle')}</h2>
         </div>
-        <p>
-          Les informations changent vite : ouvertures de sections, adresses, salaires. Si tu vois
-          une erreur, vérifie sur Onisep ou auprès du lycée. Tu peux aussi le dire à la personne
-          qui t’a fait découvrir Mission Demain : ton professeur principal ou le psy-EN de ton lycée.
-        </p>
-        <p>
-          Tu as trouvé un problème sur le site ou tu as une idée d’amélioration ? Tu peux nous
-          écrire sans compte : le formulaire est sur le site, et ton message part par e-mail à
-          l’auteur de Mission Demain. Ne mets pas d’information personnelle dans le message (ni
-          ton nom, ni ton adresse, ni le nom de ton lycée).
-        </p>
-        <p>
-          Tu peux aussi ouvrir un ticket sur GitHub, mais GitHub demande un compte. Si tu n’en as
-          pas, demande à un adulte (professeur, parent) de t’aider à en créer un.
-        </p>
+        <p>{t('legal.credits.errorText1')}</p>
+        <p>{t('legal.credits.errorText2')}</p>
+        <p>{t('legal.credits.errorText3')}</p>
         <div className="legal-links">
           {onOpenPage && (
             <button type="button" className="text-link" onClick={() => onOpenPage('signaler')}>
-              Écrire un message (sans compte)
+              {t('legal.credits.writeMessage')}
               <MessageCircle size={14} />
             </button>
           )}
           <ExternalTextLink href="https://github.com/vampIgor/mission-demain">
-            Le projet sur GitHub
+            {t('legal.credits.linkGithub')}
           </ExternalTextLink>
           <ExternalTextLink href="https://github.com/vampIgor/mission-demain/issues/new">
-            Signaler un problème ou proposer une idée (compte GitHub)
+            {t('legal.credits.linkIssue')}
           </ExternalTextLink>
         </div>
       </article>
@@ -185,157 +151,101 @@ function CreditsContent({ onOpenPage }) {
 }
 
 function DonneesContent() {
+  const t = useT();
   return (
     <div className="legal-cards">
-      <PlusBlock icon={HardDrive} title="Ce qui est gardé sur ton appareil">
-        <ul className="legal-badges" aria-label="Les engagements de Mission Demain">
+      <PlusBlock icon={HardDrive} title={t('legal.privacy.localTitle')}>
+        <ul className="legal-badges" aria-label={t('legal.privacy.badgesLabel')}>
           <li>
-            <Check size={15} /> Pas de compte
+            <Check size={15} /> {t('legal.privacy.badgeNoAccount')}
           </li>
           <li>
-            <Check size={15} /> Pas de cookie de suivi
+            <Check size={15} /> {t('legal.privacy.badgeNoTracking')}
           </li>
           <li>
-            <Check size={15} /> Pas de publicité
+            <Check size={15} /> {t('legal.privacy.badgeNoAds')}
           </li>
           <li>
-            <Check size={15} /> Pas de serveur Mission Demain
+            <Check size={15} /> {t('legal.privacy.badgeNoServer')}
           </li>
         </ul>
-        <p>
-          Mission Demain enregistre tes informations dans le stockage local de ton navigateur (appelé
-          « localStorage »). Elles ne quittent pas ton appareil, et chaque profil a son propre
-          espace.
-        </p>
+        <p>{t('legal.privacy.localText')}</p>
         <ul className="legal-list">
           <li>
-            <strong>Ton prénom ou ton surnom</strong>
-            <span>Pour retrouver ton profil et l’afficher en haut de l’écran.</span>
+            <strong>{t('legal.privacy.nameStrong')}</strong>
+            <span>{t('legal.privacy.nameText')}</span>
           </li>
           <li>
-            <strong>Tes réponses au test</strong>
-            <span>Pour calculer ton profil, tes voies et tes filières.</span>
+            <strong>{t('legal.privacy.answersStrong')}</strong>
+            <span>{t('legal.privacy.answersText')}</span>
           </li>
           <li>
-            <strong>Ta progression</strong>
-            <span>
-              XP, quêtes terminées, jeux faits, badges, métiers favoris et filières aimées.
-            </span>
+            <strong>{t('legal.privacy.progressStrong')}</strong>
+            <span>{t('legal.privacy.progressText')}</span>
           </li>
           <li>
-            <strong>Le dernier profil ouvert</strong>
-            <span>Pour rouvrir directement ton espace au prochain chargement.</span>
+            <strong>{t('legal.privacy.lastStrong')}</strong>
+            <span>{t('legal.privacy.lastText')}</span>
           </li>
           <li>
-            <strong>Tes lycées gardés et ta dernière recherche</strong>
-            <span>
-              Le nom, l’adresse et les voies des lycées gardés, ainsi que la dernière adresse ou le
-              code postal tapé.
-            </span>
+            <strong>{t('legal.privacy.schoolsStrong')}</strong>
+            <span>{t('legal.privacy.schoolsText')}</span>
           </li>
           <li>
-            <strong>Tes questions à poser</strong>
-            <span>Le texte des questions notées dans « Mes résultats », pour les retrouver.</span>
+            <strong>{t('legal.privacy.questionsStrong')}</strong>
+            <span>{t('legal.privacy.questionsText')}</span>
           </li>
         </ul>
-        <p className="legal-note">
-          Choisis un surnom plutôt que ton nom complet : une personne qui utilise le même appareil
-          peut ouvrir le navigateur et voir ces informations.
-        </p>
+        <p className="legal-note">{t('legal.privacy.localNote')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={Globe} title="Ce qui part sur Internet">
+      <PlusBlock icon={Globe} title={t('legal.privacy.onlineTitle')}>
         <ul className="legal-list">
           <li>
-            <strong>Pas de serveur Mission Demain</strong>
-            <span>
-              Le site n’a pas de serveur. Seul le formulaire de signalement, si tu l’envoies,
-              transmet ton message (voir ci-dessous).
-            </span>
+            <strong>{t('legal.privacy.onlineNoServerStrong')}</strong>
+            <span>{t('legal.privacy.onlineNoServerText')}</span>
           </li>
           <li>
-            <strong>Le formulaire de signalement</strong>
-            <span>
-              Seulement si tu envoies un message : le texte, la photo éventuelle, la page et ton
-              navigateur partent vers Forminit, un service externe qui les envoie par e-mail à
-              l’auteur de Mission Demain.
-            </span>
+            <strong>{t('legal.privacy.onlineFormStrong')}</strong>
+            <span>{t('legal.privacy.onlineFormText')}</span>
           </li>
           <li>
-            <strong>La recherche de lycées</strong>
-            <span>
-              Quand tu cliques sur « Chercher », l’adresse ou le code postal tapé part vers les
-              services d’adresse de l’État (Base Adresse Nationale et Géoplateforme). La position
-              trouvée sert à demander la liste des lycées proches à l’Annuaire de l’éducation, un
-              service du ministère de l’Éducation nationale. Ton prénom, tes réponses et tes
-              favoris ne sont jamais envoyés.
-            </span>
+            <strong>{t('legal.privacy.onlineSearchStrong')}</strong>
+            <span>{t('legal.privacy.onlineSearchText')}</span>
           </li>
           <li>
-            <strong>Les liens externes</strong>
-            <span>
-              Onisep, site d’un lycée, itinéraire sur Google Maps : ces sites s’ouvrent seulement
-              si tu cliques dessus, et ils appliquent leurs propres règles.
-            </span>
+            <strong>{t('legal.privacy.onlineLinksStrong')}</strong>
+            <span>{t('legal.privacy.onlineLinksText')}</span>
           </li>
         </ul>
-        <p className="legal-note">
-          Aucune publicité, aucun outil de statistiques, aucun cookie de suivi. Les polices sont
-          installées avec le site : rien n’est chargé depuis un service extérieur.
-        </p>
+        <p className="legal-note">{t('legal.privacy.onlineNote')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={Users} title="Qui peut voir tes informations">
-        <p>
-          Toi, et toute personne qui utilise cet appareil. Les profils ne sont pas protégés par un
-          mot de passe : chacun se choisit sur l’écran d’accueil. Sur un ordinateur partagé (CDI,
-          salle informatique), pense à supprimer ton profil à la fin si tu ne veux pas qu’on le
-          retrouve.
-        </p>
+      <PlusBlock icon={Users} title={t('legal.privacy.whoTitle')}>
+        <p>{t('legal.privacy.whoText')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={Clock} title="Combien de temps">
-        <p>
-          Jusqu’à ce que tu supprimes ton profil ou que tu effaces les données de ton navigateur.
-          Il n’y a pas de date d’expiration automatique, et aucune copie n’est gardée ailleurs.
-        </p>
+      <PlusBlock icon={Clock} title={t('legal.privacy.durationTitle')}>
+        <p>{t('legal.privacy.durationText')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={Trash2} title="Supprimer tes informations">
+      <PlusBlock icon={Trash2} title={t('legal.privacy.deleteTitle')}>
         <ul className="legal-list">
           <li>
-            <strong>Supprimer un profil</strong>
-            <span>
-              Touche ta puce de profil en haut à droite : tu reviens à l’écran de choix des
-              profils. Puis touche la corbeille à côté de ton profil. Le nom, les réponses, la
-              progression et les lycées gardés sont effacés tout de suite.
-            </span>
+            <strong>{t('legal.privacy.deleteProfileStrong')}</strong>
+            <span>{t('legal.privacy.deleteProfileText')}</span>
           </li>
           <li>
-            <strong>Tout effacer</strong>
-            <span>
-              Dans les réglages du navigateur, efface les données de ce site (ou les cookies et
-              données de site).
-            </span>
+            <strong>{t('legal.privacy.deleteAllStrong')}</strong>
+            <span>{t('legal.privacy.deleteAllText')}</span>
           </li>
         </ul>
-        <p className="legal-note">
-          Supprimer un profil ne se défait pas : Mission Demain n’en garde aucune copie.
-        </p>
+        <p className="legal-note">{t('legal.privacy.deleteNote')}</p>
       </PlusBlock>
 
-      <PlusBlock icon={ShieldCheck} title="Tes droits">
-        <p>
-          La loi sur la protection des données (RGPD) te donne le droit de voir tes informations,
-          de les corriger et de les effacer. Comme tout reste dans ton navigateur et que Mission Demain ne
-          collecte rien sur un serveur, tu peux le faire toi-même : regarde tes informations dans
-          l’onglet « Résultats » et efface-les en supprimant ton profil.
-        </p>
-        <p>
-          Aucune information n’est vendue ni transmise à des partenaires. Si Mission Demain t’est proposé
-          par ton établissement, son délégué à la protection des données peut répondre à tes
-          questions.
-        </p>
+      <PlusBlock icon={ShieldCheck} title={t('legal.privacy.rightsTitle')}>
+        <p>{t('legal.privacy.rightsText1')}</p>
+        <p>{t('legal.privacy.rightsText2')}</p>
       </PlusBlock>
     </div>
   );
@@ -372,10 +282,7 @@ export default function InfoPage({ page, onBack, backLabel, onOpenPage, reportSo
         </h1>
         {signaler ? (
           <>
-            <p className="legal-lead">
-              Tu n’as pas besoin de compte. Écris ton message ci-dessous : il est envoyé par e-mail
-              à l’auteur de Mission Demain.
-            </p>
+            <p className="legal-lead">{t('legal.report.lead')}</p>
             <Signalement
               source={reportSource}
               onBack={onBack}
@@ -388,17 +295,13 @@ export default function InfoPage({ page, onBack, backLabel, onOpenPage, reportSo
             <p className="legal-summary">
               {credits ? (
                 <>
-                  <strong>Qui fournit quoi :</strong> les lycées viennent de l’Annuaire de
-                  l’éducation (ministère de l’Éducation nationale) et les adresses de la Base
-                  Adresse Nationale. Les fiches métiers, les filières et le quiz sont écrits par
-                  Mission Demain, avec des liens vers Onisep. Les photos viennent de Wikimedia
-                  Commons, sous licence libre.
+                  <strong>{t('legal.summary.creditsStrong')}</strong>{' '}
+                  {t('legal.summary.creditsText')}
                 </>
               ) : (
                 <>
-                  <strong>Pas de compte, pas de cookie de suivi, pas de publicité.</strong> Tout ce
-                  que tu écris reste sur cet appareil, dans ton navigateur. Rien n’est envoyé à
-                  Mission Demain, sauf le formulaire de signalement si tu l’utilises.
+                  <strong>{t('legal.summary.privacyStrong')}</strong>{' '}
+                  {t('legal.summary.privacyText')}
                 </>
               )}
             </p>

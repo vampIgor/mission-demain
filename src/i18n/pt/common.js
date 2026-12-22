@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Idioma do site',
   contentNotice:
-    'Alguns conteúdos detalhados (liceus e páginas de informação) continuam em francês por enquanto.',
+    'Alguns conteúdos detalhados (os liceus) continuam em francês por enquanto.',
   brandHome: 'Mission Demain, voltar ao início',
   nav: {
     home: 'Início',
