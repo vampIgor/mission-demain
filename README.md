@@ -1,58 +1,75 @@
 # Mission Demain
 
-**L’orientation après la 3e, sans stress et sans compte.** Un quiz pour mieux se connaître, des pistes de métiers et de filières, les lycées près de chez soi, et une couche ludique (quêtes, XP, badges, dé) pour avancer.
+**L’orientation après la 3e, sans stress et sans compte.**
 
-## À quoi ça sert ?
+### 👉 Essayer le site : [vampigor.github.io/mission-demain](https://vampigor.github.io/mission-demain/)
 
-Un élève de 3e doit choisir sa voie : lycée général, technologique ou professionnel, avec ou sans internat, près ou loin de chez lui. Le site l’aide à y voir plus clair en trois étapes :
+Un élève de 3e doit choisir sa voie : lycée général, technologique ou professionnel, avec ou sans internat, près ou loin de chez lui. Mission Demain l’aide à y voir plus clair en trois temps : un test pour mieux se connaître, des pistes de métiers et de filières, et les lycées près de chez soi.
 
-1. **Je fais le point sur moi** : un test de 12 questions pour repérer ce que l’élève aime faire.
-2. **Je découvre des métiers et des filières** : des fiches simples, des jeux et des liens vers Onisep.
-3. **Je cherche des lycées près de chez moi** : par adresse ou code postal, avec la distance et les options.
+Tout tient dans le navigateur : **pas de compte, pas de serveur, pas de mot de passe**. Les données restent sur l’appareil.
 
-Le tout tient dans le navigateur : pas de compte, pas de serveur, pas de mot de passe. Les données restent sur l’appareil.
+## Ce que le site sait faire
 
-## Ce que l’app sait faire
+- **Un test de 12 questions** pour repérer ce que l’élève aime faire, avec un profil clair (archétype, 6 élans), une voie conseillée et des filières à explorer. L’étape des matières aimées peut être passée.
+- **39 fiches métiers** avec une photo, le quotidien du métier, un témoignage d’exemple, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche comprend les fautes de frappe (« menusier » → Menuisier·ère) et trois mini-jeux font découvrir les métiers en s’amusant.
+- **Les lycées près de chez soi** : recherche par adresse ou code postal, tri par distance, filtres par voie (général, techno, pro) et par statut (public ou privé), liste des lycées gardés avec contact et lien Onisep.
+- **Un comparateur de lycées** : avec 2 lycées gardés ou plus, un tableau met 2 ou 3 lycées côte à côte (distance, statut, voies, internat, restauration, apprentissage, contact, fiche Onisep), avec un lien « Voir sur une carte ».
+- **« Mes résultats »** réunit la voie, les filières aimées, les métiers favoris et les lycées gardés. On y trouve aussi un **carnet de questions** à poser au professeur principal, au psy-EN ou au CIO (jusqu’à 10 questions), et un bouton **« Imprimer mes résultats »** pour obtenir une feuille propre ou un PDF à montrer aux parents.
+- **Une couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes toujours visible et dé « Je ne sais pas quoi faire » avec des missions concrètes.
+- **Plusieurs profils sur le même appareil** : chaque élève a son prénom, ses réponses, ses favoris et sa progression. Le dernier profil ouvert se rouvre directement au chargement.
+- **Des pages claires sur la confiance** : Crédits (qui fournit les lycées, les adresses, les métiers et les photos), Données personnelles (tout reste sur l’appareil, pas de cookie de suivi) et un formulaire pour signaler un problème ou proposer une idée, sans compte.
 
-- **Profils locaux** : au chargement, le dernier profil ouvert se rouvre directement s’il existe encore ; le bouton « Changer de profil » (puce en haut à droite) affiche la liste. Chaque profil a son prénom, ses réponses, ses favoris et sa progression, séparés des autres. La suppression demande une confirmation.
-- **Quiz d’intérêts** : 12 questions, 6 dimensions (Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer), les matières aimées (étape que l’on peut passer : les filières sont alors calculées sans bonus matières) et la voie préférée.
-- **Profil d’élève** : les 6 élans, un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel. Quand « Fabriquer & manipuler » est dans les 3 premiers élans, un métier concret (menuisier, mécanicien, électricien, technicien de maintenance) figure dans les 6 métiers proposés.
-- **Métiers** : 39 fiches avec une photo, le quotidien, un témoignage d’exemple, le parcours après la 3e, un salaire indicatif et le lien Onisep. La recherche ignore les accents et les majuscules, cherche aussi dans le pitch, le quotidien et le parcours (mots du quotidien comme « bois » ou « réparer »), et propose « Vouliez-vous dire : » avec les métiers proches en cas de faute de frappe (« menusier » → Menuisier·ère). On peut les mettre en favori. Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
-- **Lycées proches** : recherche par adresse ou code postal, rayon au choix, tri par distance, filtres par voie et par statut (public ou privé), liste des lycées gardés, fiche avec contact et lien Onisep. Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
-- **Comparateur de lycées** : avec au moins 2 lycées gardés, un bouton « Comparer » ouvre un tableau de 2 ou 3 lycées (distance, statut, voies, internat, restauration, apprentissage, adresse, contact, lien Onisep) et un lien « Voir sur une carte » (Google Maps). Tout vient des lycées déjà enregistrés, sans nouvel appel réseau ; les spécialités et les portes ouvertes renvoient vers la fiche Onisep.
-- **Couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes sous l’en-tête et dé « Je ne sais pas quoi faire » avec des missions concrètes.
-- **Résultats** : un onglet pour retrouver sa voie, ses filières aimées, ses métiers favoris et ses lycées gardés, avec un comparateur quand 2 lycées ou plus sont gardés. Un carnet « Mes questions » permet d’ajouter et de supprimer jusqu’à 10 questions à poser au professeur principal, au psy-EN ou au CIO (200 caractères par question), gardées dans le profil. Quand le test est fait, un bouton « Imprimer mes résultats » ouvre l’impression du navigateur (ou l’enregistrement en PDF) : une feuille de style d’impression masque le menu, le pied de page et les boutons, et affiche en tête le prénom du profil et la date du jour.
-- **Pages Crédits et Données personnelles** : accessibles depuis le pied de page. Chaque page commence par un résumé court (qui fournit les lycées, les adresses et les métiers ; ou « pas de compte, pas de cookie de suivi, tout reste sur cet appareil »), puis le détail est replié dans des blocs « Voir plus » (`<details>`) sans rien supprimer. Une page « Signaler un problème ou proposer une idée » (pied de page et Crédits) envoie un message sans compte via le service Forminit (type de message, texte, photo facultative ; navigateur et page joints automatiquement). Le lien GitHub reste disponible, avec la mention qu’un compte GitHub est demandé.
+## En savoir plus
 
-## Démarrage
+<details>
+<summary><strong>Le test et le profil d’élève</strong></summary>
 
-Il faut [Node.js](https://nodejs.org) 18 ou plus récent et npm.
+- 12 questions sur 6 dimensions : Fabriquer & manipuler, Comprendre & analyser, Créer & imaginer, Aider & accompagner, Convaincre & diriger, Organiser & gérer.
+- Les matières aimées (étape facultative : sans réponse, les filières sont calculées sans bonus matières) et la voie préférée affinent les résultats.
+- Le profil donne un archétype, les métiers qui pourraient plaire, la voie conseillée et les filières à regarder : 8 en général, 8 en technologique, 10 en professionnel.
+- Quand « Fabriquer & manipuler » est dans les 3 premiers élans, un métier concret (menuisier, mécanicien, électricien, technicien de maintenance) figure dans les 6 métiers proposés.
 
-```bash
-npm ci
-npm run dev
-```
+</details>
 
-L’app tourne sur http://localhost:3000.
+<details>
+<summary><strong>Les fiches métiers et les jeux</strong></summary>
 
-Pour la version de production :
+- 39 métiers, chacun avec une photo libre de droits (Wikimedia Commons, auteur et licence indiqués), un témoignage d’exemple, le salaire de départ et le parcours après la 3e.
+- La recherche ignore les accents et les majuscules, cherche aussi dans le quotidien et le parcours (« bois », « réparer »…) et propose « Vouliez-vous dire : » en cas de faute de frappe.
+- Trois mini-jeux : Devine le métier, Vrai ou faux, Duel de salaires.
 
-```bash
-npm run build
-npm run preview
-```
+</details>
 
-## Mise en ligne sur GitHub Pages
+<details>
+<summary><strong>Les lycées, le comparateur et la carte</strong></summary>
 
-Le site est statique : il peut être publié tel quel sur GitHub Pages. Le build utilise des chemins relatifs (`base: './'` dans `vite.config.js`), donc il fonctionne à la racine comme dans le sous-dossier `mission-demain`.
+- Recherche par adresse ou code postal, rayon au choix (5 à 30 km), tri du plus proche au plus éloigné.
+- Un message rappelle que certaines fiches de l’annuaire de l’État ne sont pas à jour et qu’un lien mort se retrouve en cherchant le lycée par son nom.
+- Comparateur : tableau de 2 ou 3 lycées gardés, sans nouvel appel réseau (les informations viennent des lycées déjà enregistrés). Avec plus de 3 lycées, des pastilles permettent de choisir lesquels comparer.
+- Le lien « Voir sur une carte » ouvre Google Maps avec un point par lycée comparé.
+- Les spécialités et les journées portes ouvertes ne sont pas dans l’annuaire de l’État : le tableau renvoie vers la fiche Onisep de chaque lycée.
 
-Un workflow GitHub Actions (`.github/workflows/deploy.yml`) construit le site et le publie à chaque envoi sur `main`. Pour l’activer, avec un dépôt public (GitHub Pages gratuit demande un dépôt public) :
+</details>
 
-1. Dans GitHub : **Settings → Pages**.
-2. Dans **Build and deployment → Source**, choisis **GitHub Actions**.
-3. Envoie sur `main`, ou relance le workflow « Déployer sur GitHub Pages ».
+<details>
+<summary><strong>Les résultats, le carnet de questions et l’impression</strong></summary>
 
-Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
+- Le carnet « Mes questions » accepte jusqu’à 10 questions de 200 caractères, gardées dans le profil. Sur mobile, le champ et le bouton s’empilent en pleine largeur.
+- Le bouton « Imprimer mes résultats » n’apparaît que si le test est fait. Il ouvre l’impression du navigateur ou l’enregistrement en PDF.
+- La feuille imprimée masque le menu, le pied de page et les boutons ; elle affiche en tête le prénom du profil et la date du jour. Elle tient sur 1 à 2 pages.
+- Aucune donnée non saisie n’est ajoutée à l’impression : ni nom complet, ni adresse ou code postal de l’élève.
+
+</details>
+
+<details>
+<summary><strong>Les pages Crédits et Données personnelles</strong></summary>
+
+- Chaque page commence par un résumé court, puis le détail est replié dans des blocs « Voir plus » (sans rien supprimer).
+- Crédits : lycées (Annuaire de l’éducation, ministère de l’Éducation nationale), adresses (Base Adresse Nationale), métiers et formations (Mission Demain, liens vers Onisep), photos (Wikimedia Commons).
+- Données personnelles : pas de compte, pas de cookie de suivi, pas de publicité, pas de serveur Mission Demain.
+- Le formulaire de signalement envoie un message sans compte (via le service Forminit) ; le lien GitHub reste disponible.
+
+</details>
 
 ## Sources et crédits
 
@@ -74,59 +91,14 @@ Les crédits complets sont dans la page **Crédits** de l’application.
 
 La page **Données personnelles** de l’application détaille tout cela.
 
-## Structure du projet
+## Contribuer et technique
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── deploy.yml        publication sur GitHub Pages
-├── index.html
-├── public/
-│   └── metiers/              photos des fiches métier (16:9)
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx                point d’entrée
-    ├── App.jsx                 choix du profil actif
-    ├── components/
-    │   ├── ProfilePicker.jsx   écran de choix et de création des profils
-    │   ├── ProfileApp.jsx      coquille de l’app (navigation, en-tête, dock)
-    │   ├── Home.jsx            accueil
-    │   ├── Quiz.jsx            test de 12 questions
-    │   ├── Profil.jsx          profil d’élève, filières, voie conseillée
-    │   ├── Metiers.jsx         explorateur de métiers
-    │   ├── JeuxMetiers.jsx     les 3 mini-jeux
-    │   ├── FicheMetier.jsx     fiche détaillée d’un métier
-    │   ├── Lycees.jsx          recherche de lycées autour de chez soi
-    │   ├── Quetes.jsx          quêtes, XP, badges, dé
-    │   ├── QuestDock.jsx       barre de quêtes persistante
-    │   ├── CarnetQuestions.jsx   carnet de questions à poser (ajout, suppression)
-    │   ├── ComparateurLycees.jsx  tableau de 2 ou 3 lycées gardés + carte
-    │   ├── Resultats.jsx       synthèse (voie, filières, métiers, lycées gardés)
-    │   ├── InfoPage.jsx        pages Crédits et Données personnelles
-    │   └── SiteFooter.jsx      pied de page commun
-    ├── data/
-    │   ├── quiz.js             12 questions
-    │   ├── metiers.js          39 métiers, 26 filières, dimensions
-    │   ├── metiers-details.js  salaires et quotidien des métiers
-    │   ├── metiers-temoignages.js  témoignages d’exemple des métiers
-    │   └── metiers-medias.js   photos des métiers (auteur, licence, alt)
-    ├── lib/
-    │   ├── orientation.js      calcul du profil et des compatibilités
-    │   ├── lycees.js           géocodage et annuaire de l’éducation
-    │   ├── game.js             XP, niveaux, quêtes, badges, missions
-    │   └── profiles.js         stockage local des profils
-    ├── styles.css              styles principaux
-    ├── game.css                styles de la partie ludique
-    ├── profiles.css            styles des profils
-    └── extras.css              styles des pages Crédits, Données et du pied de page
-```
+Le démarrage en local, la structure du projet, la mise en ligne sur GitHub Pages et les conventions de travail sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## État du projet
 
 - **Version actuelle : MVP.** Le périmètre est décrit dans le ticket [#1](https://github.com/vampIgor/mission-demain/issues/1).
-- Prochaines étapes possibles : contenus pour la 1re et la terminale, export de la synthèse.
+- Prochaines étapes possibles : contenus pour la 1re et la terminale, ouverture à d’autres langues.
 
 ## Licence
 
