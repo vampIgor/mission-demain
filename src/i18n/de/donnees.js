@@ -1,0 +1,212 @@
+export default {
+  dim: {
+    R: {
+      label: 'Herstellen & Handwerken',
+      short: 'Praktisch',
+      archetype: 'Baumeister',
+      summary: 'Du magst Konkretes: bauen, anfassen, mit den Händen etwas herstellen.',
+      desc: 'Du handelst lieber, testest und baust. Werkzeuge, Maschinen und Handarbeit liegen dir.',
+    },
+    I: {
+      label: 'Verstehen & Analysieren',
+      short: 'Neugierig',
+      archetype: 'Entdecker',
+      summary: 'Du magst es, Dinge zu verstehen, zu suchen und Rätsel zu lösen.',
+      desc: 'Du stellst Fragen, magst Naturwissenschaften, Logik und Ermittlungen.',
+    },
+    A: {
+      label: 'Gestalten & Erfinden',
+      short: 'Kreativ',
+      archetype: 'Kreativer Kopf',
+      summary: 'Du erfindest gern, drückst dich aus und schaffst Neues.',
+      desc: 'Du hast viele Ideen. Zeichnen, Schreiben, Musik, Video oder Design: Du gibst deinen Ideen gern eine Form.',
+    },
+    S: {
+      label: 'Helfen & Begleiten',
+      short: 'Menschlich',
+      archetype: 'Helfer',
+      summary: 'Du hörst gern zu, hilfst und kümmerst dich um andere.',
+      desc: 'Du achtest auf andere. Erklären, pflegen, begleiten gibt dir Energie.',
+    },
+    E: {
+      label: 'Überzeugen & Führen',
+      short: 'Führung',
+      archetype: 'Leitungstyp',
+      summary: 'Du überzeugst gern, organisierst Projekte und nimmst andere mit.',
+      desc: 'In einer Gruppe findest du schnell deinen Platz. Verkaufen, eine Idee verteidigen oder ein Projekt leiten motiviert dich.',
+    },
+    C: {
+      label: 'Organisieren & Verwalten',
+      short: 'Methodisch',
+      archetype: 'Organisationstalent',
+      summary: 'Du magst Methode, Zahlen und Dinge, die ordentlich sortiert sind.',
+      desc: 'Du bist zuverlässig und genau. Planen, sortieren und klare Regeln befolgen geben dir Sicherheit.',
+    },
+  },
+  quiz: {
+    questions: {
+      q1: 'Etwas mit den Händen reparieren, bauen oder herstellen.',
+      q2: 'Verstehen wollen, wie die Dinge funktionieren, Experimente oder Umfragen machen.',
+      q3: 'Zeichnen, schreiben, filmen, Musik machen oder sich Geschichten ausdenken.',
+      q4: 'Jemandem helfen, zuhören, etwas erklären oder sich um ihn kümmern.',
+      q5: 'Ein Projekt organisieren, andere überzeugen oder vor einer Gruppe sprechen.',
+      q6: 'Aufräumen, planen, ein Budget verwalten oder ordentliche Tabellen machen.',
+      q7: 'Werkzeuge, Maschinen oder technisches Material benutzen.',
+      q8: 'Mathe-, Logikaufgaben oder Rätsel lösen.',
+      q9: 'Ein Logo, eine Website, ein Plakat oder ein Video erstellen.',
+      q10: 'Mit Kindern, Schülern, Patienten oder älteren Menschen arbeiten.',
+      q11: 'Ein Produkt verkaufen, eine Idee verteidigen oder ein Team leiten.',
+      q12: 'Genaue Anweisungen befolgen, Informationen sortieren oder Buch führen.',
+    },
+    answers: {
+      a0: { label: 'Gar nicht', hint: 'Das gefällt mir nicht' },
+      a1: { label: 'Ein bisschen', hint: 'Ab und zu' },
+      a2: { label: 'Kommt drauf an', hint: 'Weder ja noch nein' },
+      a3: { label: 'Eher ja', hint: 'Mag ich ganz gern' },
+      a4: { label: 'Total gern', hint: 'Würde ich oft machen wollen' },
+    },
+    subjects: {
+      maths: 'Mathematik',
+      francais: 'Französisch',
+      histoire: 'Geschichte-Erdkunde',
+      langues: 'Fremdsprachen',
+      sciences: 'Naturwissenschaften (PC / SVT)',
+      techno: 'Technik',
+      arts: 'Kunst',
+      musique: 'Musik',
+      eps: 'Sport',
+      info: 'Informatik / Programmieren',
+    },
+    voiePrefs: {
+      general: {
+        label: 'Allgemeinbildendes Gymnasium',
+        desc: 'Allgemeine Fächer und 3 Spezialfächer, die du in der 1ère wählst.',
+      },
+      techno: {
+        label: 'Technologisches Gymnasium',
+        desc: 'Praxisnaher, angewandter Unterricht: STMG, STI2D, ST2S, STD2A…',
+      },
+      pro: {
+        label: 'Berufsbildendes Gymnasium oder CAP',
+        desc: 'Ein Beruf im Kopf, mit viel Praxis und Praktika.',
+      },
+      unsure: {
+        label: 'Ich weiß es noch nicht',
+        desc: 'Das ist normal! Wir schauen zusammen, was zu dir passen könnte.',
+      },
+    },
+  },
+  quetes: {
+    quiz: {
+      title: 'Mach den Test in 3 Minuten',
+      hint: 'Beantworte die Fragen und finde dein Profil heraus.',
+      cta: 'Test machen',
+      ctaDone: 'Mein Profil ansehen',
+      short: 'Test machen',
+      shortDone: 'Profil',
+    },
+    metiers: {
+      title: 'Füge 3 Berufe zu deinen Favoriten hinzu',
+      hint: 'Tippe in deinem Profil oder unter „Berufe“ auf das Herz bei einem Beruf, der dir gefällt.',
+      cta: 'Berufe entdecken',
+      short: 'Entdecken',
+    },
+    packs: {
+      title: 'Merke dir 2 Ausbildungswege, die dir gefallen',
+      hint: 'Gib Spezialisierungen und Berufsfamilien, die dich ansprechen, ein Herz.',
+      cta: 'Ausbildungswege ansehen',
+      short: 'Ausbildungswege',
+    },
+    search: {
+      title: 'Suche Gymnasien in deiner Nähe',
+      hint: 'Gib deine Postleitzahl oder Adresse im Tab „Gymnasien“ ein.',
+      cta: 'Gymnasium suchen',
+      short: 'Suchen',
+    },
+    lycees: {
+      title: 'Speichere 2 Gymnasien in deiner Liste',
+      hint: 'Tippe bei Gymnasien, die dich ansprechen, auf „Merken“.',
+      cta: 'Gymnasien ansehen',
+      short: 'Gymnasien',
+    },
+    jeux: {
+      title: 'Probiere 2 Entdeckungsspiele aus',
+      hint: 'Beruf erraten, Richtig oder falsch, Gehaltsduell: Wähle dein Spiel im Tab „Berufe“.',
+      cta: 'Spielen',
+      short: 'Spielen',
+    },
+    missions: {
+      title: 'Meistere 2 Würfelmissionen',
+      hint: 'Wirf den Orientierungswürfel und schaffe die vorgeschlagenen Herausforderungen.',
+      cta: 'Würfel werfen',
+      short: 'Würfel',
+    },
+  },
+  badges: {
+    first: { label: 'Erster Schritt', desc: 'Test erledigt' },
+    explorer: { label: 'Entdecker', desc: '3 Lieblingsberufe' },
+    coeur: { label: 'Volltreffer', desc: '2 gemerkte Ausbildungswege' },
+    chasseur: { label: 'Gymnasiumsjäger', desc: 'Suche gestartet' },
+    liste: { label: 'Liste bereit', desc: '2 Gymnasien gespeichert' },
+    des: { label: 'Würfel gefallen', desc: '1 Mission geschafft' },
+    joueur: { label: 'Spieltrieb', desc: '2 Spiele entdeckt' },
+    mission: { label: 'Mission Demain', desc: 'Höchste Stufe erreicht' },
+  },
+  missions: {
+    interview: {
+      title: 'Frag einen Erwachsenen nach seinem Beruf',
+      text: 'Frag nach, was er mag, was schwer ist und wie er dorthin gekommen ist.',
+    },
+    'portes-ouvertes': {
+      title: 'Finde einen Tag der offenen Tür',
+      text: 'Such das Datum des Tags der offenen Tür eines Gymnasiums in deiner Nähe.',
+    },
+    entourage: {
+      title: 'Frag 2 Menschen aus deinem Umfeld, was sie in der 9. Klasse wussten',
+      text: 'Vielleicht hatten sie dieselben Zweifel wie du.',
+    },
+    'metier-inconnu': {
+      title: 'Entdecke einen Beruf, den du nicht kanntest',
+      text: 'Schau dir den Beruf an, den der Würfel geworfen hat, und such etwas Überraschendes darüber.',
+    },
+    'prof-principal': {
+      title: 'Bereite eine Frage für deine Klassenlehrkraft vor',
+      text: 'Schreib sie vor der nächsten Stunde ins Handy oder ins Heft.',
+    },
+    'trois-lycees': {
+      title: 'Vergleiche 3 Gymnasien in deiner Nähe',
+      text: 'Notiere dir das, das dir am besten gefällt, und warum.',
+    },
+    'psy-en': {
+      title: 'Sprich mit einem Erwachsenen, der zuhört, über deine Ideen',
+      text: 'Klassenlehrkraft, psy-EN, CPE oder CIO: Stell eine Frage zu deiner Orientierung.',
+    },
+    stage: {
+      title: 'Finde einen Beruf, den du später mal beobachten kannst',
+      text: 'Denk an ein Praktikum oder eine Schülerfirma in einem Bereich, der dich interessiert.',
+    },
+    specs: {
+      title: 'Such ein Spezialfach, das zu deinem Lieblingsfach passt',
+      text: 'Schau auf Onisep oder im Profil eines Gymnasiums, welche Spezialfächer es gibt.',
+    },
+    video: {
+      title: 'Schau ein Video über einen Beruf, der dich neugierig macht',
+      text: 'Ein Bericht oder ein Erfahrungsbericht von 3 Minuten reicht.',
+    },
+    avocat: {
+      title: 'Verteidige einen Weg, der nicht deine erste Wahl ist',
+      text: 'Finde ein gutes Argument für jeden Weg: allgemein, technologisch, berufsbildend.',
+    },
+    reve: {
+      title: 'Stell dir deinen Tag in 3 Jahren vor',
+      text: 'Wo bist du? Was machst du? Schreib es in 2 Sätzen.',
+    },
+  },
+  levels: {
+    curieux: 'Neugierig',
+    explorateur: 'Entdecker',
+    pisteur: 'Spürnase',
+    decideur: 'Entscheidungstyp',
+    mission: 'Mission Demain',
+  },
+};

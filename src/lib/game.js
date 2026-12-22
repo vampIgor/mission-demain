@@ -1,4 +1,8 @@
 import { METIERS } from '../data/metiers.js';
+import { translate } from './lang.js';
+
+// Traduction par défaut : le français, quand l'appelant ne fournit pas `t`.
+const frT = (key) => translate('fr', key);
 
 export const XP = {
   quiz: 100,
@@ -12,11 +16,11 @@ export const XP = {
 };
 
 export const LEVELS = [
-  { min: 0, name: 'Curieux·se', emoji: '🌱' },
-  { min: 90, name: 'Explorateur·rice', emoji: '🧭' },
-  { min: 190, name: 'Pisteur·se', emoji: '🔎' },
-  { min: 300, name: 'Décideur·se', emoji: '🎯' },
-  { min: 420, name: 'Mission Demain', emoji: '🏆' },
+  { min: 0, id: 'curieux', emoji: '🌱' },
+  { min: 90, id: 'explorateur', emoji: '🧭' },
+  { min: 190, id: 'pisteur', emoji: '🔎' },
+  { min: 300, id: 'decideur', emoji: '🎯' },
+  { min: 420, id: 'mission', emoji: '🏆' },
 ];
 
 export const REQUEST_TARGETS = {
@@ -68,7 +72,7 @@ export function xpTotal(game) {
   );
 }
 
-export function levelInfo(xp) {
+export function levelInfo(xp, t = frT) {
   let index = 0;
   for (let i = 0; i < LEVELS.length; i += 1) {
     if (xp >= LEVELS[i].min) index = i;
@@ -79,7 +83,8 @@ export function levelInfo(xp) {
   const progress = next ? Math.min(100, Math.round(((xp - current.min) / span) * 100)) : 100;
   return {
     index,
-    name: current.name,
+    id: current.id,
+    name: t(`donnees.levels.${current.id}`),
     emoji: current.emoji,
     min: current.min,
     next: next ? next.min : null,
@@ -89,7 +94,7 @@ export function levelInfo(xp) {
   };
 }
 
-export function questList(game) {
+export function questList(game, t = frT) {
   const pct = (value, target) => Math.min(100, Math.round((value / target) * 100));
   const metiers = Math.min(game.metiers.length, REQUEST_TARGETS.metiers);
   const packs = Math.min(game.packs.length, REQUEST_TARGETS.packs);
@@ -101,139 +106,122 @@ export function questList(game) {
     {
       id: 'quiz',
       emoji: '🧠',
-      title: 'Fais le test de 3 minutes',
-      hint: 'Réponds aux questions pour découvrir ton profil.',
+      title: t('donnees.quetes.quiz.title'),
+      hint: t('donnees.quetes.quiz.hint'),
       xp: XP.quiz,
       value: game.quizDone ? 1 : 0,
       target: 1,
       progress: pct(game.quizDone ? 1 : 0, 1),
       done: game.quizDone,
       view: game.quizDone ? 'profil' : 'quiz',
-      cta: game.quizDone ? 'Voir mon profil' : 'Faire le test',
-      short: game.quizDone ? 'Profil' : 'Faire le test',
+      cta: game.quizDone ? t('donnees.quetes.quiz.ctaDone') : t('donnees.quetes.quiz.cta'),
+      short: game.quizDone ? t('donnees.quetes.quiz.shortDone') : t('donnees.quetes.quiz.short'),
     },
     {
       id: 'metiers',
       emoji: '💼',
-      title: 'Ajoute 3 métiers à tes favoris',
-      hint: 'Sur ton profil ou dans Métiers, touche le cœur d’un métier qui te plaît.',
+      title: t('donnees.quetes.metiers.title'),
+      hint: t('donnees.quetes.metiers.hint'),
       xp: REQUEST_TARGETS.metiers * XP.metier,
       value: metiers,
       target: REQUEST_TARGETS.metiers,
       progress: pct(metiers, REQUEST_TARGETS.metiers),
       done: metiers >= REQUEST_TARGETS.metiers,
       view: 'metiers',
-      cta: 'Explorer les métiers',
-      short: 'Explorer',
+      cta: t('donnees.quetes.metiers.cta'),
+      short: t('donnees.quetes.metiers.short'),
     },
     {
       id: 'packs',
       emoji: '💛',
-      title: 'Repère 2 filières qui te plaisent',
-      hint: 'Mets un cœur aux spécialités et familles de métiers qui t’attirent.',
+      title: t('donnees.quetes.packs.title'),
+      hint: t('donnees.quetes.packs.hint'),
       xp: REQUEST_TARGETS.packs * XP.pack,
       value: packs,
       target: REQUEST_TARGETS.packs,
       progress: pct(packs, REQUEST_TARGETS.packs),
       done: packs >= REQUEST_TARGETS.packs,
       view: 'profil',
-      cta: 'Voir les filières',
-      short: 'Filières',
+      cta: t('donnees.quetes.packs.cta'),
+      short: t('donnees.quetes.packs.short'),
     },
     {
       id: 'search',
       emoji: '🗺️',
-      title: 'Cherche les lycées autour de toi',
-      hint: 'Entre ton code postal ou ton adresse dans l’onglet Lycées.',
+      title: t('donnees.quetes.search.title'),
+      hint: t('donnees.quetes.search.hint'),
       xp: XP.search,
       value: game.searchDone ? 1 : 0,
       target: 1,
       progress: pct(game.searchDone ? 1 : 0, 1),
       done: game.searchDone,
       view: 'lycees',
-      cta: 'Chercher un lycée',
-      short: 'Chercher',
+      cta: t('donnees.quetes.search.cta'),
+      short: t('donnees.quetes.search.short'),
     },
     {
       id: 'lycees',
       emoji: '📌',
-      title: 'Garde 2 lycées dans ta liste',
-      hint: 'Clique sur « Garder » sur les lycées qui te tentent.',
+      title: t('donnees.quetes.lycees.title'),
+      hint: t('donnees.quetes.lycees.hint'),
       xp: REQUEST_TARGETS.lycees * XP.lycee,
       value: lycees,
       target: REQUEST_TARGETS.lycees,
       progress: pct(lycees, REQUEST_TARGETS.lycees),
       done: lycees >= REQUEST_TARGETS.lycees,
       view: 'lycees',
-      cta: 'Voir les lycées',
-      short: 'Lycées',
+      cta: t('donnees.quetes.lycees.cta'),
+      short: t('donnees.quetes.lycees.short'),
     },
     {
       id: 'jeux',
       emoji: '🎮',
-      title: 'Essaie 2 jeux de découverte',
-      hint: 'Devine le métier, Vrai ou faux, duel de salaires : choisis ton jeu dans l’onglet Métiers.',
+      title: t('donnees.quetes.jeux.title'),
+      hint: t('donnees.quetes.jeux.hint'),
       xp: REQUEST_TARGETS.jeux * XP.jeu,
       value: jeux,
       target: REQUEST_TARGETS.jeux,
       progress: pct(jeux, REQUEST_TARGETS.jeux),
       done: jeux >= REQUEST_TARGETS.jeux,
       view: 'metiers',
-      cta: 'Jouer',
-      short: 'Jouer',
+      cta: t('donnees.quetes.jeux.cta'),
+      short: t('donnees.quetes.jeux.short'),
     },
     {
       id: 'missions',
       emoji: '🎲',
-      title: 'Relève 2 missions du dé',
-      hint: 'Lance le dé de l’orientation et réussis les défis proposés.',
+      title: t('donnees.quetes.missions.title'),
+      hint: t('donnees.quetes.missions.hint'),
       xp: REQUEST_TARGETS.missions * XP.mission,
       value: missions,
       target: REQUEST_TARGETS.missions,
       progress: pct(missions, REQUEST_TARGETS.missions),
       done: missions >= REQUEST_TARGETS.missions,
       view: 'quetes',
-      cta: 'Lancer le dé',
-      short: 'Le dé',
+      cta: t('donnees.quetes.missions.cta'),
+      short: t('donnees.quetes.missions.short'),
     },
   ];
 }
 
-export function badgeList(game, xp) {
+export function badgeList(game, xp, t = frT) {
+  const badge = (id, emoji, test) => ({
+    id,
+    emoji,
+    label: t(`donnees.badges.${id}.label`),
+    desc: t(`donnees.badges.${id}.desc`),
+    test,
+  });
   return [
-    { id: 'first', emoji: '🌱', label: 'Premier pas', desc: 'Test terminé', test: game.quizDone },
-    {
-      id: 'explorer',
-      emoji: '🧭',
-      label: 'Explorateur·rice',
-      desc: '3 métiers favoris',
-      test: game.metiers.length >= REQUEST_TARGETS.metiers,
-    },
-    {
-      id: 'coeur',
-      emoji: '💛',
-      label: 'Coup de cœur',
-      desc: '2 filières aimées',
-      test: game.packs.length >= REQUEST_TARGETS.packs,
-    },
-    { id: 'chasseur', emoji: '🗺️', label: 'Chasseur·se de lycées', desc: 'Recherche lancée', test: game.searchDone },
-    {
-      id: 'liste',
-      emoji: '📌',
-      label: 'Liste prête',
-      desc: '2 lycées gardés',
-      test: game.lycees.length >= REQUEST_TARGETS.lycees,
-    },
-    { id: 'des', emoji: '🎲', label: 'Dé lancé', desc: '1 mission réussie', test: game.missions.length >= 1 },
-    {
-      id: 'joueur',
-      emoji: '🎮',
-      label: 'Esprit joueur',
-      desc: '2 jeux découverts',
-      test: (game.jeux || []).length >= REQUEST_TARGETS.jeux,
-    },
-    { id: 'mission', emoji: '🏆', label: 'Mission Demain', desc: 'Niveau maximum atteint', test: xp >= LEVELS[LEVELS.length - 1].min },
-  ].map((badge) => ({ ...badge, unlocked: badge.test }));
+    badge('first', '🌱', game.quizDone),
+    badge('explorer', '🧭', game.metiers.length >= REQUEST_TARGETS.metiers),
+    badge('coeur', '💛', game.packs.length >= REQUEST_TARGETS.packs),
+    badge('chasseur', '🗺️', game.searchDone),
+    badge('liste', '📌', game.lycees.length >= REQUEST_TARGETS.lycees),
+    badge('des', '🎲', game.missions.length >= 1),
+    badge('joueur', '🎮', (game.jeux || []).length >= REQUEST_TARGETS.jeux),
+    badge('mission', '🏆', xp >= LEVELS[LEVELS.length - 1].min),
+  ].map((item) => ({ ...item, unlocked: item.test }));
 }
 
 export function toggleInList(game, key, id) {

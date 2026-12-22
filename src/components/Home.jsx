@@ -43,7 +43,7 @@ const STEPS = [
 
 export default function Home({ profile, complete, game, xp, level, goTo, openProfil, openDice }) {
   const t = useT();
-  const quests = questList(game);
+  const quests = questList(game, t);
   const doneQuests = quests.filter((quest) => quest.done).length;
   const nextQuest = quests.find((quest) => !quest.done);
 
@@ -141,7 +141,7 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
             <div className="float-chip chip-1">
               <GraduationCap size={15} />
               {profile
-                ? t('home.chip.profile', { archetype: profile.archetype })
+                ? t('home.chip.profile', { archetype: t(`donnees.dim.${profile.top}.archetype`) })
                 : t('home.chip.filieres')}
             </div>
             <div className="float-chip chip-2">

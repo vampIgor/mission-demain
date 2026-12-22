@@ -1,0 +1,212 @@
+export default {
+  dim: {
+    R: {
+      label: 'Making & handling',
+      short: 'Hands-on',
+      archetype: 'Builder',
+      summary: 'You like concrete things: making, handling, seeing the result of your own hands.',
+      desc: 'You prefer doing, testing, building. Tools, machines and manual work speak to you.',
+    },
+    I: {
+      label: 'Understanding & analysing',
+      short: 'Curious',
+      archetype: 'Explorer',
+      summary: 'You like understanding, searching and solving puzzles.',
+      desc: 'You ask questions, you like science, logic and investigations.',
+    },
+    A: {
+      label: 'Creating & imagining',
+      short: 'Creative',
+      archetype: 'Creative',
+      summary: 'You like imagining, expressing yourself and creating new things.',
+      desc: 'Your head is full of ideas. Drawing, writing, music, video or design: you like giving shape to your ideas.',
+    },
+    S: {
+      label: 'Helping & supporting',
+      short: 'People-minded',
+      archetype: 'Helper',
+      summary: 'You like listening, helping and looking after others.',
+      desc: 'You are attentive to others. Explaining, caring and supporting give you energy.',
+    },
+    E: {
+      label: 'Convincing & leading',
+      short: 'Leader',
+      archetype: 'Leader',
+      summary: 'You like convincing, organising projects and bringing others along.',
+      desc: 'You easily take your place in a group. Selling, defending an idea or leading a project motivates you.',
+    },
+    C: {
+      label: 'Organising & managing',
+      short: 'Methodical',
+      archetype: 'Organiser',
+      summary: 'You like method, numbers and things neatly in order.',
+      desc: 'You are reliable and thorough. Planning, sorting and following clear rules reassure you.',
+    },
+  },
+  quiz: {
+    questions: {
+      q1: 'Repairing, building or making something with my hands.',
+      q2: 'Trying to understand how things work, running experiments or investigations.',
+      q3: 'Drawing, writing, filming, playing music or making up stories.',
+      q4: 'Helping someone, listening to them, explaining something to them or looking after them.',
+      q5: 'Organising a project, convincing others or speaking in front of a group.',
+      q6: 'Tidying up, planning, managing a budget or making neat tables.',
+      q7: 'Using tools, machines or technical equipment.',
+      q8: 'Solving maths problems, logic puzzles or riddles.',
+      q9: 'Creating a logo, a website, a poster or a video.',
+      q10: 'Working with children, pupils, patients or older people.',
+      q11: 'Selling a product, defending an idea or leading a team.',
+      q12: 'Following precise instructions, sorting information or keeping accounts.',
+    },
+    answers: {
+      a0: { label: 'Not at all', hint: 'I don’t like it' },
+      a1: { label: 'A bit', hint: 'From time to time' },
+      a2: { label: 'It depends', hint: 'Neither yes nor no' },
+      a3: { label: 'Rather yes', hint: 'I quite like it' },
+      a4: { label: 'I love it', hint: 'I’d like to do it often' },
+    },
+    subjects: {
+      maths: 'Maths',
+      francais: 'French',
+      histoire: 'History & geography',
+      langues: 'Modern languages',
+      sciences: 'Science (physics / biology)',
+      techno: 'Design & technology',
+      arts: 'Art',
+      musique: 'Music',
+      eps: 'PE',
+      info: 'Computing / coding',
+    },
+    voiePrefs: {
+      general: {
+        label: 'General lycée',
+        desc: 'General subjects, and 3 speciality subjects to choose in 1ère.',
+      },
+      techno: {
+        label: 'Technological lycée',
+        desc: 'Practical, applied lessons: STMG, STI2D, ST2S, STD2A…',
+      },
+      pro: {
+        label: 'Vocational lycée / CAP',
+        desc: 'A trade in mind, with lots of practice and work placements.',
+      },
+      unsure: {
+        label: 'I don’t know yet',
+        desc: 'That’s normal! We look together at what could suit you.',
+      },
+    },
+  },
+  quetes: {
+    quiz: {
+      title: 'Do the 3-minute quiz',
+      hint: 'Answer the questions to discover your profile.',
+      cta: 'Take the quiz',
+      ctaDone: 'See my profile',
+      short: 'Take the quiz',
+      shortDone: 'Profile',
+    },
+    metiers: {
+      title: 'Add 3 careers to your favourites',
+      hint: 'On your profile or in Careers, tap the heart on a career you like.',
+      cta: 'Explore careers',
+      short: 'Explore',
+    },
+    packs: {
+      title: 'Pick 2 study paths you like',
+      hint: 'Tap the heart on the specialities and trade families that appeal to you.',
+      cta: 'See study paths',
+      short: 'Paths',
+    },
+    search: {
+      title: 'Look for schools around you',
+      hint: 'Enter your postcode or your address in the Schools tab.',
+      cta: 'Search for a school',
+      short: 'Search',
+    },
+    lycees: {
+      title: 'Save 2 schools in your list',
+      hint: 'Tap “Save this school” on the schools you like.',
+      cta: 'See the schools',
+      short: 'Schools',
+    },
+    jeux: {
+      title: 'Try 2 discovery games',
+      hint: 'Guess the career, True or false, salary duel: choose your game in the Careers tab.',
+      cta: 'Play',
+      short: 'Play',
+    },
+    missions: {
+      title: 'Take on 2 dice missions',
+      hint: 'Roll the guidance die and complete the challenges it gives you.',
+      cta: 'Roll the die',
+      short: 'The die',
+    },
+  },
+  badges: {
+    first: { label: 'First step', desc: 'Quiz done' },
+    explorer: { label: 'Explorer', desc: '3 favourite careers' },
+    coeur: { label: 'Favourite find', desc: '2 liked study paths' },
+    chasseur: { label: 'School hunter', desc: 'Search started' },
+    liste: { label: 'List ready', desc: '2 schools saved' },
+    des: { label: 'Die rolled', desc: '1 mission completed' },
+    joueur: { label: 'Gamer spirit', desc: '2 games discovered' },
+    mission: { label: 'Mission Demain', desc: 'Top level reached' },
+  },
+  missions: {
+    interview: {
+      title: 'Ask an adult about their job',
+      text: 'Ask them what they like, what is hard, and how they got there.',
+    },
+    'portes-ouvertes': {
+      title: 'Find an open day',
+      text: 'Look up the open day date of a school near you.',
+    },
+    entourage: {
+      title: 'Ask 2 people close to you what they knew in 3ème',
+      text: 'They may have had the same doubts as you.',
+    },
+    'metier-inconnu': {
+      title: 'Discover a career you didn’t know',
+      text: 'Look at the career the die gave you and find one surprising fact about it.',
+    },
+    'prof-principal': {
+      title: 'Prepare a question for your form tutor',
+      text: 'Write it on your phone or in your notebook before the next lesson.',
+    },
+    'trois-lycees': {
+      title: 'Compare 3 schools around you',
+      text: 'Note the one you like best and why.',
+    },
+    'psy-en': {
+      title: 'Talk about your leads with an adult who listens',
+      text: 'Form tutor, psy-EN, CPE or CIO: ask a question about your guidance.',
+    },
+    stage: {
+      title: 'Find a career to observe later',
+      text: 'Think of a work placement or a mini-company in a field that attracts you.',
+    },
+    specs: {
+      title: 'Look for a speciality linked to your favourite subject',
+      text: 'On Onisep or on a school sheet, see which specialities exist.',
+    },
+    video: {
+      title: 'Watch a video about a career that intrigues you',
+      text: 'A 3-minute report or interview is enough.',
+    },
+    avocat: {
+      title: 'Defend a track that isn’t your first choice',
+      text: 'Find a good argument for each track: general, techno, vocational.',
+    },
+    reve: {
+      title: 'Picture your day in 3 years',
+      text: 'Where are you? What are you doing? Write it in 2 sentences.',
+    },
+  },
+  levels: {
+    curieux: 'Curious',
+    explorateur: 'Explorer',
+    pisteur: 'Tracker',
+    decideur: 'Decision-maker',
+    mission: 'Mission Demain',
+  },
+};

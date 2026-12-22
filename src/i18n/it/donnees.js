@@ -1,0 +1,212 @@
+export default {
+  dim: {
+    R: {
+      label: 'Costruire e manipolare',
+      short: 'Concreto',
+      archetype: 'Costruttore/trice',
+      summary: 'Ti piace il concreto: costruire, manipolare, vedere il risultato delle tue mani.',
+      desc: 'Preferisci agire, provare, costruire. Gli attrezzi, le macchine e il lavoro manuale ti parlano.',
+    },
+    I: {
+      label: 'Capire e analizzare',
+      short: 'Curioso/a',
+      archetype: 'Esploratore/trice',
+      summary: 'Ti piace capire, cercare e risolvere enigmi.',
+      desc: 'Fai domande, ti piacciono le scienze, la logica e le indagini.',
+    },
+    A: {
+      label: 'Creare e immaginare',
+      short: 'Creativo/a',
+      archetype: 'Creativo/a',
+      summary: 'Ti piace immaginare, esprimerti e creare cose nuove.',
+      desc: 'Hai un sacco di idee. Disegno, scrittura, musica, video o design: ti piace dare forma alle tue idee.',
+    },
+    S: {
+      label: 'Aiutare e accompagnare',
+      short: 'Umano',
+      archetype: 'Chi aiuta',
+      summary: 'Ti piace ascoltare, aiutare e prenderti cura degli altri.',
+      desc: 'Sei attento/a agli altri. Spiegare, curare, accompagnare ti dà energia.',
+    },
+    E: {
+      label: 'Convincere e guidare',
+      short: 'Leader',
+      archetype: 'Trascinatore/trice',
+      summary: 'Ti piace convincere, organizzare progetti e portare gli altri con te.',
+      desc: 'Prendi facilmente il tuo posto in un gruppo. Vendere, difendere un’idea o guidare un progetto ti motiva.',
+    },
+    C: {
+      label: 'Organizzare e gestire',
+      short: 'Metodico/a',
+      archetype: 'Organizzatore/trice',
+      summary: 'Ti piacciono il metodo, i numeri e le cose ben ordinate.',
+      desc: 'Sei affidabile e rigoroso/a. Pianificare, classificare e seguire regole precise ti tranquillizza.',
+    },
+  },
+  quiz: {
+    questions: {
+      q1: 'Riparare, costruire o fabbricare qualcosa con le mie mani.',
+      q2: 'Cercare di capire come funzionano le cose, fare esperimenti o indagini.',
+      q3: 'Disegnare, scrivere, filmare, suonare uno strumento o inventare storie.',
+      q4: 'Aiutare qualcuno, ascoltarlo, spiegargli qualcosa o prenderti cura di lui.',
+      q5: 'Organizzare un progetto, convincere gli altri o parlare davanti a un gruppo.',
+      q6: 'Mettere in ordine, pianificare, gestire un budget o fare tabelle ben pulite.',
+      q7: 'Usare attrezzi, macchine o materiale tecnico.',
+      q8: 'Risolvere problemi di matematica, di logica o indovinelli.',
+      q9: 'Creare un logo, un sito, una locandina o un video.',
+      q10: 'Lavorare con bambini, studenti, pazienti o persone anziane.',
+      q11: 'Vendere un prodotto, difendere un’idea o guidare una squadra.',
+      q12: 'Seguire istruzioni precise, classificare informazioni o tenere i conti.',
+    },
+    answers: {
+      a0: { label: 'Per niente', hint: 'Non mi piace' },
+      a1: { label: 'Un po’', hint: 'Di tanto in tanto' },
+      a2: { label: 'Dipende', hint: 'Né sì né no' },
+      a3: { label: 'Piuttosto sì', hint: 'Mi piace' },
+      a4: { label: 'Mi piace tantissimo', hint: 'Vorrei farlo spesso' },
+    },
+    subjects: {
+      maths: 'Matematica',
+      francais: 'Francese',
+      histoire: 'Storia e geografia',
+      langues: 'Lingue straniere',
+      sciences: 'Scienze (PC / SVT)',
+      techno: 'Tecnologia',
+      arts: 'Arte',
+      musique: 'Musica',
+      eps: 'Educazione fisica',
+      info: 'Informatica / coding',
+    },
+    voiePrefs: {
+      general: {
+        label: 'Liceo generale',
+        desc: 'Materie generali e 3 insegnamenti di specialità da scegliere in 1ère.',
+      },
+      techno: {
+        label: 'Liceo tecnologico',
+        desc: 'Insegnamenti concreti e applicati: STMG, STI2D, ST2S, STD2A…',
+      },
+      pro: {
+        label: 'Liceo professionale o CAP',
+        desc: 'Un mestiere in testa, con molta pratica e stage.',
+      },
+      unsure: {
+        label: 'Non lo so ancora',
+        desc: 'È normale! Guardiamo insieme cosa potrebbe andarti bene.',
+      },
+    },
+  },
+  quetes: {
+    quiz: {
+      title: 'Fai il test di 3 minuti',
+      hint: 'Rispondi alle domande per scoprire il tuo profilo.',
+      cta: 'Fai il test',
+      ctaDone: 'Vedi il mio profilo',
+      short: 'Fai il test',
+      shortDone: 'Profilo',
+    },
+    metiers: {
+      title: 'Aggiungi 3 mestieri ai tuoi preferiti',
+      hint: 'Sul tuo profilo o in Mestieri, tocca il cuore di un mestiere che ti piace.',
+      cta: 'Esplora i mestieri',
+      short: 'Esplora',
+    },
+    packs: {
+      title: 'Segna 2 indirizzi che ti piacciono',
+      hint: 'Metti un cuore alle specialità e alle famiglie di mestieri che ti attirano.',
+      cta: 'Vedi gli indirizzi',
+      short: 'Indirizzi',
+    },
+    search: {
+      title: 'Cerca i licei intorno a te',
+      hint: 'Inserisci il tuo codice postale o il tuo indirizzo nella scheda Licei.',
+      cta: 'Cerca un liceo',
+      short: 'Cerca',
+    },
+    lycees: {
+      title: 'Tieni 2 licei nella tua lista',
+      hint: 'Tocca « Tieni questo liceo » sui licei che ti tentano.',
+      cta: 'Vedi i licei',
+      short: 'Licei',
+    },
+    jeux: {
+      title: 'Prova 2 giochi di scoperta',
+      hint: 'Indovina il mestiere, Vero o falso, duello di stipendi: scegli il tuo gioco nella scheda Mestieri.',
+      cta: 'Gioca',
+      short: 'Gioca',
+    },
+    missions: {
+      title: 'Affronta 2 missioni del dado',
+      hint: 'Lancia il dado dell’orientamento e supera le sfide proposte.',
+      cta: 'Lancia il dado',
+      short: 'Il dado',
+    },
+  },
+  badges: {
+    first: { label: 'Primo passo', desc: 'Test completato' },
+    explorer: { label: 'Esploratore/trice', desc: '3 mestieri preferiti' },
+    coeur: { label: 'Colpo di cuore', desc: '2 indirizzi che ti piacciono' },
+    chasseur: { label: 'Cacciatore/trice di licei', desc: 'Ricerca avviata' },
+    liste: { label: 'Lista pronta', desc: '2 licei salvati' },
+    des: { label: 'Dado lanciato', desc: '1 missione riuscita' },
+    joueur: { label: 'Spirito giocoso', desc: '2 giochi scoperti' },
+    mission: { label: 'Mission Demain', desc: 'Livello massimo raggiunto' },
+  },
+  missions: {
+    interview: {
+      title: 'Chiedi a un adulto del suo mestiere',
+      text: 'Domandagli cosa gli piace, cosa è difficile e come ci è arrivato.',
+    },
+    'portes-ouvertes': {
+      title: 'Trova una giornata di porte aperte',
+      text: 'Cerca la data delle porte aperte di un liceo vicino a casa tua.',
+    },
+    entourage: {
+      title: 'Chiedi a 2 persone care cosa sapevano in terza media',
+      text: 'Avevano forse gli stessi dubbi che hai tu.',
+    },
+    'metier-inconnu': {
+      title: 'Scopri un mestiere che non conoscevi',
+      text: 'Guarda il mestiere uscito dal dado e cerca un’informazione sorprendente su di lui.',
+    },
+    'prof-principal': {
+      title: 'Prepara una domanda per il tuo coordinatore di classe',
+      text: 'Scrivila sul telefono o sul quaderno prima della prossima lezione.',
+    },
+    'trois-lycees': {
+      title: 'Confronta 3 licei intorno a te',
+      text: 'Annota quello che ti piace di più e perché.',
+    },
+    'psy-en': {
+      title: 'Parla delle tue piste con un adulto che ti ascolta',
+      text: 'Coordinatore di classe, psy-EN, CPE o CIO: fai una domanda sul tuo orientamento.',
+    },
+    stage: {
+      title: 'Trova un mestiere da osservare più tardi',
+      text: 'Pensa a uno stage o a una mini-impresa in un settore che ti attira.',
+    },
+    specs: {
+      title: 'Cerca una specialità legata alla tua materia preferita',
+      text: 'Su Onisep o nella scheda di un liceo, guarda quali specialità esistono.',
+    },
+    video: {
+      title: 'Guarda un video su un mestiere che ti incuriosisce',
+      text: 'Basta un reportage o una testimonianza di 3 minuti.',
+    },
+    avocat: {
+      title: 'Difendi un indirizzo che non è la tua prima scelta',
+      text: 'Trova un buon argomento per ogni indirizzo: generale, tecnologico, professionale.',
+    },
+    reve: {
+      title: 'Immagina la tua giornata tra 3 anni',
+      text: 'Dove sei? Cosa fai? Scrivilo in 2 frasi.',
+    },
+  },
+  levels: {
+    curieux: 'Curioso/a',
+    explorateur: 'Esploratore/trice',
+    pisteur: 'Cercatore/trice di indizi',
+    decideur: 'Decisore/trice',
+    mission: 'Mission Demain',
+  },
+};

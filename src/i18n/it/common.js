@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Lingua del sito',
   contentNotice:
-    'Alcuni contenuti di dettaglio (schede dei mestieri, indirizzi, missioni, licei e pagine informative) per ora restano in francese.',
+    'Alcuni contenuti di dettaglio (schede dei mestieri, indirizzi, licei e pagine informative) per ora restano in francese.',
   brandHome: 'Mission Demain, torna alla home',
   nav: {
     home: 'Home',

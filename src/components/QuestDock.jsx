@@ -8,8 +8,8 @@ import { useT } from '../lib/i18n.jsx';
 export default function QuestDock({ game, view, onNavigate }) {
   const t = useT();
   const xp = useMemo(() => xpTotal(game), [game]);
-  const level = useMemo(() => levelInfo(xp), [xp]);
-  const quests = useMemo(() => questList(game), [game]);
+  const level = useMemo(() => levelInfo(xp, t), [xp, t]);
+  const quests = useMemo(() => questList(game, t), [game, t]);
   const next = quests.find((quest) => !quest.done);
   const doneCount = quests.filter((quest) => quest.done).length;
 
