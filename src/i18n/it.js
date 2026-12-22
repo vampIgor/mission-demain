@@ -10,5 +10,6 @@ import quetes from './it/quetes.js';
 import lycees from './it/lycees.js';
 import resultats from './it/resultats.js';
 import legal from './it/legal.js';
+import donnees from './it/donnees.js';
 
-export default { common, chrome, picker, home, quiz, profil, metiers, jeux, quetes, lycees, resultats, legal };
+export default { common, chrome, picker, home, quiz, profil, metiers, jeux, quetes, lycees, resultats, legal, donnees };

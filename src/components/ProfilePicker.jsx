@@ -15,10 +15,10 @@ import SiteFooter from './SiteFooter.jsx';
 
 function profileStatus(profile, t) {
   const xp = xpTotal(profile.game);
-  const level = levelInfo(xp);
+  const level = levelInfo(xp, t);
   if (isQuizComplete(profile.answers)) {
-    const { archetype } = computeProfile(profile.answers);
-    return t('picker.statusComplete', { level: level.index + 1, xp, archetype });
+    const { top } = computeProfile(profile.answers);
+    return t('picker.statusComplete', { level: level.index + 1, xp, archetype: t(`donnees.dim.${top}.archetype`) });
   }
   return xp > 0
     ? t('picker.statusInProgress', { level: level.index + 1, xp })

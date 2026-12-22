@@ -56,8 +56,8 @@ function ProfileAppInner({ profile, onUpdate, onSwitchProfile, onSetLanguage }) 
   const complete = useMemo(() => isQuizComplete(answers), [answers]);
   const profileResult = useMemo(() => (complete ? computeProfile(answers) : null), [answers, complete]);
   const xp = useMemo(() => xpTotal(game), [game]);
-  const level = useMemo(() => levelInfo(xp), [xp]);
-  const unlockedBadges = useMemo(() => badgeList(game, xp).filter((badge) => badge.unlocked), [game, xp]);
+  const level = useMemo(() => levelInfo(xp, t), [xp, t]);
+  const unlockedBadges = useMemo(() => badgeList(game, xp, t).filter((badge) => badge.unlocked), [game, xp, t]);
 
   const prevXp = useRef(xp);
   const prevLevel = useRef(level.index);

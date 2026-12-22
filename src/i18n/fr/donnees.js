@@ -1,0 +1,212 @@
+export default {
+  dim: {
+    R: {
+      label: 'Fabriquer & manipuler',
+      short: 'Concret',
+      archetype: 'Bâtisseur·se',
+      summary: 'Tu aimes le concret : fabriquer, manipuler, voir le résultat de tes mains.',
+      desc: 'Tu préfères agir, tester, construire. Les outils, les machines et le travail manuel te parlent.',
+    },
+    I: {
+      label: 'Comprendre & analyser',
+      short: 'Curieux·se',
+      archetype: 'Explorateur·rice',
+      summary: 'Tu aimes comprendre, chercher et résoudre des énigmes.',
+      desc: 'Tu poses des questions, tu aimes les sciences, la logique et les enquêtes.',
+    },
+    A: {
+      label: 'Créer & imaginer',
+      short: 'Créatif·ve',
+      archetype: 'Créatif·ve',
+      summary: 'Tu aimes imaginer, t’exprimer et créer des choses nouvelles.',
+      desc: 'Tu as des idées plein la tête. Dessin, écriture, musique, vidéo ou design : tu aimes donner forme à tes idées.',
+    },
+    S: {
+      label: 'Aider & accompagner',
+      short: 'Humain',
+      archetype: 'Aidant·e',
+      summary: 'Tu aimes écouter, aider et prendre soin des autres.',
+      desc: 'Tu es attentif·ve aux autres. Expliquer, soigner, accompagner te donne de l’énergie.',
+    },
+    E: {
+      label: 'Convaincre & diriger',
+      short: 'Meneur·se',
+      archetype: 'Meneur·se',
+      summary: 'Tu aimes convaincre, organiser des projets et emmener les autres.',
+      desc: 'Tu prends facilement ta place dans un groupe. Vendre, défendre une idée ou piloter un projet te motive.',
+    },
+    C: {
+      label: 'Organiser & gérer',
+      short: 'Méthodique',
+      archetype: 'Organisateur·rice',
+      summary: 'Tu aimes la méthode, les chiffres et les choses bien rangées.',
+      desc: 'Tu es fiable et rigoureux·se. Planifier, classer et suivre des règles précises te rassure.',
+    },
+  },
+  quiz: {
+    questions: {
+      q1: 'Réparer, construire ou fabriquer quelque chose avec mes mains.',
+      q2: 'Chercher à comprendre comment fonctionnent les choses, faire des expériences ou des enquêtes.',
+      q3: 'Dessiner, écrire, filmer, jouer de la musique ou imaginer des histoires.',
+      q4: 'Aider quelqu’un, l’écouter, lui expliquer quelque chose ou prendre soin de lui.',
+      q5: 'Organiser un projet, convaincre les autres ou prendre la parole devant un groupe.',
+      q6: 'Ranger, planifier, gérer un budget ou faire des tableaux bien propres.',
+      q7: 'Utiliser des outils, des machines ou du matériel technique.',
+      q8: 'Résoudre des problèmes de maths, de logique ou des énigmes.',
+      q9: 'Créer un logo, un site, une affiche ou une vidéo.',
+      q10: 'Travailler avec des enfants, des élèves, des patients ou des personnes âgées.',
+      q11: 'Vendre un produit, défendre une idée ou diriger une équipe.',
+      q12: 'Suivre des consignes précises, classer des informations ou tenir des comptes.',
+    },
+    answers: {
+      a0: { label: 'Pas du tout', hint: 'Ça ne me plaît pas' },
+      a1: { label: 'Un peu', hint: 'De temps en temps' },
+      a2: { label: 'Ça dépend', hint: 'Ni oui, ni non' },
+      a3: { label: 'Plutôt oui', hint: 'J’aime bien' },
+      a4: { label: 'J’adore', hint: 'J’aimerais en faire souvent' },
+    },
+    subjects: {
+      maths: 'Mathématiques',
+      francais: 'Français',
+      histoire: 'Histoire-géo',
+      langues: 'Langues vivantes',
+      sciences: 'Sciences (PC / SVT)',
+      techno: 'Technologie',
+      arts: 'Arts plastiques',
+      musique: 'Musique',
+      eps: 'EPS',
+      info: 'Informatique / codage',
+    },
+    voiePrefs: {
+      general: {
+        label: 'Lycée général',
+        desc: 'Des matières générales, et 3 enseignements de spécialité à choisir en 1ère.',
+      },
+      techno: {
+        label: 'Lycée technologique',
+        desc: 'Des enseignements concrets et appliqués : STMG, STI2D, ST2S, STD2A…',
+      },
+      pro: {
+        label: 'Lycée professionnel ou CAP',
+        desc: 'Un métier en tête, avec beaucoup de pratique et des stages.',
+      },
+      unsure: {
+        label: 'Je ne sais pas encore',
+        desc: 'C’est normal ! On regarde ensemble ce qui pourrait te convenir.',
+      },
+    },
+  },
+  quetes: {
+    quiz: {
+      title: 'Fais le test de 3 minutes',
+      hint: 'Réponds aux questions pour découvrir ton profil.',
+      cta: 'Faire le test',
+      ctaDone: 'Voir mon profil',
+      short: 'Faire le test',
+      shortDone: 'Profil',
+    },
+    metiers: {
+      title: 'Ajoute 3 métiers à tes favoris',
+      hint: 'Sur ton profil ou dans Métiers, touche le cœur d’un métier qui te plaît.',
+      cta: 'Explorer les métiers',
+      short: 'Explorer',
+    },
+    packs: {
+      title: 'Repère 2 filières qui te plaisent',
+      hint: 'Mets un cœur aux spécialités et familles de métiers qui t’attirent.',
+      cta: 'Voir les filières',
+      short: 'Filières',
+    },
+    search: {
+      title: 'Cherche les lycées autour de toi',
+      hint: 'Entre ton code postal ou ton adresse dans l’onglet Lycées.',
+      cta: 'Chercher un lycée',
+      short: 'Chercher',
+    },
+    lycees: {
+      title: 'Garde 2 lycées dans ta liste',
+      hint: 'Clique sur « Garder » sur les lycées qui te tentent.',
+      cta: 'Voir les lycées',
+      short: 'Lycées',
+    },
+    jeux: {
+      title: 'Essaie 2 jeux de découverte',
+      hint: 'Devine le métier, Vrai ou faux, duel de salaires : choisis ton jeu dans l’onglet Métiers.',
+      cta: 'Jouer',
+      short: 'Jouer',
+    },
+    missions: {
+      title: 'Relève 2 missions du dé',
+      hint: 'Lance le dé de l’orientation et réussis les défis proposés.',
+      cta: 'Lancer le dé',
+      short: 'Le dé',
+    },
+  },
+  badges: {
+    first: { label: 'Premier pas', desc: 'Test terminé' },
+    explorer: { label: 'Explorateur·rice', desc: '3 métiers favoris' },
+    coeur: { label: 'Coup de cœur', desc: '2 filières aimées' },
+    chasseur: { label: 'Chasseur·se de lycées', desc: 'Recherche lancée' },
+    liste: { label: 'Liste prête', desc: '2 lycées gardés' },
+    des: { label: 'Dé lancé', desc: '1 mission réussie' },
+    joueur: { label: 'Esprit joueur', desc: '2 jeux découverts' },
+    mission: { label: 'Mission Demain', desc: 'Niveau maximum atteint' },
+  },
+  missions: {
+    interview: {
+      title: 'Interroge un adulte sur son métier',
+      text: 'Demande-lui ce qu’il aime, ce qui est dur, et comment il y est arrivé.',
+    },
+    'portes-ouvertes': {
+      title: 'Repère une journée portes ouvertes',
+      text: 'Cherche la date des portes ouvertes d’un lycée près de chez toi.',
+    },
+    entourage: {
+      title: 'Demande à 2 proches ce qu’ils savaient en 3ème',
+      text: 'Ils avaient peut-être les mêmes doutes que toi.',
+    },
+    'metier-inconnu': {
+      title: 'Découvre un métier que tu ne connaissais pas',
+      text: 'Regarde le métier tiré par le dé et cherche une info surprenante à son sujet.',
+    },
+    'prof-principal': {
+      title: 'Prépare une question pour ton prof principal',
+      text: 'Écris-la sur ton téléphone ou dans ton carnet avant le prochain cours.',
+    },
+    'trois-lycees': {
+      title: 'Compare 3 lycées autour de toi',
+      text: 'Note celui qui te plaît le plus et pourquoi.',
+    },
+    'psy-en': {
+      title: 'Parle de tes pistes à un adulte qui écoute',
+      text: 'Prof principal, psy-EN, CPE ou CIO : pose une question sur ton orientation.',
+    },
+    stage: {
+      title: 'Trouve un métier à observer plus tard',
+      text: 'Pense à un stage ou une mini-entreprise dans un domaine qui t’attire.',
+    },
+    specs: {
+      title: 'Cherche une spécialité liée à ta matière préférée',
+      text: 'Sur Onisep ou dans la fiche d’un lycée, regarde quelles spécialités existent.',
+    },
+    video: {
+      title: 'Regarde une vidéo sur un métier qui t’intrigue',
+      text: 'Un reportage ou un témoignage de 3 minutes suffit.',
+    },
+    avocat: {
+      title: 'Défends une voie qui n’est pas ton premier choix',
+      text: 'Trouve un bon argument pour chaque voie : général, techno, pro.',
+    },
+    reve: {
+      title: 'Imagine ta journée dans 3 ans',
+      text: 'Où es-tu ? Qu’est-ce que tu fais ? Écris-le en 2 phrases.',
+    },
+  },
+  levels: {
+    curieux: 'Curieux·se',
+    explorateur: 'Explorateur·rice',
+    pisteur: 'Pisteur·se',
+    decideur: 'Décideur·se',
+    mission: 'Mission Demain',
+  },
+};

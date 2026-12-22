@@ -15,7 +15,6 @@ import {
   School,
 } from 'lucide-react';
 import { DIM_META } from '../data/metiers.js';
-import { voiePrefLabel } from '../lib/orientation.js';
 import { XP } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
 import FicheMetier from './FicheMetier.jsx';
@@ -114,7 +113,7 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
   };
   const activePacks = packsByVoie[tab] || [];
   const topMeta = DIM_META[profile.top];
-  const prefLabel = answers.voiePref ? voiePrefLabel(answers.voiePref) : null;
+  const prefLabel = answers.voiePref ? t(`donnees.quiz.voiePrefs.${answers.voiePref}.label`) : null;
 
   return (
     <>
@@ -125,17 +124,17 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
               <span className="eyebrow">{t('profil.hero.eyebrow')}</span>
               <p className="profile-kicker">{t('profil.hero.kicker')}</p>
               <h1>
-                {profile.archetype}
+                {t(`donnees.dim.${profile.top}.archetype`)}
                 <span className="profile-dot" style={{ background: topMeta.color }} />
               </h1>
-              <p className="profile-summary">{profile.summary}</p>
+              <p className="profile-summary">{t(`donnees.dim.${profile.top}.summary`)}</p>
               <div className="profile-top-list">
                 {topThree.map((key, index) => {
                   const dim = DIM_META[key];
                   return (
                     <div className="top-dim" key={key}>
                       <span className="top-rank">{index + 1}</span>
-                      <span className="top-name">{dim.label}</span>
+                      <span className="top-name">{t(`donnees.dim.${key}.label`)}</span>
                       <span className="top-score" style={{ color: dim.color }}>
                         {profile.dims[key]}%
                       </span>
@@ -163,7 +162,7 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
               {profile.dimDetails.map((dim) => (
                 <div className="bar-row" key={dim.key}>
                   <div className="bar-label">
-                    <span>{dim.label}</span>
+                    <span>{t(`donnees.dim.${dim.key}.label`)}</span>
                     <strong>{dim.score}%</strong>
                   </div>
                   <div className="bar-track">
@@ -180,10 +179,10 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
               return (
                 <article className="dim-card" key={key}>
                   <span className="dim-pill" style={{ background: dim.color }}>
-                    {dim.archetype}
+                    {t(`donnees.dim.${key}.archetype`)}
                   </span>
-                  <h3>{dim.label}</h3>
-                  <p>{dim.desc}</p>
+                  <h3>{t(`donnees.dim.${key}.label`)}</h3>
+                  <p>{t(`donnees.dim.${key}.desc`)}</p>
                 </article>
               );
             })}

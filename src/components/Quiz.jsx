@@ -37,7 +37,7 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
         </p>
         <h2 className="quiz-question">
           <span className="quiz-emoji">{question.emoji}</span>
-          {question.text}
+          {t(`donnees.quiz.questions.${question.id}`)}
         </h2>
         <p className="quiz-help">{t('quiz.help')}</p>
         <div className="answer-list" role="group" aria-label={t('quiz.answerGroup')}>
@@ -55,8 +55,8 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
                 <i style={{ width: `${25 + index * 18.75}%` }} />
               </span>
               <span className="answer-text">
-                <strong>{answer.label}</strong>
-                <small>{answer.hint}</small>
+                <strong>{t(`donnees.quiz.answers.a${answer.value}.label`)}</strong>
+                <small>{t(`donnees.quiz.answers.a${answer.value}.hint`)}</small>
               </span>
               <ArrowRight size={17} className="answer-arrow" />
             </button>
@@ -95,7 +95,7 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
                 aria-pressed={active}
               >
                 <span>{subject.emoji}</span>
-                {subject.label}
+                {t(`donnees.quiz.subjects.${subject.id}`)}
                 {active && <Check size={15} />}
               </button>
             );
@@ -150,8 +150,8 @@ export default function Quiz({ answers, setAnswers, onExit, onFinish }) {
               >
                 <span className="pref-emoji">{option.emoji}</span>
                 <span className="pref-text">
-                  <strong>{option.label}</strong>
-                  <small>{option.desc}</small>
+                  <strong>{t(`donnees.quiz.voiePrefs.${option.id}.label`)}</strong>
+                  <small>{t(`donnees.quiz.voiePrefs.${option.id}.desc`)}</small>
                 </span>
                 <span className={`radio-dot ${active ? 'active' : ''}`} />
               </button>

@@ -152,8 +152,8 @@ export default function Resultats({
             <div className="results-voies">
               <article className="results-card voie-main">
                 <span className="pack-label">{t('resultats.voies.dominant')}</span>
-                <h3>{profile.archetype}</h3>
-                <p>{profile.summary}</p>
+                <h3>{t(`donnees.dim.${profile.top}.archetype`)}</h3>
+                <p>{t(`donnees.dim.${profile.top}.summary`)}</p>
                 <div className="results-voie-top">
                   <GraduationCap size={18} />
                   <div>

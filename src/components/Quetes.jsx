@@ -47,9 +47,9 @@ function DieFace({ value }) {
 export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMetier }) {
   const t = useT();
   const xp = useMemo(() => xpTotal(game), [game]);
-  const level = useMemo(() => levelInfo(xp), [xp]);
-  const quests = useMemo(() => questList(game), [game]);
-  const badges = useMemo(() => badgeList(game, xp), [game, xp]);
+  const level = useMemo(() => levelInfo(xp, t), [xp, t]);
+  const quests = useMemo(() => questList(game, t), [game, t]);
+  const badges = useMemo(() => badgeList(game, xp, t), [game, xp, t]);
   const doneQuests = quests.filter((quest) => quest.done).length;
   const unlockedBadges = badges.filter((badge) => badge.unlocked).length;
   const nextQuest = quests.find((quest) => !quest.done);
@@ -121,7 +121,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                   <span>
                     {level.isMax
                       ? t('quetes.hero.max')
-                      : t('quetes.hero.toNext', { xp: level.toNext, next: levelInfo(level.next).name })}
+                      : t('quetes.hero.toNext', { xp: level.toNext, next: levelInfo(level.next, t).name })}
                   </span>
                 </div>
                 <div className="game-xp-track" role="progressbar" aria-valuenow={level.progress} aria-valuemin={0} aria-valuemax={100}>
@@ -245,10 +245,10 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                   </span>
                   <div>
                     <span className="pack-label">{t('quetes.mission.label')}</span>
-                    <h3>{mission.title}</h3>
+                    <h3>{t(`donnees.missions.${mission.id}.title`)}</h3>
                   </div>
                 </div>
-                <p>{mission.text}</p>
+                <p>{t(`donnees.missions.${mission.id}.text`)}</p>
                 {missionDone ? (
                   <span className="mission-done">
                     <Check size={15} /> {t('quetes.mission.done')}

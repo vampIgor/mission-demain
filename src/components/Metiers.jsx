@@ -8,7 +8,7 @@ import {
   Sparkles,
   BriefcaseBusiness,
 } from 'lucide-react';
-import { DIM_META, DIM_ORDER, METIERS, metierDomaine, metierSearchName } from '../data/metiers.js';
+import { DIM_ORDER, METIERS, metierDomaine, metierSearchName } from '../data/metiers.js';
 import { chercherMetiers, preparerRecherche } from '../lib/rechercheMetiers.js';
 import { XP } from '../lib/game.js';
 import { useT } from '../lib/i18n.jsx';
@@ -127,7 +127,7 @@ export default function Metiers({ game, profile, onToggleMetier, onPlayed, onGoQ
                     className={`filter-chip ${domaine === key ? 'active' : ''}`}
                     onClick={() => setDomaine(key)}
                   >
-                    {DIM_META[key].short}
+                    {t(`donnees.dim.${key}.short`)}
                   </button>
                 ))}
                 <button

@@ -1,0 +1,212 @@
+export default {
+  dim: {
+    R: {
+      label: 'Fazer e manipular',
+      short: 'Concreto',
+      archetype: 'Construtor(a)',
+      summary: 'Gostas do concreto: construir, manipular, ver o resultado das tuas mãos.',
+      desc: 'Preferes agir, testar, construir. As ferramentas, as máquinas e o trabalho manual falam contigo.',
+    },
+    I: {
+      label: 'Compreender e analisar',
+      short: 'Curioso(a)',
+      archetype: 'Explorador(a)',
+      summary: 'Gostas de compreender, de procurar e de resolver enigmas.',
+      desc: 'Fazes perguntas, gostas das ciências, da lógica e das investigações.',
+    },
+    A: {
+      label: 'Criar e imaginar',
+      short: 'Criativo(a)',
+      archetype: 'Criativo(a)',
+      summary: 'Gostas de imaginar, de te exprimir e de criar coisas novas.',
+      desc: 'Tens ideias a mais na cabeça. Desenho, escrita, música, vídeo ou design: gostas de dar forma às tuas ideias.',
+    },
+    S: {
+      label: 'Ajudar e acompanhar',
+      short: 'Humano',
+      archetype: 'Ajudante',
+      summary: 'Gostas de ouvir, de ajudar e de cuidar dos outros.',
+      desc: 'Estás atento(a) aos outros. Explicar, cuidar, acompanhar dá-te energia.',
+    },
+    E: {
+      label: 'Convencer e liderar',
+      short: 'Líder',
+      archetype: 'Líder',
+      summary: 'Gostas de convencer, de organizar projetos e de guiar os outros.',
+      desc: 'Tomas facilmente o teu lugar num grupo. Vender, defender uma ideia ou conduzir um projeto motiva-te.',
+    },
+    C: {
+      label: 'Organizar e gerir',
+      short: 'Metódico(a)',
+      archetype: 'Organizador(a)',
+      summary: 'Gostas do método, dos números e das coisas bem arrumadas.',
+      desc: 'És fiável e rigoroso(a). Planear, classificar e seguir regras precisas tranquiliza-te.',
+    },
+  },
+  quiz: {
+    questions: {
+      q1: 'Arranjar, construir ou fabricar uma coisa com as minhas mãos.',
+      q2: 'Procurar compreender como as coisas funcionam, fazer experiências ou investigações.',
+      q3: 'Desenhar, escrever, filmar, tocar música ou imaginar histórias.',
+      q4: 'Ajudar alguém, ouvi-lo, explicar-lhe uma coisa ou cuidar dele.',
+      q5: 'Organizar um projeto, convencer os outros ou falar à frente de um grupo.',
+      q6: 'Arrumar, planear, gerir um orçamento ou fazer tabelas bem limpas.',
+      q7: 'Usar ferramentas, máquinas ou material técnico.',
+      q8: 'Resolver problemas de matemática, de lógica ou enigmas.',
+      q9: 'Criar um logótipo, um site, um cartaz ou um vídeo.',
+      q10: 'Trabalhar com crianças, alunos, doentes ou pessoas idosas.',
+      q11: 'Vender um produto, defender uma ideia ou dirigir uma equipa.',
+      q12: 'Seguir instruções precisas, classificar informações ou tratar de contas.',
+    },
+    answers: {
+      a0: { label: 'Nada', hint: 'Não gosto disto' },
+      a1: { label: 'Um pouco', hint: 'De vez em quando' },
+      a2: { label: 'Depende', hint: 'Nem sim, nem não' },
+      a3: { label: 'Bastante', hint: 'Gosto bem' },
+      a4: { label: 'Adoro', hint: 'Gostava de fazer muitas vezes' },
+    },
+    subjects: {
+      maths: 'Matemática',
+      francais: 'Francês',
+      histoire: 'História e geografia',
+      langues: 'Línguas vivas',
+      sciences: 'Ciências (PC / SVT)',
+      techno: 'Tecnologia',
+      arts: 'Artes plásticas',
+      musique: 'Música',
+      eps: 'EPS',
+      info: 'Informática / programação',
+    },
+    voiePrefs: {
+      general: {
+        label: 'Liceu geral',
+        desc: 'Disciplinas gerais e 3 disciplinas de especialidade a escolher no 11.º ano.',
+      },
+      techno: {
+        label: 'Liceu tecnológico',
+        desc: 'Disciplinas concretas e aplicadas: STMG, STI2D, ST2S, STD2A…',
+      },
+      pro: {
+        label: 'Liceu profissional ou CAP',
+        desc: 'Uma profissão em mente, com muita prática e estágios.',
+      },
+      unsure: {
+        label: 'Ainda não sei',
+        desc: 'É normal! Vemos juntos o que te pode servir.',
+      },
+    },
+  },
+  quetes: {
+    quiz: {
+      title: 'Faz o teste de 3 minutos',
+      hint: 'Responde às perguntas para descobrires o teu perfil.',
+      cta: 'Fazer o teste',
+      ctaDone: 'Ver o meu perfil',
+      short: 'Fazer o teste',
+      shortDone: 'Perfil',
+    },
+    metiers: {
+      title: 'Acrescenta 3 profissões aos teus favoritos',
+      hint: 'No teu perfil ou em Profissões, toca no coração de uma profissão de que gostes.',
+      cta: 'Explorar as profissões',
+      short: 'Explorar',
+    },
+    packs: {
+      title: 'Assinala 2 percursos que te agradem',
+      hint: 'Põe um coração nas especialidades e famílias de profissões que te atraem.',
+      cta: 'Ver os percursos',
+      short: 'Percursos',
+    },
+    search: {
+      title: 'Procura os liceus à tua volta',
+      hint: 'Indica o teu código postal ou a tua morada no separador Liceus.',
+      cta: 'Procurar um liceu',
+      short: 'Procurar',
+    },
+    lycees: {
+      title: 'Guarda 2 liceus na tua lista',
+      hint: 'Toca em « Guardar este liceu » nos liceus que te agradam.',
+      cta: 'Ver os liceus',
+      short: 'Liceus',
+    },
+    jeux: {
+      title: 'Experimenta 2 jogos de descoberta',
+      hint: 'Adivinha a profissão, Verdadeiro ou falso, Duelo de salários: escolhe o teu jogo no separador Profissões.',
+      cta: 'Jogar',
+      short: 'Jogar',
+    },
+    missions: {
+      title: 'Supera 2 missões do dado',
+      hint: 'Lança o dado da orientação e supera os desafios propostos.',
+      cta: 'Lançar o dado',
+      short: 'O dado',
+    },
+  },
+  badges: {
+    first: { label: 'Primeiro passo', desc: 'Teste concluído' },
+    explorer: { label: 'Explorador(a)', desc: '3 profissões favoritas' },
+    coeur: { label: 'Escolha do coração', desc: '2 percursos de que gostaste' },
+    chasseur: { label: 'Caçador(a) de liceus', desc: 'Pesquisa lançada' },
+    liste: { label: 'Lista pronta', desc: '2 liceus guardados' },
+    des: { label: 'Dado lançado', desc: '1 missão superada' },
+    joueur: { label: 'Espírito de jogador', desc: '2 jogos descobertos' },
+    mission: { label: 'Mission Demain', desc: 'Nível máximo atingido' },
+  },
+  missions: {
+    interview: {
+      title: 'Faz perguntas a um adulto sobre a sua profissão',
+      text: 'Pergunta-lhe o que gosta, o que é difícil e como chegou lá.',
+    },
+    'portes-ouvertes': {
+      title: 'Descobre um dia aberto num liceu',
+      text: 'Procura a data do dia aberto de um liceu perto de ti.',
+    },
+    entourage: {
+      title: 'Pergunta a 2 pessoas próximas o que sabiam no 9.º ano',
+      text: 'Talvez tivessem as mesmas dúvidas que tu.',
+    },
+    'metier-inconnu': {
+      title: 'Descobre uma profissão que não conhecias',
+      text: 'Olha para a profissão que saiu no dado e procura uma informação surpreendente sobre ela.',
+    },
+    'prof-principal': {
+      title: 'Prepara uma pergunta para o teu diretor de turma',
+      text: 'Escreve-a no telemóvel ou no caderno antes da próxima aula.',
+    },
+    'trois-lycees': {
+      title: 'Compara 3 liceus à tua volta',
+      text: 'Anota o que gostas mais e porquê.',
+    },
+    'psy-en': {
+      title: 'Fala das tuas pistas com um adulto que saiba ouvir',
+      text: 'Diretor de turma, psy-EN, CPE ou CIO: faz uma pergunta sobre a tua orientação.',
+    },
+    stage: {
+      title: 'Encontra uma profissão para observar mais tarde',
+      text: 'Pensa num estágio ou numa mini-empresa numa área que te atrai.',
+    },
+    specs: {
+      title: 'Procura uma especialidade ligada à tua disciplina preferida',
+      text: 'No Onisep ou na ficha de um liceu, vê que especialidades existem.',
+    },
+    video: {
+      title: 'Vê um vídeo sobre uma profissão que te desperta curiosidade',
+      text: 'Uma reportagem ou um testemunho de 3 minutos chega.',
+    },
+    avocat: {
+      title: 'Defende uma via que não é a tua primeira escolha',
+      text: 'Encontra um bom argumento para cada via: geral, tecnológica, profissional.',
+    },
+    reve: {
+      title: 'Imagina o teu dia daqui a 3 anos',
+      text: 'Onde estás? O que fazes? Escreve-o em 2 frases.',
+    },
+  },
+  levels: {
+    curieux: 'Curioso(a)',
+    explorateur: 'Explorador(a)',
+    pisteur: 'Rastreador(a)',
+    decideur: 'Decisor(a)',
+    mission: 'Mission Demain',
+  },
+};
