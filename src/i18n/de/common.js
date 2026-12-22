@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Sprache der Website',
   contentNotice:
-    'Einige ausführliche Inhalte (Berufsprofile, Ausbildungswege, Gymnasien und Infoseiten) gibt es vorerst nur auf Französisch.',
+    'Einige ausführliche Inhalte (Gymnasien und Infoseiten) gibt es vorerst nur auf Französisch.',
   brandHome: 'Mission Demain, zurück zur Startseite',
   nav: {
     home: 'Start',

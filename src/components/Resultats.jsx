@@ -16,6 +16,7 @@ import {
 import { findPack, metierById } from '../data/metiers.js';
 import { lyceeVoies } from '../lib/lycees.js';
 import { useI18n } from '../lib/i18n.jsx';
+import { localiserMetier, localiserPack } from '../lib/localiser.js';
 import FicheMetier from './FicheMetier.jsx';
 import ComparateurLycees from './ComparateurLycees.jsx';
 import CarnetQuestions from './CarnetQuestions.jsx';
@@ -63,8 +64,14 @@ export default function Resultats({
   });
 
   const favoriteIds = game.metiers || [];
-  const favorites = favoriteIds.map(metierById).filter(Boolean);
-  const likedPacks = (game.packs || []).map(findPack).filter(Boolean);
+  const favorites = favoriteIds
+    .map(metierById)
+    .filter(Boolean)
+    .map((job) => localiserMetier(job, t));
+  const likedPacks = (game.packs || [])
+    .map(findPack)
+    .filter(Boolean)
+    .map(({ pack, voie }) => ({ pack: localiserPack(pack, t), voie }));
   const savedDetails = savedLycees || [];
   const savedIds = game.lycees || [];
   const detailed = savedDetails.filter((item) => savedIds.includes(item.id));
@@ -193,10 +200,10 @@ export default function Resultats({
                 ) : (
                   <>
                     <ul className="results-packs">
-                      {likedPacks.map(({ pack, voieLabel }) => (
+                      {likedPacks.map(({ pack, voie }) => (
                         <li key={pack.id}>
                           <div>
-                            <small>{voieLabel}</small>
+                            <small>{t(`resultats.voieLabels.${voie}`)}</small>
                             <strong>{pack.nom}</strong>
                             {pack.examples && <span>{pack.examples}</span>}
                           </div>

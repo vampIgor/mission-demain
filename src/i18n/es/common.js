@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Idioma del sitio',
   contentNotice:
-    'Algunos contenidos detallados (fichas de profesiones, itinerarios, institutos y páginas de información) siguen en francés por ahora.',
+    'Algunos contenidos detallados (institutos y páginas de información) siguen en francés por ahora.',
   brandHome: 'Mission Demain, volver al inicio',
   nav: {
     home: 'Inicio',
