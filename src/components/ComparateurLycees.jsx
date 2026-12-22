@@ -13,12 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { lyceeVoies } from '../lib/lycees.js';
-
-const VOIE_SHORT = {
-  general: 'Général',
-  techno: 'Techno',
-  pro: 'Pro',
-};
+import { useI18n } from '../lib/i18n.jsx';
 
 const MAX_COMPARE = 3;
 
@@ -29,20 +24,24 @@ function safeUrl(url) {
   return `https://${trimmed}`;
 }
 
-function formatDistance(km) {
-  if (typeof km !== 'number') return 'Distance non précisée';
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km.toFixed(1).replace('.', ',')} km`;
+function formatDistance(km, t, formatNumber) {
+  if (typeof km !== 'number') return t('lycees.distance.unknown');
+  if (km < 1) {
+    return t('lycees.distance.meters', { value: formatNumber(Math.round(km * 1000)) });
+  }
+  return t('lycees.distance.km', {
+    value: formatNumber(km, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  });
 }
 
 function formatPhone(phone) {
   return phone.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
 }
 
-function ouiNon(value) {
-  if (value === 1) return 'Oui';
-  if (value === 0) return 'Non';
-  return 'Non précisé';
+function ouiNon(value, t) {
+  if (value === 1) return t('lycees.compare.yes');
+  if (value === 0) return t('lycees.compare.no');
+  return t('lycees.compare.notSpecified');
 }
 
 function hasCoords(lycee) {
@@ -66,6 +65,7 @@ function mapsUrl(lycees) {
 }
 
 function OptionCell({ value, icon: Icon, label }) {
+  const { t } = useI18n();
   if (value === 1) {
     return (
       <span className="compare-option yes">
@@ -73,10 +73,11 @@ function OptionCell({ value, icon: Icon, label }) {
       </span>
     );
   }
-  return <span className="compare-muted">{ouiNon(value)}</span>;
+  return <span className="compare-muted">{ouiNon(value, t)}</span>;
 }
 
 export default function ComparateurLycees({ lycees, onClose }) {
+  const { t, formatNumber } = useI18n();
   const closeRef = useRef(null);
   const [selectedIds, setSelectedIds] = useState(() =>
     lycees.slice(0, MAX_COMPARE).map((lycee) => lycee.id)
@@ -112,10 +113,15 @@ export default function ComparateurLycees({ lycees, onClose }) {
         className="fiche-modal compare-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Comparer mes lycées"
+        aria-label={t('lycees.compare.dialogAria')}
         onClick={(event) => event.stopPropagation()}
       >
-        <button className="fiche-close" ref={closeRef} onClick={onClose} aria-label="Fermer la comparaison">
+        <button
+          className="fiche-close"
+          ref={closeRef}
+          onClick={onClose}
+          aria-label={t('lycees.compare.closeAria')}
+        >
           <X size={18} />
         </button>
 
@@ -124,19 +130,19 @@ export default function ComparateurLycees({ lycees, onClose }) {
             <GitCompare size={26} />
           </span>
           <div>
-            <span className="pack-label">Mes lycées gardés</span>
-            <h2>Comparer mes lycées</h2>
+            <span className="pack-label">{t('lycees.compare.savedLabel')}</span>
+            <h2>{t('lycees.compare.title')}</h2>
           </div>
         </div>
 
         <p className="fiche-pitch">
           {canPick
-            ? `Choisis 2 ou 3 lycées à mettre côte à côte (${selected.length} sur ${MAX_COMPARE}).`
-            : 'Tes lycées gardés, côte à côte, pour voir ce qui change.'}
+            ? t('lycees.compare.introPick', { selected: selected.length, max: MAX_COMPARE })
+            : t('lycees.compare.intro')}
         </p>
 
         {canPick && (
-          <div className="compare-picker" role="group" aria-label="Lycées à comparer">
+          <div className="compare-picker" role="group" aria-label={t('lycees.compare.pickerAria')}>
             {lycees.map((lycee) => {
               const active = selectedIds.includes(lycee.id);
               const blocked = !active && selectedIds.length >= MAX_COMPARE;
@@ -148,7 +154,7 @@ export default function ComparateurLycees({ lycees, onClose }) {
                   onClick={() => toggle(lycee.id)}
                   aria-pressed={active}
                   disabled={blocked}
-                  title={blocked ? 'Retire d’abord un lycée de la comparaison' : undefined}
+                  title={blocked ? t('lycees.compare.blockedTitle') : undefined}
                 >
                   {active && <Check size={13} />}
                   {lycee.nom}
@@ -161,25 +167,25 @@ export default function ComparateurLycees({ lycees, onClose }) {
         {maps && (
           <div className="compare-toolbar">
             <a className="btn btn-small btn-outline" href={maps} target="_blank" rel="noreferrer">
-              <MapIcon size={14} /> Voir sur une carte
+              <MapIcon size={14} /> {t('lycees.compare.mapLink')}
             </a>
-            <span className="compare-toolbar-note">Ouvre Google Maps avec les points des lycées.</span>
+            <span className="compare-toolbar-note">{t('lycees.compare.mapNote')}</span>
           </div>
         )}
 
-        <p className="compare-hint">Fais défiler le tableau pour voir tous les lycées.</p>
+        <p className="compare-hint">{t('lycees.compare.hint')}</p>
 
         <div
           className="compare-scroll"
           tabIndex={0}
           role="region"
-          aria-label="Tableau de comparaison des lycées"
+          aria-label={t('lycees.compare.tableAria')}
         >
           <table className="compare-table">
             <thead>
               <tr>
                 <th scope="col" className="compare-criterion">
-                  Critère
+                  {t('lycees.compare.criterion')}
                 </th>
                 {selected.map((lycee) => (
                   <th scope="col" key={lycee.id}>
@@ -193,29 +199,35 @@ export default function ComparateurLycees({ lycees, onClose }) {
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Statut</th>
+                <th scope="row">{t('lycees.compare.rows.statut')}</th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
                     {lycee.statut ? (
                       <span className={`tag ${lycee.statut === 'Public' ? 'tag-public' : 'tag-prive'}`}>
-                        {lycee.statut}
+                        {lycee.statut === 'Public'
+                          ? t('lycees.statutPublic')
+                          : t('lycees.statutPrive')}
                       </span>
                     ) : (
-                      <span className="compare-muted">Non précisé</span>
+                      <span className="compare-muted">{t('lycees.compare.notSpecified')}</span>
                     )}
                   </td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Distance</th>
+                <th scope="row">{t('lycees.compare.rows.distance')}</th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
-                    <span className="tag tag-saved">À {formatDistance(lycee.distance)}</span>
+                    <span className="tag tag-saved">
+                      {t('lycees.compare.atDistance', {
+                        distance: formatDistance(lycee.distance, t, formatNumber),
+                      })}
+                    </span>
                   </td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Voies</th>
+                <th scope="row">{t('lycees.compare.rows.voies')}</th>
                 {selected.map((lycee) => {
                   const voies = lyceeVoies(lycee);
                   return (
@@ -224,12 +236,12 @@ export default function ComparateurLycees({ lycees, onClose }) {
                         <div className="lycee-tags compare-tags">
                           {voies.map((voie) => (
                             <span className="tag tag-voie" key={voie}>
-                              {VOIE_SHORT[voie]}
+                              {t(`lycees.voieShort.${voie}`)}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="compare-muted">Non précisé</span>
+                        <span className="compare-muted">{t('lycees.compare.notSpecified')}</span>
                       )}
                     </td>
                   );
@@ -237,49 +249,63 @@ export default function ComparateurLycees({ lycees, onClose }) {
               </tr>
               <tr>
                 <th scope="row">
-                  <BedDouble size={14} /> Internat
+                  <BedDouble size={14} /> {t('lycees.compare.rows.internat')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
-                    <OptionCell value={lycee.hebergement} icon={BedDouble} label="Oui, internat" />
+                    <OptionCell
+                      value={lycee.hebergement}
+                      icon={BedDouble}
+                      label={t('lycees.compare.yesInternat')}
+                    />
                   </td>
                 ))}
               </tr>
               <tr>
                 <th scope="row">
-                  <UtensilsCrossed size={14} /> Restauration
+                  <UtensilsCrossed size={14} /> {t('lycees.compare.rows.restauration')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
-                    <OptionCell value={lycee.restauration} icon={UtensilsCrossed} label="Oui, cantine" />
+                    <OptionCell
+                      value={lycee.restauration}
+                      icon={UtensilsCrossed}
+                      label={t('lycees.compare.yesCantine')}
+                    />
                   </td>
                 ))}
               </tr>
               <tr>
                 <th scope="row">
-                  <GraduationCap size={14} /> Apprentissage
+                  <GraduationCap size={14} /> {t('lycees.compare.rows.apprentissage')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
-                    <OptionCell value={lycee.apprentissage} icon={GraduationCap} label="Oui" />
+                    <OptionCell
+                      value={lycee.apprentissage}
+                      icon={GraduationCap}
+                      label={t('lycees.compare.yes')}
+                    />
                   </td>
                 ))}
               </tr>
               <tr>
                 <th scope="row">
-                  <MapPin size={14} /> Adresse
+                  <MapPin size={14} /> {t('lycees.compare.rows.adresse')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
                     {[lycee.adresse, `${lycee.cp} ${lycee.commune}`.trim()]
                       .filter(Boolean)
-                      .join(', ') || <span className="compare-muted">Non précisée</span>}
+                      .join(', ') || (
+                      <span className="compare-muted">{t('lycees.compare.notSpecifiedF')}</span>
+                    )}
                   </td>
                 ))}
               </tr>
               <tr>
                 <th scope="row">
-                  <Phone size={14} /> Téléphone
+                  <Phone size={14} /> {t('lycees.compare.rows.telephone')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id}>
@@ -288,38 +314,38 @@ export default function ComparateurLycees({ lycees, onClose }) {
                         {formatPhone(lycee.telephone)}
                       </a>
                     ) : (
-                      <span className="compare-muted">Non précisé</span>
+                      <span className="compare-muted">{t('lycees.compare.notSpecified')}</span>
                     )}
                   </td>
                 ))}
               </tr>
               <tr>
                 <th scope="row">
-                  <Mail size={14} /> E-mail
+                  <Mail size={14} /> {t('lycees.compare.rows.mail')}
                 </th>
                 {selected.map((lycee) => (
                   <td key={lycee.id} className="compare-break">
                     {lycee.mail ? (
                       <a href={`mailto:${lycee.mail}`}>{lycee.mail}</a>
                     ) : (
-                      <span className="compare-muted">Non précisé</span>
+                      <span className="compare-muted">{t('lycees.compare.notSpecified')}</span>
                     )}
                   </td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Spécialités et portes ouvertes</th>
+                <th scope="row">{t('lycees.compare.rows.specialites')}</th>
                 {selected.map((lycee) => {
                   const onisep = safeUrl(lycee.ficheOnisep);
                   return (
                     <td key={lycee.id}>
                       {onisep ? (
                         <a className="text-link" href={onisep} target="_blank" rel="noreferrer">
-                          Voir la fiche Onisep
+                          {t('lycees.compare.onisepLink')}
                           <ExternalLink size={13} />
                         </a>
                       ) : (
-                        <span className="compare-muted">Non disponible</span>
+                        <span className="compare-muted">{t('lycees.compare.notAvailable')}</span>
                       )}
                     </td>
                   );
@@ -331,16 +357,13 @@ export default function ComparateurLycees({ lycees, onClose }) {
 
         <div className="results-note compare-note">
           <p>
-            <strong>Spécialités et journées portes ouvertes :</strong> l’Annuaire de l’éducation ne
-            donne pas ces informations. Ouvre la fiche Onisep du lycée ou son site pour les
-            connaître. Les données viennent de ta liste enregistrée : rien n’est redemandé sur
-            Internet.
+            <strong>{t('lycees.compare.noteStrong')}</strong> {t('lycees.compare.note')}
           </p>
         </div>
 
         <div className="fiche-actions">
           <button type="button" className="btn btn-ghost" onClick={onClose}>
-            Fermer
+            {t('lycees.compare.close')}
           </button>
         </div>
       </div>

@@ -1,15 +1,37 @@
 import { emptyAnswers } from './orientation.js';
 import { emptyGame, normalizeGame } from './game.js';
 import { normalizeSavedLycee } from './lycees.js';
+import { isLang } from './lang.js';
 
 export const PROFILES_KEY = 'missiondemain:profiles';
 export const LAST_PROFILE_KEY = 'missiondemain:last-profile';
+export const DEVICE_LANG_KEY = 'missiondemain:lang';
 export const MAX_PROFILE_NAME = 24;
 
 export const LYCEE_RADIUS_OPTIONS = [5, 10, 15, 20, 30];
 const DEFAULT_LYCEE_PREFS = { address: '', radius: 15 };
 export const MAX_QUESTION_LENGTH = 200;
 export const MAX_QUESTIONS = 10;
+
+// Langue de l’appareil : sert à l’écran de choix des profils et de langue par
+// défaut aux nouveaux profils. Chaque profil garde ensuite la sienne.
+export function loadDeviceLang() {
+  try {
+    const lang = localStorage.getItem(DEVICE_LANG_KEY);
+    return isLang(lang) ? lang : 'fr';
+  } catch {
+    return 'fr';
+  }
+}
+
+export function saveDeviceLang(lang) {
+  if (!isLang(lang)) return;
+  try {
+    localStorage.setItem(DEVICE_LANG_KEY, lang);
+  } catch {
+    // stockage indisponible : la langue reste en mémoire
+  }
+}
 
 // Identifiant du dernier profil ouvert : il est rouvert directement au chargement.
 export function loadLastProfileId() {
@@ -179,6 +201,7 @@ function normalizeProfile(raw) {
   return {
     id: typeof raw.id === 'string' && raw.id ? raw.id : newId(),
     name,
+    lang: isLang(raw.lang) ? raw.lang : loadDeviceLang(),
     answers: normalizeAnswers(raw.answers),
     game: normalizeGame(raw.game),
   };
@@ -208,10 +231,11 @@ export function saveProfiles(profiles) {
   }
 }
 
-export function createProfile(name) {
+export function createProfile(name, lang) {
   return {
     id: newId(),
     name: cleanProfileName(name),
+    lang: isLang(lang) ? lang : loadDeviceLang(),
     answers: emptyAnswers(),
     game: emptyGame(),
   };

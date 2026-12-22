@@ -21,6 +21,7 @@ import {
   XP,
   xpTotal,
 } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 
 const PIP_MAP = {
   1: [4],
@@ -32,9 +33,10 @@ const PIP_MAP = {
 };
 
 function DieFace({ value }) {
+  const t = useT();
   const pips = PIP_MAP[value] || PIP_MAP[1];
   return (
-    <div className="die" aria-label={`Dé : ${value}`}>
+    <div className="die" aria-label={t('quetes.die.aria', { value })}>
       {Array.from({ length: 9 }, (_, index) => (
         <span key={index} className={pips.includes(index) ? 'pip on' : 'pip'} />
       ))}
@@ -43,6 +45,7 @@ function DieFace({ value }) {
 }
 
 export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMetier }) {
+  const t = useT();
   const xp = useMemo(() => xpTotal(game), [game]);
   const level = useMemo(() => levelInfo(xp), [xp]);
   const quests = useMemo(() => questList(game), [game]);
@@ -102,23 +105,23 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
           <div className="game-hero">
             <div className="game-hero-copy">
               <span className="eyebrow">
-                <Trophy size={14} /> Mes quêtes
+                <Trophy size={14} /> {t('quetes.hero.eyebrow')}
               </span>
-              <p className="profile-kicker">Ton aventure orientation</p>
+              <p className="profile-kicker">{t('quetes.hero.kicker')}</p>
               <h1>
-                Niveau {level.index + 1} · {level.name} <span aria-hidden="true">{level.emoji}</span>
+                {t('quetes.hero.title', { level: level.index + 1, name: level.name })}{' '}
+                <span aria-hidden="true">{level.emoji}</span>
               </h1>
-              <p className="profile-summary">
-                Chaque action te fait gagner de l’expérience et t’aide à y voir plus clair. Tu peux
-                tout faire dans l’ordre que tu veux.
-              </p>
+              <p className="profile-summary">{t('quetes.hero.text')}</p>
               <div className="game-xp">
                 <div className="game-xp-label">
                   <span>
-                    <strong>{xp} XP</strong> gagnés
+                    <strong>{t('quetes.hero.xpValue', { xp })}</strong> {t('quetes.hero.xpLabel')}
                   </span>
                   <span>
-                    {level.isMax ? 'Niveau maximum atteint' : `Encore ${level.toNext} XP avant « ${levelInfo(level.next).name} »`}
+                    {level.isMax
+                      ? t('quetes.hero.max')
+                      : t('quetes.hero.toNext', { xp: level.toNext, next: levelInfo(level.next).name })}
                   </span>
                 </div>
                 <div className="game-xp-track" role="progressbar" aria-valuenow={level.progress} aria-valuemin={0} aria-valuemax={100}>
@@ -130,15 +133,15 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
             <div className="game-stats">
               <div className="game-stat">
                 <strong>{doneQuests}/{quests.length}</strong>
-                <span>quêtes terminées</span>
+                <span>{t('quetes.stats.quests')}</span>
               </div>
               <div className="game-stat">
                 <strong>{unlockedBadges}/{badges.length}</strong>
-                <span>badges débloqués</span>
+                <span>{t('quetes.stats.badges')}</span>
               </div>
               <div className="game-stat">
                 <strong>{game.missions.length}</strong>
-                <span>missions du dé réussies</span>
+                <span>{t('quetes.stats.missions')}</span>
               </div>
             </div>
           </div>
@@ -149,20 +152,17 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <Star size={14} /> Le tableau des quêtes
+              <Star size={14} /> {t('quetes.board.eyebrow')}
             </span>
-            <h2>Qu’est-ce que tu fais maintenant ?</h2>
-            <p>
-              Coche les quêtes au fil de tes découvertes. Chaque quête rapporte de l’XP et un badge
-              quand elle est terminée.
-            </p>
+            <h2>{t('quetes.board.title')}</h2>
+            <p>{t('quetes.board.text')}</p>
           </div>
 
           {nextQuest && (
             <div className="next-quest top">
               <Sparkles size={17} />
               <p>
-                <strong>Prochaine étape conseillée :</strong> {nextQuest.title}.
+                <strong>{t('quetes.board.next')}</strong> {nextQuest.title}.
               </p>
             </div>
           )}
@@ -179,7 +179,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                   <div className="quest-title-row">
                     <h3>
                       {quest.title}
-                      {isNext && <span className="quest-next-badge">Prochaine étape</span>}
+                      {isNext && <span className="quest-next-badge">{t('quetes.board.nextBadge')}</span>}
                     </h3>
                     <span className="quest-xp">+{quest.xp} XP</span>
                   </div>
@@ -197,7 +197,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                   className={`btn btn-small ${quest.done ? 'btn-outline' : 'btn-primary'} quest-cta`}
                   onClick={() => onNavigate(quest.view)}
                 >
-                  {quest.done ? 'Revoir' : quest.cta}
+                  {quest.done ? t('quetes.board.review') : quest.cta}
                   <ArrowRight size={14} />
                 </button>
               </article>
@@ -212,16 +212,13 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
           <div className="dice-band">
             <div className="dice-copy">
               <span className="cta-eyebrow">
-                <Dice5 size={15} /> Le dé de l’orientation
+                <Dice5 size={15} /> {t('quetes.diceBand.eyebrow')}
               </span>
-              <h2>Pas d’idée ? Lance le dé.</h2>
-              <p>
-                Le dé te donne une mission à relever et un métier au hasard à découvrir. Tu peux
-                relancer autant de fois que tu veux.
-              </p>
+              <h2>{t('quetes.diceBand.title')}</h2>
+              <p>{t('quetes.diceBand.text')}</p>
               <button className="btn btn-light btn-lg" onClick={roll} disabled={rolling}>
                 <Dice5 size={18} className={rolling ? 'spin' : ''} />
-                {rolling ? 'Le dé tourne…' : result ? 'Relancer le dé' : 'Lancer le dé'}
+                {rolling ? t('quetes.die.rolling') : result ? t('quetes.die.reroll') : t('quetes.die.roll')}
               </button>
             </div>
 
@@ -229,7 +226,13 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
               <div className={`die-wrap ${rolling ? 'rolling' : ''}`}>
                 <DieFace value={face} />
               </div>
-              <span className="dice-hint">{rolling ? 'Ça tourne !' : result ? `Tu as fait un ${result.face}` : 'Prêt·e à tenter ta chance ?'}</span>
+              <span className="dice-hint">
+                {rolling
+                  ? t('quetes.die.rollingHint')
+                  : result
+                    ? t('quetes.die.resultHint', { face: result.face })
+                    : t('quetes.die.readyHint')}
+              </span>
             </div>
           </div>
 
@@ -241,14 +244,14 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                     {mission.emoji}
                   </span>
                   <div>
-                    <span className="pack-label">Ta mission</span>
+                    <span className="pack-label">{t('quetes.mission.label')}</span>
                     <h3>{mission.title}</h3>
                   </div>
                 </div>
                 <p>{mission.text}</p>
                 {missionDone ? (
                   <span className="mission-done">
-                    <Check size={15} /> Mission déjà réussie
+                    <Check size={15} /> {t('quetes.mission.done')}
                   </span>
                 ) : (
                   <button
@@ -256,7 +259,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                     onClick={() => onCompleteMission(mission.id)}
                   >
                     <Check size={15} />
-                    Mission faite ! +{XP.mission} XP
+                    {t('quetes.mission.complete', { xp: XP.mission })}
                   </button>
                 )}
               </div>
@@ -267,7 +270,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                     {result.metier.emoji}
                   </span>
                   <div>
-                    <span className="pack-label">Métier surprise</span>
+                    <span className="pack-label">{t('quetes.surprise.label')}</span>
                     <h3>{result.metier.nom}</h3>
                   </div>
                 </div>
@@ -275,11 +278,11 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                 <div className="job-salaire">
                   <Banknote size={14} />
                   {typeof result.metier.salaireMin === 'number'
-                    ? `${result.metier.salaire} brut / mois`
-                    : 'Salaire variable selon l’entreprise'}
+                    ? t('quetes.surprise.salary', { salaire: result.metier.salaire })
+                    : t('quetes.surprise.salaryVariable')}
                 </div>
                 <div className="job-after">
-                  <span>Après la 3ème</span>
+                  <span>{t('quetes.surprise.after')}</span>
                   <p>{result.metier.apres}</p>
                 </div>
                 <div className="job-card-actions">
@@ -288,7 +291,7 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                     className="explore-btn"
                     onClick={() => setOpenJob(result.metier)}
                   >
-                    <BookOpen size={15} /> Voir la fiche
+                    <BookOpen size={15} /> {t('quetes.surprise.seeSheet')}
                   </button>
                   {onToggleMetier && (
                     <button
@@ -301,7 +304,9 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
                         size={15}
                         fill={game.metiers.includes(result.metier.id) ? 'currentColor' : 'none'}
                       />
-                      {game.metiers.includes(result.metier.id) ? 'Dans mes favoris' : `Favori +${XP.metier} XP`}
+                      {game.metiers.includes(result.metier.id)
+                        ? t('quetes.surprise.liked')
+                        : t('quetes.surprise.like', { xp: XP.metier })}
                     </button>
                   )}
                 </div>
@@ -315,10 +320,10 @@ export default function Quetes({ game, onCompleteMission, onNavigate, onToggleMe
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <Trophy size={14} /> Mes badges
+              <Trophy size={14} /> {t('quetes.badges.eyebrow')}
             </span>
-            <h2>Ta collection de badges</h2>
-            <p>Ils se débloquent tout seuls quand tu avances. Les grisés t’attendent encore.</p>
+            <h2>{t('quetes.badges.title')}</h2>
+            <p>{t('quetes.badges.text')}</p>
           </div>
 
           <div className="badge-grid">

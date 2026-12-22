@@ -964,6 +964,49 @@
   margin-top: 18px;
 }
 
+/* ---------- Langue du site ---------- */
+
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lang-select svg {
+  position: absolute;
+  left: 10px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.lang-select select {
+  height: 38px;
+  max-width: 132px;
+  padding: 0 10px 0 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.lang-select select:hover,
+.lang-select select:focus-visible {
+  border-color: var(--coral);
+  color: var(--ink);
+}
+
+.lang-notice {
+  background: #fff6ee;
+  border-bottom: 1px solid #f4d2bf;
+  color: #7a3d22;
+  font-size: 0.84rem;
+  padding: 8px 0;
+}
+
 /* ---------- Résumé imprimable des résultats ---------- */
 
 .print-only {

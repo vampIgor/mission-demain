@@ -17,6 +17,7 @@ Tout tient dans le navigateur : **pas de compte, pas de serveur, pas de mot de p
 - **« Mes résultats »** réunit la voie, les filières aimées, les métiers favoris et les lycées gardés. On y trouve aussi un **carnet de questions** à poser au professeur principal, au psy-EN ou au CIO (jusqu’à 10 questions), et un bouton **« Imprimer mes résultats »** pour obtenir une feuille propre ou un PDF à montrer aux parents.
 - **Une couche ludique** : quêtes, XP, 5 niveaux, badges, barre de quêtes toujours visible et dé « Je ne sais pas quoi faire » avec des missions concrètes.
 - **Plusieurs profils sur le même appareil** : chaque élève a son prénom, ses réponses, ses favoris et sa progression. Le dernier profil ouvert se rouvre directement au chargement.
+- **Six langues** : français par défaut, plus anglais, espagnol, italien, portugais et allemand. Le sélecteur est en haut à droite et le choix est gardé dans le profil. L’interface, le test et les jeux sont traduits ; les contenus détaillés (fiches métiers, filières, quêtes, lycées, pages d’information) restent en français pour l’instant, avec un bandeau qui le signale.
 - **Des pages claires sur la confiance** : Crédits (qui fournit les lycées, les adresses, les métiers et les photos), Données personnelles (tout reste sur l’appareil, pas de cookie de suivi) et un formulaire pour signaler un problème ou proposer une idée, sans compte.
 
 ## En savoir plus
@@ -71,6 +72,17 @@ Tout tient dans le navigateur : **pas de compte, pas de serveur, pas de mot de p
 
 </details>
 
+<details>
+<summary><strong>Les langues</strong></summary>
+
+- Langues proposées : français (par défaut), anglais, espagnol, italien, portugais et allemand.
+- Le sélecteur est dans l’en-tête de l’application et sur l’écran de choix des profils. Chaque profil garde sa langue ; un nouveau profil reprend la langue choisie sur l’appareil.
+- Traduits : l’interface (menus, boutons, messages, formulaires), le test, les jeux et les résumés.
+- Encore en français : les fiches métiers, les filières, les quêtes, les données des lycées et les pages d’information. Un bandeau le rappelle quand la langue n’est pas le français.
+- Les dates et les nombres s’affichent au format de la langue choisie.
+
+</details>
+
 ## Sources et crédits
 
 - **Lycées** : Annuaire de l’éducation, publié par le ministère de l’Éducation nationale sur [data.education.gouv.fr](https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/), sous Licence Ouverte Etalab 2.0.
@@ -98,7 +110,7 @@ Le démarrage en local, la structure du projet, la mise en ligne sur GitHub Page
 ## État du projet
 
 - **Version actuelle : MVP.** Le périmètre est décrit dans le ticket [#1](https://github.com/vampIgor/mission-demain/issues/1).
-- Prochaines étapes possibles : contenus pour la 1re et la terminale, ouverture à d’autres langues.
+- Prochaines étapes possibles : contenus pour la 1re et la terminale, traduction des fiches métiers et des filières.
 
 ## Licence
 

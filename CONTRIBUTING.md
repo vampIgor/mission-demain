@@ -65,6 +65,8 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
     │   ├── ComparateurLycees.jsx  tableau de 2 ou 3 lycées gardés + carte
     │   ├── Resultats.jsx       synthèse (voie, filières, métiers, lycées gardés)
     │   ├── InfoPage.jsx        pages Crédits et Données personnelles
+    │   ├── Signalement.jsx     formulaire de signalement
+    │   ├── LanguageSelect.jsx  sélecteur de langue
     │   └── SiteFooter.jsx      pied de page commun
     ├── data/
     │   ├── quiz.js             12 questions
@@ -76,7 +78,12 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
     │   ├── orientation.js      calcul du profil et des compatibilités
     │   ├── lycees.js           géocodage et annuaire de l’éducation
     │   ├── game.js             XP, niveaux, quêtes, badges, missions
-    │   └── profiles.js         stockage local des profils
+    │   ├── profiles.js         stockage local des profils
+    │   ├── lang.js             langues, traduction, dates et nombres localisés
+    │   └── i18n.jsx            contexte React (I18nProvider, useT, useI18n)
+    ├── i18n/
+    │   ├── fr.js, en.js, es.js, it.js, pt.js, de.js   langues disponibles
+    │   └── <langue>/<espace>.js   dictionnaires (common, chrome, picker, home, quiz, profil, metiers, jeux, quetes, lycees, resultats, legal)
     ├── styles.css              styles principaux
     ├── game.css                styles de la partie ludique
     ├── profiles.css            styles des profils
@@ -110,4 +117,6 @@ Le site est alors disponible sur https://vampigor.github.io/mission-demain/.
 
 - Composants React en `.jsx` dans `src/components/`, fonctions utilitaires dans `src/lib/`, données dans `src/data/`.
 - Styles dans les fichiers CSS existants (`styles.css`, `extras.css`, `game.css`, `profiles.css`) ; les classes sont en français (`fiche-photo`, `question-list`…).
-- Textes visibles en français, avec des phrases courtes et des mots simples.
+- Textes visibles en français simple, avec des phrases courtes et des mots simples.
+- Pour les textes traduits : `const t = useT();` puis `t('espace.clé')` dans les composants, et les dictionnaires dans `src/i18n/<langue>/<espace>.js`. Ajouter une clé dans les 6 langues ; le français sert de référence et de repli. Les variables s’écrivent `{nom}`, les pluriels `{ one: '…', other: '…' }` avec `{count}`.
+- Ne pas traduire : les noms propres et sigles (Mission Demain, Onisep, psy-EN, CIO, CAP, BTS, XP…), ni les contenus éditoriaux laissés en français (fiches métiers, filières, quêtes, lycées, pages d’information).

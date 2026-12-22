@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Check, Gamepad2, RefreshCw, X } from 'lucide-react';
 import { METIERS } from '../data/metiers.js';
 import { XP } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 
 const ROUND_SIZE = 5;
 
 const GAMES = [
-  { id: 'devine', label: 'Devine le métier', emoji: '🕵️' },
-  { id: 'vraifaux', label: 'Vrai ou faux', emoji: '⚖️' },
-  { id: 'duel', label: 'Duel de salaires', emoji: '💰' },
+  { id: 'devine', labelKey: 'jeux.games.devine', emoji: '🕵️' },
+  { id: 'vraifaux', labelKey: 'jeux.games.vraifaux', emoji: '⚖️' },
+  { id: 'duel', labelKey: 'jeux.games.duel', emoji: '💰' },
 ];
 
 function shuffle(list) {
@@ -28,7 +29,7 @@ function lowerFirst(text) {
   return text ? text.charAt(0).toLowerCase() + text.slice(1) : text;
 }
 
-function buildDevine() {
+function buildDevine(t) {
   const jobs = sample(METIERS, ROUND_SIZE);
   return jobs.map((job) => {
     const wrong = sample(
@@ -38,7 +39,7 @@ function buildDevine() {
     return {
       type: 'devine',
       job,
-      prompt: 'Quel métier correspond à cette description ?',
+      prompt: t('jeux.prompts.devine'),
       clue: job.pitch,
       options: shuffle([job, ...wrong]).map((item) => ({ id: item.id, label: item.nom })),
       answer: job.id,
@@ -47,7 +48,7 @@ function buildDevine() {
   });
 }
 
-function buildVraiFaux() {
+function buildVraiFaux(t) {
   const withSalary = METIERS.filter((job) => typeof job.salaireMin === 'number');
   const questions = [];
   const used = new Set();
@@ -66,9 +67,12 @@ function buildVraiFaux() {
       if (isTrue) {
         questions.push({
           type: 'vf',
-          prompt: `Un·e ${lowerFirst(job.nom)} gagne en général environ ${job.salaire} brut par mois au début.`,
+          prompt: t('jeux.prompts.vfSalary', {
+            nom: lowerFirst(job.nom),
+            salaire: job.salaire,
+          }),
           answer: true,
-          explain: `Vrai. C’est un ordre de grandeur pour ce métier (${job.salaire} brut / mois au départ).`,
+          explain: t('jeux.explain.salaryTrue', { salaire: job.salaire }),
         });
       } else {
         const other = sample(
@@ -80,17 +84,26 @@ function buildVraiFaux() {
         if (!other) continue;
         questions.push({
           type: 'vf',
-          prompt: `Un·e ${lowerFirst(job.nom)} gagne en général environ ${other.salaire} brut par mois au début.`,
+          prompt: t('jeux.prompts.vfSalary', {
+            nom: lowerFirst(job.nom),
+            salaire: other.salaire,
+          }),
           answer: false,
-          explain: `Faux. Au début, c’est plutôt ${job.salaire} brut / mois. ${other.salaire} correspond à un autre métier.`,
+          explain: t('jeux.explain.salaryFalse', {
+            salaire: job.salaire,
+            other: other.salaire,
+          }),
         });
       }
     } else if (isTrue) {
       questions.push({
         type: 'vf',
-        prompt: `Après la 3ème, pour devenir ${lowerFirst(job.nom)}, on peut passer par : ${job.apres}`,
+        prompt: t('jeux.prompts.vfAfter', {
+          nom: lowerFirst(job.nom),
+          apres: job.apres,
+        }),
         answer: true,
-        explain: `Vrai. Voie conseillée : ${job.apres}`,
+        explain: t('jeux.explain.afterTrue', { apres: job.apres }),
       });
     } else {
       const other = sample(
@@ -100,16 +113,23 @@ function buildVraiFaux() {
       if (!other) continue;
       questions.push({
         type: 'vf',
-        prompt: `Après la 3ème, pour devenir ${lowerFirst(job.nom)}, on peut passer par : ${other.apres}`,
+        prompt: t('jeux.prompts.vfAfter', {
+          nom: lowerFirst(job.nom),
+          apres: other.apres,
+        }),
         answer: false,
-        explain: `Faux. Cette formation prépare plutôt à un autre métier : ${other.nom}. Pour ${job.nom} : ${job.apres}`,
+        explain: t('jeux.explain.afterFalse', {
+          nom: other.nom,
+          job: job.nom,
+          apres: job.apres,
+        }),
       });
     }
   }
   return questions;
 }
 
-function buildDuel() {
+function buildDuel(t) {
   const withSalary = METIERS.filter((job) => typeof job.salaireMin === 'number');
   const questions = [];
   const used = new Set();
@@ -125,26 +145,33 @@ function buildDuel() {
     const [winner, loser] = [...pair].sort((a, b) => b.salaireMin - a.salaireMin);
     questions.push({
       type: 'duel',
-      prompt: 'Quel métier gagne le plus au démarrage ?',
+      prompt: t('jeux.prompts.duel'),
       options: shuffle(pair).map((job) => ({
         id: job.id,
         label: job.nom,
         emoji: job.emoji,
       })),
       answer: winner.id,
-      explain: `${winner.emoji} ${winner.nom} : ${winner.salaire} brut / mois, contre ${loser.salaire} pour ${loser.nom}.`,
+      explain: t('jeux.explain.duel', {
+        winnerEmoji: winner.emoji,
+        winner: winner.nom,
+        winnerSalaire: winner.salaire,
+        loserSalaire: loser.salaire,
+        loser: loser.nom,
+      }),
     });
   }
   return questions;
 }
 
-function buildRound(gameId) {
-  if (gameId === 'vraifaux') return buildVraiFaux();
-  if (gameId === 'duel') return buildDuel();
-  return buildDevine();
+function buildRound(gameId, t) {
+  if (gameId === 'vraifaux') return buildVraiFaux(t);
+  if (gameId === 'duel') return buildDuel(t);
+  return buildDevine(t);
 }
 
 export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
+  const t = useT();
   const [active, setActive] = useState('devine');
   const [seed, setSeed] = useState(0);
   const [index, setIndex] = useState(0);
@@ -153,7 +180,7 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(false);
 
-  const round = useMemo(() => buildRound(active), [active, seed]);
+  const round = useMemo(() => buildRound(active, t), [active, seed, t]);
   const question = round[index] || null;
 
   const restart = (gameId = active) => {
@@ -192,17 +219,14 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
       <div className="games-head">
         <div>
           <span className="eyebrow">
-            <Gamepad2 size={14} /> Les jeux des métiers
+            <Gamepad2 size={14} /> {t('jeux.head.eyebrow')}
           </span>
-          <h2>Découvre des métiers en jouant</h2>
-          <p>
-            Trois jeux courts, cinq questions chacun. Tu peux rejouer autant que tu veux : les
-            questions changent à chaque partie.
-          </p>
+          <h2>{t('jeux.head.title')}</h2>
+          <p>{t('jeux.head.text')}</p>
         </div>
       </div>
 
-      <div className="games-tabs" role="tablist" aria-label="Choisir un jeu">
+      <div className="games-tabs" role="tablist" aria-label={t('jeux.tabsAria')}>
         {GAMES.map((item) => (
           <button
             key={item.id}
@@ -213,25 +237,19 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
             onClick={() => restart(item.id)}
           >
             <span aria-hidden="true">{item.emoji}</span>
-            {item.label}
+            {t(item.labelKey)}
             {(game.jeux || []).includes(item.id) && <Check size={14} />}
           </button>
         ))}
       </div>
 
-      {!question && !finished && (
-        <p className="game-feedback">Impossible de préparer une partie. Réessaie dans un instant.</p>
-      )}
+      {!question && !finished && <p className="game-feedback">{t('jeux.failed')}</p>}
 
       {question && !finished && (
         <div className="game-stage">
           <div className="game-progress-row">
-            <span>
-              Question {index + 1} / {round.length}
-            </span>
-            <span>
-              Score : {score}
-            </span>
+            <span>{t('jeux.progress', { current: index + 1, total: round.length })}</span>
+            <span>{t('jeux.score', { score })}</span>
           </div>
           <div className="game-track">
             <i style={{ width: `${Math.round((index / round.length) * 100)}%` }} />
@@ -243,8 +261,8 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
           {question.type === 'vf' ? (
             <div className="game-options two">
               {[
-                { value: true, label: 'Vrai' },
-                { value: false, label: 'Faux' },
+                { value: true, label: t('jeux.true') },
+                { value: false, label: t('jeux.false') },
               ].map((option) => {
                 const chosen = picked === option.value;
                 const right = picked != null && option.value === question.answer;
@@ -286,7 +304,9 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
                       </span>
                     )}
                     <span>{option.label}</span>
-                    {option.salaire && <small>{option.salaire} brut / mois</small>}
+                    {option.salaire && (
+                      <small>{t('jeux.salaryLine', { salaire: option.salaire })}</small>
+                    )}
                   </button>
                 );
               })}
@@ -299,7 +319,7 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
                 {isCorrect ? <Check size={16} /> : <X size={16} />}
               </span>
               <div>
-                <strong>{isCorrect ? 'Bravo, c’est juste !' : 'Pas tout à fait…'}</strong>
+                <strong>{isCorrect ? t('jeux.correct') : t('jeux.wrong')}</strong>
                 <p>{question.explain}</p>
               </div>
             </div>
@@ -314,12 +334,12 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
                   onClick={() => onToggleMetier(question.job.id)}
                 >
                   {(game.metiers || []).includes(question.job.id)
-                    ? 'Dans mes favoris'
-                    : `Ajouter ${question.job.nom.split(' ')[0]} à mes favoris`}
+                    ? t('jeux.liked')
+                    : t('jeux.addFav', { nom: question.job.nom.split(' ')[0] })}
                 </button>
               )}
               <button type="button" className="btn btn-primary" onClick={next}>
-                {index + 1 >= round.length ? 'Voir mon score' : 'Question suivante'}
+                {index + 1 >= round.length ? t('jeux.seeScore') : t('jeux.next')}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -332,23 +352,15 @@ export default function JeuxMetiers({ game, onPlayed, onToggleMetier }) {
           <span className="game-end-emoji" aria-hidden="true">
             {score >= 4 ? '🏆' : score >= 2 ? '🎉' : '🌱'}
           </span>
-          <h3>
-            {score} / {round.length} bonnes réponses
-          </h3>
-          <p>
-            {score >= 4
-              ? 'Tu connais bien les métiers ! Essaie un autre jeu pour en découvrir d’autres.'
-              : 'Chaque partie t’apprend quelque chose. Relance ou essaie un autre jeu.'}
-          </p>
+          <h3>{t('jeux.end.title', { score, total: round.length })}</h3>
+          <p>{score >= 4 ? t('jeux.end.good') : t('jeux.end.other')}</p>
           <p className="game-reward">
-            {earned
-              ? `+${XP.jeu} XP pour ce premier jeu terminé !`
-              : 'Partie terminée. Tu peux rejouer sans limite.'}
+            {earned ? t('jeux.end.reward', { xp: XP.jeu }) : t('jeux.end.noReward')}
           </p>
           <div className="game-actions center">
             <button type="button" className="btn btn-primary" onClick={() => restart(active)}>
               <RefreshCw size={16} />
-              Rejouer
+              {t('jeux.end.replay')}
             </button>
           </div>
         </div>

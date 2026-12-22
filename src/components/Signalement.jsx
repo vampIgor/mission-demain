@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useT } from '../lib/i18n.jsx';
 
 // Forminit (https://forminit.com) reçoit le message et prévient l'auteur par e-mail.
 // Formulaire en mode public : aucun compte n'est demandé à l'utilisateur.
@@ -9,20 +10,21 @@ const FORM_ENDPOINT = `https://forminit.com/f/${FORM_ID}`;
 // Forminit accepte 25 Mo au total par envoi : on garde une marge pour le texte.
 const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
 
-export default function Signalement({ source, onBack, backLabel = 'Retour', onOpenPage }) {
+export default function Signalement({ source, onBack, backLabel, onOpenPage }) {
+  const t = useT();
   const [sent, setSent] = useState(false);
   const [kind, setKind] = useState('probleme');
-  const [photoError, setPhotoError] = useState('');
+  const [photoTooBig, setPhotoTooBig] = useState(false);
   const [sending, setSending] = useState(false);
-  const [sendError, setSendError] = useState('');
-  const detail = `Mission Demain — ${source || 'page inconnue'}`;
+  const [sendFailed, setSendFailed] = useState(false);
+  const detail = `Mission Demain — ${source || t('legal.report.unknownPage')}`;
 
   if (sent) {
     return (
       <>
         <div className="report-done" role="status">
-          <h3>Merci pour ton message</h3>
-          <p>Ton message est parti. Il sera lu dès que possible.</p>
+          <h3>{t('legal.report.doneTitle')}</h3>
+          <p>{t('legal.report.doneBody')}</p>
         </div>
         <div className="legal-links">
           <button
@@ -30,19 +32,19 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
             className="text-link"
             onClick={() => {
               setSent(false);
-              setSendError('');
+              setSendFailed(false);
             }}
           >
-            Envoyer un autre message
+            {t('legal.report.sendAnother')}
           </button>
           {onOpenPage && (
             <button type="button" className="text-link" onClick={() => onOpenPage('credits')}>
-              Crédits
+              {t('legal.report.credits')}
             </button>
           )}
           {onBack && (
             <button type="button" className="text-link" onClick={onBack}>
-              {backLabel}
+              {backLabel || t('legal.back')}
             </button>
           )}
         </div>
@@ -53,10 +55,10 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
   const onPhotoChange = (event) => {
     const file = event.target.files?.[0];
     if (file && file.size > MAX_PHOTO_BYTES) {
-      setPhotoError('Cette photo est trop lourde (20 Mo maximum). Choisis une image plus légère.');
+      setPhotoTooBig(true);
       event.target.value = '';
     } else {
-      setPhotoError('');
+      setPhotoTooBig(false);
     }
   };
 
@@ -79,7 +81,7 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
     data.set('fi-select-type', kind === 'evolution' ? 'Évolution' : 'Problème');
 
     setSending(true);
-    setSendError('');
+    setSendFailed(false);
     try {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
@@ -97,9 +99,7 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
       }
       setSent(true);
     } catch {
-      setSendError(
-        'Ton message n’a pas pu être envoyé. Vérifie ta connexion Internet, puis réessaie dans un instant.'
-      );
+      setSendFailed(true);
     } finally {
       setSending(false);
     }
@@ -129,7 +129,7 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
       <input type="hidden" name="fi-text-detail" value={detail} />
 
       <div className="report-field">
-        <label htmlFor="report-kind">Type de message</label>
+        <label htmlFor="report-kind">{t('legal.report.kindLabel')}</label>
         <select
           id="report-kind"
           name="fi-select-type"
@@ -138,19 +138,17 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
             setKind(event.target.value === 'Évolution' ? 'evolution' : 'probleme')
           }
         >
-          <option value="Problème">Un problème</option>
-          <option value="Évolution">Une idée d’évolution</option>
+          <option value="Problème">{t('legal.report.optionProblem')}</option>
+          <option value="Évolution">{t('legal.report.optionIdea')}</option>
         </select>
       </div>
 
       <div className="report-field">
         <label htmlFor="report-message">
-          {kind === 'evolution' ? 'Ton idée' : 'Le problème'}
+          {kind === 'evolution' ? t('legal.report.ideaLabel') : t('legal.report.problemLabel')}
         </label>
         <p className="report-help">
-          {kind === 'evolution'
-            ? 'Que voudrais-tu ajouter ou changer sur Mission Demain ? Et pourquoi ce serait utile ?'
-            : 'Qu’est-ce qui s’est passé ? Ce que tu attendais, ce que tu as vu à la place.'}
+          {kind === 'evolution' ? t('legal.report.ideaHelp') : t('legal.report.problemHelp')}
         </p>
         <textarea
           id="report-message"
@@ -159,17 +157,15 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
           required
           placeholder={
             kind === 'evolution'
-              ? 'ex. je voudrais garder plusieurs recherches de lycées.'
-              : 'ex. après avoir cherché un lycée, la page a affiché une erreur.'
+              ? t('legal.report.ideaPlaceholder')
+              : t('legal.report.problemPlaceholder')
           }
         />
       </div>
 
       <div className="report-field">
-        <label htmlFor="report-photo">Photo (facultatif)</label>
-        <p className="report-help">
-          Une capture d’écran aide à comprendre (20 Mo maximum).
-        </p>
+        <label htmlFor="report-photo">{t('legal.report.photoLabel')}</label>
+        <p className="report-help">{t('legal.report.photoHelp')}</p>
         <input
           id="report-photo"
           name="fi-file-photo"
@@ -177,28 +173,23 @@ export default function Signalement({ source, onBack, backLabel = 'Retour', onOp
           accept="image/*"
           onChange={onPhotoChange}
         />
-        {photoError ? (
+        {photoTooBig ? (
           <p className="report-error" role="alert">
-            {photoError}
+            {t('legal.report.photoTooBig')}
           </p>
         ) : null}
       </div>
 
-      <p className="report-help">
-        Ton navigateur et la page sont indiqués automatiquement. N’écris pas d’information
-        personnelle (ni ton nom, ni ton adresse, ni le nom de ton lycée)&nbsp;: ton message et la
-        photo éventuelle passent par Forminit, un service externe qui les envoie par e-mail à
-        l’auteur du site.
-      </p>
+      <p className="report-help">{t('legal.report.privacyNote')}</p>
 
-      {sendError ? (
+      {sendFailed ? (
         <p className="report-error" role="alert">
-          {sendError}
+          {t('legal.report.sendError')}
         </p>
       ) : null}
 
       <button type="submit" className="btn btn-primary report-submit" disabled={sending}>
-        {sending ? 'Envoi en cours…' : 'Envoyer le message'}
+        {sending ? t('legal.report.sending') : t('legal.report.submit')}
       </button>
     </form>
   );

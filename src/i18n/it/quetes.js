@@ -1,0 +1,58 @@
+export default {
+  die: {
+    aria: 'Dado: {value}',
+    roll: 'Lancia il dado',
+    reroll: 'Rilancia il dado',
+    rolling: 'Il dado gira…',
+    rollingHint: 'Sta girando!',
+    resultHint: 'Ti è uscito un {face}',
+    readyHint: 'Pronto/a a tentare la fortuna?',
+  },
+  hero: {
+    eyebrow: 'Le mie missioni',
+    kicker: 'La tua avventura di orientamento',
+    title: 'Livello {level} · {name}',
+    text: 'Ogni azione ti fa guadagnare esperienza e ti aiuta a vederci più chiaro. Puoi fare tutto nell’ordine che vuoi.',
+    xpValue: '{xp} XP',
+    xpLabel: 'guadagnati',
+    max: 'Livello massimo raggiunto',
+    toNext: 'Ancora {xp} XP prima di « {next} »',
+  },
+  stats: {
+    quests: 'missioni completate',
+    badges: 'badge sbloccati',
+    missions: 'missioni del dado riuscite',
+  },
+  board: {
+    eyebrow: 'Il tabellone delle missioni',
+    title: 'Cosa fai adesso?',
+    text: 'Spunta le missioni man mano che fai le tue scoperte. Ogni missione dà XP e un badge quando è completata.',
+    next: 'Prossimo passo consigliato:',
+    nextBadge: 'Prossimo passo',
+    review: 'Rivedi',
+  },
+  diceBand: {
+    eyebrow: 'Il dado dell’orientamento',
+    title: 'Niente idee? Lancia il dado.',
+    text: 'Il dado ti dà una missione da affrontare e un mestiere a caso da scoprire. Puoi rilanciare tutte le volte che vuoi.',
+  },
+  mission: {
+    label: 'La tua missione',
+    done: 'Missione già riuscita',
+    complete: 'Missione fatta! +{xp} XP',
+  },
+  surprise: {
+    label: 'Mestiere a sorpresa',
+    salary: '{salaire} lordi / mese',
+    salaryVariable: 'Stipendio variabile secondo l’azienda',
+    after: 'Dopo la terza media',
+    seeSheet: 'Vedi la scheda',
+    liked: 'Nei miei preferiti',
+    like: 'Preferito +{xp} XP',
+  },
+  badges: {
+    eyebrow: 'I miei badge',
+    title: 'La tua collezione di badge',
+    text: 'Si sbloccano da soli quando vai avanti. Quelli grigi ti aspettano ancora.',
+  },
+};

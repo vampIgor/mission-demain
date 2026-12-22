@@ -1,0 +1,30 @@
+export default {
+  brandHome: 'Mission Demain, zurück zur Startseite',
+  privacyNote: 'Deine Antworten bleiben auf diesem Gerät',
+  backHome: 'Zurück zur Startseite',
+  reportSource: 'Profilauswahl',
+  statusComplete: 'Stufe {level} · {xp} XP · {archetype}',
+  statusInProgress: 'Stufe {level} · {xp} XP · Test noch offen',
+  statusNone: 'Test noch nicht gemacht',
+  eyebrow: 'Mehrere Personen an diesem Computer?',
+  titleExisting: 'Wer bist du?',
+  titleNew: 'Willkommen! Wie heißt du?',
+  leadExisting:
+    'Wähle dein Profil, um deine Antworten, XP und gespeicherten Gymnasien wiederzufinden. Jede Person hat ihren eigenen Bereich.',
+  leadNew:
+    'Erstelle dein Profil mit deinem Vornamen oder einem Spitznamen. Du kannst später weitere anlegen, wenn ihr zu mehreren diesen Computer nutzt.',
+  listLabel: 'Gespeicherte Profile',
+  deleteGroupLabel: '{name} löschen',
+  erase: 'Löschen',
+  cancel: 'Abbrechen',
+  deleteAria: 'Profil von {name} löschen',
+  deleteTitle: 'Dieses Profil löschen',
+  newProfile: 'Neues Profil erstellen',
+  nameLabel: 'Dein Vorname oder ein Spitzname',
+  namePlaceholder: 'z. B. Léa, Tom, Ich…',
+  submitCreate: 'Erstellen und los',
+  submitEnter: 'Los',
+  takenHint:
+    'Dieser Name ist schon vergeben. Wähle einen anderen, zum Beispiel mit einer Zahl.',
+  hint: 'Kein Konto, kein Passwort: Alles bleibt in diesem Browser.',
+};

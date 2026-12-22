@@ -1,0 +1,30 @@
+export default {
+  brandHome: 'Mission Demain, torna alla home',
+  privacyNote: 'Le tue risposte restano su questo dispositivo',
+  backHome: 'Torna alla home',
+  reportSource: 'Scelta del profilo',
+  statusComplete: 'Liv. {level} · {xp} XP · {archetype}',
+  statusInProgress: 'Liv. {level} · {xp} XP · test da finire',
+  statusNone: 'Test non ancora fatto',
+  eyebrow: 'Più persone su questo computer?',
+  titleExisting: 'Chi sei?',
+  titleNew: 'Benvenuto! Come ti chiami?',
+  leadExisting:
+    'Scegli il tuo profilo per ritrovare le tue risposte, i tuoi XP e i licei salvati. Ognuno ha il suo spazio.',
+  leadNew:
+    'Crea il tuo profilo con il tuo nome o un soprannome. Potrai crearne altri più tardi se siete in più a usare questo computer.',
+  listLabel: 'Profili salvati',
+  deleteGroupLabel: 'Elimina {name}',
+  erase: 'Cancella',
+  cancel: 'Annulla',
+  deleteAria: 'Elimina il profilo di {name}',
+  deleteTitle: 'Elimina questo profilo',
+  newProfile: 'Crea un nuovo profilo',
+  nameLabel: 'Il tuo nome o un soprannome',
+  namePlaceholder: 'Es.: Giulia, Tom, Io…',
+  submitCreate: 'Crea ed entra',
+  submitEnter: 'Entra',
+  takenHint:
+    'Questo nome è già in uso. Scegline un altro, per esempio aggiungendo un numero.',
+  hint: 'Niente account, niente password: tutto resta in questo browser.',
+};

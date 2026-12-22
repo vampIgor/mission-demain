@@ -12,41 +12,37 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { questList } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 
 const STEPS = [
   {
     num: '01',
+    key: 'quiz',
     icon: Heart,
     color: '#d9703a',
     bg: '#fbe9dd',
-    title: 'Je fais le point sur moi',
-    text: '12 questions + 2 étapes pour repérer ce que tu aimes faire, tes matières préférées et ta façon de travailler.',
-    cta: 'Faire le test',
     action: 'quiz',
   },
   {
     num: '02',
+    key: 'metiers',
     icon: Sparkles,
     color: '#a8558f',
     bg: '#f7e4f0',
-    title: 'Je découvre des métiers',
-    text: 'Des jeux, des fiches avec le salaire et les études, et des filières pour y arriver.',
-    cta: 'Explorer les métiers',
     action: 'metiers',
   },
   {
     num: '03',
+    key: 'lycees',
     icon: MapPin,
     color: '#2c9272',
     bg: '#dff1ea',
-    title: 'Je trouve mon lycée',
-    text: 'Les lycées autour de chez toi, publics ou privés, avec les voies qu’ils proposent.',
-    cta: 'Chercher un lycée',
     action: 'lycees',
   },
 ];
 
 export default function Home({ profile, complete, game, xp, level, goTo, openProfil, openDice }) {
+  const t = useT();
   const quests = questList(game);
   const doneQuests = quests.filter((quest) => quest.done).length;
   const nextQuest = quests.find((quest) => !quest.done);
@@ -65,34 +61,31 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
           <div className="hero-copy">
             <span className="eyebrow">
               <GraduationCap size={15} />
-              Après la 3ème · Ton orientation, sans stress
+              {t('home.hero.eyebrow')}
             </span>
             <h1>
-              Trouve ta voie, <em>à ton rythme.</em>
+              {t('home.hero.title')} <em>{t('home.hero.titleEm')}</em>
             </h1>
-            <p className="hero-lead">
-              Tu finis la 3ème et tu ne sais pas encore quoi choisir ? Réponds à quelques questions
-              pour mieux te connaître, découvrir des métiers et repérer un lycée près de chez toi.
-            </p>
+            <p className="hero-lead">{t('home.hero.lead')}</p>
             <div className="hero-actions">
               <button className="btn btn-primary btn-lg" onClick={openProfil}>
-                {complete ? 'Revoir mon profil' : 'Faire le test'}
+                {complete ? t('home.hero.reviewProfile') : t('home.hero.startTest')}
                 <ArrowRight size={18} />
               </button>
               <button className="btn btn-ghost btn-lg" onClick={() => goTo('lycees')}>
                 <MapPin size={18} />
-                Voir les lycées
+                {t('home.hero.seeLycees')}
               </button>
             </div>
             <ul className="hero-trust">
               <li>
-                <Check size={15} /> Gratuit, sans compte
+                <Check size={15} /> {t('home.hero.trustFree')}
               </li>
               <li>
-                <Check size={15} /> 3 minutes
+                <Check size={15} /> {t('home.hero.trustTime')}
               </li>
               <li>
-                <Check size={15} /> Tes réponses restent sur ton appareil
+                <Check size={15} /> {t('home.hero.trustLocal')}
               </li>
             </ul>
           </div>
@@ -105,10 +98,10 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                   <Route size={19} />
                 </span>
                 <div>
-                  <small>MON CAP</small>
-                  <strong>Après la 3ème</strong>
+                  <small>{t('home.cap.title')}</small>
+                  <strong>{t('home.cap.subtitle')}</strong>
                 </div>
-                <span className="cap-badge">En chemin</span>
+                <span className="cap-badge">{t('home.cap.badge')}</span>
               </div>
               <div className="cap-steps">
                 <div className="cap-step done">
@@ -116,29 +109,29 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                     <Check size={14} />
                   </span>
                   <div>
-                    <strong>Mieux me connaître</strong>
-                    <small>Quiz terminé</small>
+                    <strong>{t('home.cap.step1')}</strong>
+                    <small>{t('home.cap.step1Sub')}</small>
                   </div>
                 </div>
                 <div className="cap-step current">
                   <span className="cap-step-num">2</span>
                   <div>
-                    <strong>Explorer les métiers</strong>
-                    <small>Des pistes qui me ressemblent</small>
+                    <strong>{t('home.cap.step2')}</strong>
+                    <small>{t('home.cap.step2Sub')}</small>
                   </div>
                 </div>
                 <div className="cap-step">
                   <span className="cap-step-num">3</span>
                   <div>
-                    <strong>Choisir mon lycée</strong>
-                    <small>Près de chez moi</small>
+                    <strong>{t('home.cap.step3')}</strong>
+                    <small>{t('home.cap.step3Sub')}</small>
                   </div>
                 </div>
               </div>
               <div className="cap-meter">
                 <div className="cap-meter-label">
-                  <span>Mon profil</span>
-                  <span>2 étapes sur 3</span>
+                  <span>{t('home.cap.profile')}</span>
+                  <span>{t('home.cap.progress')}</span>
                 </div>
                 <div className="cap-meter-track">
                   <i />
@@ -147,11 +140,13 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
             </div>
             <div className="float-chip chip-1">
               <GraduationCap size={15} />
-              {profile ? `Profil : ${profile.archetype}` : '10 filières à découvrir'}
+              {profile
+                ? t('home.chip.profile', { archetype: profile.archetype })
+                : t('home.chip.filieres')}
             </div>
             <div className="float-chip chip-2">
               <MapPin size={15} />
-              Lycées autour de toi
+              {t('home.chip.lycees')}
             </div>
           </div>
         </div>
@@ -160,9 +155,9 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">Comment ça marche ?</span>
-            <h2>Trois étapes, pas une de plus.</h2>
-            <p>Tu peux faire les étapes dans l’ordre, ou piocher celle qui t’aide le plus aujourd’hui.</p>
+            <span className="eyebrow">{t('home.how.eyebrow')}</span>
+            <h2>{t('home.how.title')}</h2>
+            <p>{t('home.how.lead')}</p>
           </div>
 
           <div className="steps-grid">
@@ -176,10 +171,10 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                     </span>
                     <span className="step-num">{step.num}</span>
                   </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <h3>{t(`home.step.${step.key}.title`)}</h3>
+                  <p>{t(`home.step.${step.key}.text`)}</p>
                   <button className="text-link" onClick={() => handleStep(step.action)}>
-                    {step.cta}
+                    {t(`home.step.${step.key}.cta`)}
                     <ArrowRight size={16} />
                   </button>
                 </article>
@@ -197,17 +192,17 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                 {level.emoji}
               </span>
               <div>
-                <span className="eyebrow">Ta progression</span>
-                <h2>
-                  Niveau {level.index + 1} · {level.name}
-                </h2>
+                <span className="eyebrow">{t('home.game.progress')}</span>
+                <h2>{t('home.game.level', { level: level.index + 1, name: level.name })}</h2>
                 <div className="game-band-bar">
                   <div className="game-xp-track" role="progressbar" aria-valuenow={level.progress} aria-valuemin={0} aria-valuemax={100}>
                     <i style={{ width: `${Math.max(level.progress, 3)}%` }} />
                   </div>
                   <span>
-                    {xp} XP gagnés
-                    {level.isMax ? ' · niveau maximum atteint !' : ` · encore ${level.toNext} XP avant le niveau suivant`}
+                    {t('home.game.xp', { xp })}
+                    {level.isMax
+                      ? t('home.game.max')
+                      : t('home.game.next', { toNext: level.toNext })}
                   </span>
                 </div>
               </div>
@@ -215,20 +210,22 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
             <div className="game-band-right">
               <p>
                 <strong>
-                  {doneQuests} quête{doneQuests > 1 ? 's' : ''} terminée{doneQuests > 1 ? 's' : ''} sur {quests.length}
+                  {t('home.game.questsDone', { count: doneQuests, total: quests.length })}
                 </strong>
                 {nextQuest
-                  ? `. Prochaine étape : ${nextQuest.title.charAt(0).toLowerCase()}${nextQuest.title.slice(1)}.`
-                  : '. Tout est fait, bravo !'}
+                  ? t('home.game.nextStep', {
+                      title: `${nextQuest.title.charAt(0).toLowerCase()}${nextQuest.title.slice(1)}`,
+                    })
+                  : t('home.game.allDone')}
               </p>
               <div className="game-band-actions">
                 <button className="btn btn-primary" onClick={() => goTo('quetes')}>
-                  Voir mes quêtes
+                  {t('home.game.viewQuests')}
                   <ArrowRight size={16} />
                 </button>
                 <button className="btn btn-ghost" onClick={() => (openDice ? openDice() : goTo('quetes'))}>
                   <Dice5 size={16} />
-                  Lancer le dé
+                  {t('home.game.rollDice')}
                 </button>
               </div>
             </div>
@@ -243,12 +240,8 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
               <MessageCircle size={24} />
             </div>
             <div className="help-banner-text">
-              <h2>Tu te sens perdu·e ? C’est normal.</h2>
-              <p>
-                Choisir après la 3ème, ça se prépare et ça se discute. Parle de tes pistes à ton
-                professeur principal, au psy-EN (conseiller d’orientation) ou au CIO de ton secteur. Les
-                portes ouvertes des lycées sont aussi un bon moyen de voir sur place.
-              </p>
+              <h2>{t('home.help.title')}</h2>
+              <p>{t('home.help.text')}</p>
               <div className="help-links">
                 <a
                   className="text-link"
@@ -256,7 +249,7 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Les formations après la 3ème sur Onisep
+                  {t('home.help.linkFormations')}
                   <ExternalLink size={15} />
                 </a>
                 <a
@@ -265,7 +258,7 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Explorer les métiers sur Onisep
+                  {t('home.help.linkMetiers')}
                   <ExternalLink size={15} />
                 </a>
               </div>
@@ -279,12 +272,12 @@ export default function Home({ profile, complete, game, xp, level, goTo, openPro
         <div className="container">
           <div className="cta-band">
             <div>
-              <h2>On commence ?</h2>
-              <p>Le test prend 3 minutes. Tu peux le refaire autant de fois que tu veux.</p>
+              <h2>{t('home.cta.title')}</h2>
+              <p>{t('home.cta.text')}</p>
             </div>
             <button className="btn btn-light btn-lg" onClick={() => goTo('quiz')}>
               <Sparkles size={18} />
-              Faire le test
+              {t('home.cta.button')}
             </button>
           </div>
         </div>

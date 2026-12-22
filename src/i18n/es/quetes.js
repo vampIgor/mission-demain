@@ -1,0 +1,58 @@
+export default {
+  die: {
+    aria: 'Dado: {value}',
+    roll: 'Lanzar el dado',
+    reroll: 'Volver a lanzar el dado',
+    rolling: 'El dado gira…',
+    rollingHint: '¡Está girando!',
+    resultHint: 'Te ha salido un {face}',
+    readyHint: '¿Listo o lista para probar suerte?',
+  },
+  hero: {
+    eyebrow: 'Mis misiones',
+    kicker: 'Tu aventura de orientación',
+    title: 'Nivel {level} · {name}',
+    text: 'Cada acción te da experiencia y te ayuda a verlo más claro. Puedes hacerlo todo en el orden que quieras.',
+    xpValue: '{xp} XP',
+    xpLabel: 'ganados',
+    max: 'Nivel máximo alcanzado',
+    toNext: 'Aún {xp} XP para «{next}»',
+  },
+  stats: {
+    quests: 'misiones terminadas',
+    badges: 'insignias desbloqueadas',
+    missions: 'misiones del dado superadas',
+  },
+  board: {
+    eyebrow: 'El tablero de las misiones',
+    title: '¿Qué haces ahora?',
+    text: 'Marca las misiones a medida que avanzas. Cada misión da XP y una insignia cuando se termina.',
+    next: 'Siguiente paso recomendado:',
+    nextBadge: 'Siguiente paso',
+    review: 'Revisar',
+  },
+  diceBand: {
+    eyebrow: 'El dado de la orientación',
+    title: '¿Sin ideas? Lanza el dado.',
+    text: 'El dado te propone una misión y una profesión al azar para descubrir. Puedes volver a lanzarlo tantas veces como quieras.',
+  },
+  mission: {
+    label: 'Tu misión',
+    done: 'Misión ya superada',
+    complete: '¡Misión hecha! +{xp} XP',
+  },
+  surprise: {
+    label: 'Profesión sorpresa',
+    salary: '{salaire} brutos / mes',
+    salaryVariable: 'Salario variable según la empresa',
+    after: 'Después de 3ème',
+    seeSheet: 'Ver la ficha',
+    liked: 'En mis favoritos',
+    like: 'Favorito +{xp} XP',
+  },
+  badges: {
+    eyebrow: 'Mis insignias',
+    title: 'Tu colección de insignias',
+    text: 'Se desbloquean solas a medida que avanzas. Las grises todavía te esperan.',
+  },
+};

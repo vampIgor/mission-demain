@@ -20,26 +20,15 @@ import {
 } from 'lucide-react';
 import { fetchLyceesNear, geocodeAddress, hasVoie, lyceeVoies } from '../lib/lycees.js';
 import { LYCEE_RADIUS_OPTIONS as RADIUS_OPTIONS, loadLyceesPrefs, saveLyceesPrefs } from '../lib/profiles.js';
+import { useI18n } from '../lib/i18n.jsx';
 
-const ERROR_MESSAGES = {
-  ADRESSE_COURTE: 'Écris une adresse ou un code postal un peu plus complet.',
-  ADRESSE_INTROUVABLE:
-    'Je n’ai pas trouvé cette adresse. Essaie par exemple « 59000 Lille » ou « 12 rue de la République, Lyon ».',
-  RESEAU: 'Problème de connexion. Vérifie ton réseau puis réessaie.',
-  GEO_INDISPO: 'Le service d’adresses ne répond pas pour le moment. Réessaie dans un instant.',
-  LYCEES_INDISPO: 'Le service des lycées ne répond pas pour le moment. Réessaie dans un instant.',
-};
-
-const VOIE_SHORT = {
-  general: 'Général',
-  techno: 'Techno',
-  pro: 'Pro',
-};
-
-const VOIE_LABELS = {
-  general: 'Lycée général',
-  techno: 'Lycée technologique',
-  pro: 'Lycée professionnel',
+// Code d’erreur renvoyé par la recherche → clé de traduction du message.
+const ERROR_KEYS = {
+  ADRESSE_COURTE: 'lycees.errors.short',
+  ADRESSE_INTROUVABLE: 'lycees.errors.notFound',
+  RESEAU: 'lycees.errors.network',
+  GEO_INDISPO: 'lycees.errors.geo',
+  LYCEES_INDISPO: 'lycees.errors.lycees',
 };
 
 function safeUrl(url) {
@@ -49,9 +38,13 @@ function safeUrl(url) {
   return `https://${trimmed}`;
 }
 
-function formatDistance(km) {
-  if (km < 1) return `${Math.round(km * 1000)} m`;
-  return `${km.toFixed(1).replace('.', ',')} km`;
+function formatDistance(km, t, formatNumber) {
+  if (km < 1) {
+    return t('lycees.distance.meters', { value: formatNumber(Math.round(km * 1000)) });
+  }
+  return t('lycees.distance.km', {
+    value: formatNumber(km, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  });
 }
 
 function formatPhone(phone) {
@@ -59,6 +52,7 @@ function formatPhone(phone) {
 }
 
 function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }) {
+  const { t, formatNumber } = useI18n();
   const voies = lyceeVoies(lycee);
   const matches = recommendedVoie && hasVoie(lycee, recommendedVoie);
   const web = safeUrl(lycee.web);
@@ -74,21 +68,23 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
       <div className="lycee-main">
         <div className="lycee-tags">
           <span className={`tag ${lycee.statut_public_prive === 'Public' ? 'tag-public' : 'tag-prive'}`}>
-            {lycee.statut_public_prive}
+            {lycee.statut_public_prive === 'Public'
+              ? t('lycees.statutPublic')
+              : t('lycees.statutPrive')}
           </span>
           {voies.map((voie) => (
             <span className="tag tag-voie" key={voie}>
-              {VOIE_SHORT[voie]}
+              {t(`lycees.voieShort.${voie}`)}
             </span>
           ))}
           {matches && (
             <span className="tag tag-match">
-              <Check size={12} /> Correspond à ta voie
+              <Check size={12} /> {t('lycees.card.matches')}
             </span>
           )}
           {saved && (
             <span className="tag tag-saved">
-              <BookmarkCheck size={12} /> Dans ma liste
+              <BookmarkCheck size={12} /> {t('lycees.card.inList')}
             </span>
           )}
         </div>
@@ -103,17 +99,17 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
         <div className="lycee-features">
           {lycee.hebergement === 1 && (
             <span>
-              <BedDouble size={14} /> Internat
+              <BedDouble size={14} /> {t('lycees.card.internat')}
             </span>
           )}
           {lycee.restauration === 1 && (
             <span>
-              <UtensilsCrossed size={14} /> Restauration
+              <UtensilsCrossed size={14} /> {t('lycees.card.restauration')}
             </span>
           )}
           {lycee.apprentissage === '1' && (
             <span>
-              <GraduationCap size={14} /> Apprentissage
+              <GraduationCap size={14} /> {t('lycees.card.apprentissage')}
             </span>
           )}
         </div>
@@ -126,7 +122,7 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
             aria-pressed={saved}
           >
             {saved ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
-            {saved ? 'Gardé dans ma liste' : 'Garder ce lycée'}
+            {saved ? t('lycees.card.saved') : t('lycees.card.save')}
           </button>
           {onisep && (
             <a
@@ -136,25 +132,25 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
               rel="noreferrer"
               onClick={() => onOpenOnisep(lycee.identifiant_de_l_etablissement)}
             >
-              Fiche Onisep
+              {t('lycees.card.onisep')}
               <ExternalLink size={14} />
             </a>
           )}
           {web && (
             <a className="btn btn-small btn-outline" href={web} target="_blank" rel="noreferrer">
               <Globe size={14} />
-              Site du lycée
+              {t('lycees.card.website')}
             </a>
           )}
           <a className="btn btn-small btn-outline" href={mapsUrl} target="_blank" rel="noreferrer">
             <MapPin size={14} />
-            Itinéraire
+            {t('lycees.card.itinerary')}
           </a>
         </div>
       </div>
 
       <div className="lycee-side">
-        <span className="distance-pill">{formatDistance(lycee.distance)}</span>
+        <span className="distance-pill">{formatDistance(lycee.distance, t, formatNumber)}</span>
         <div className="lycee-contact">
           {lycee.telephone && (
             <a href={`tel:${lycee.telephone.replace(/\s/g, '')}`}>
@@ -183,6 +179,7 @@ export default function Lycees({
   onToggleLycee,
   onOpenOnisep,
 }) {
+  const { t } = useI18n();
   const [prefs] = useState(() => loadLyceesPrefs(profileId));
   const [address, setAddress] = useState(prefs.address);
   const [radius, setRadius] = useState(prefs.radius);
@@ -211,7 +208,7 @@ export default function Lycees({
     event?.preventDefault();
     if (!address.trim()) {
       setStatus('error');
-      setError(ERROR_MESSAGES.ADRESSE_COURTE);
+      setError('ADRESSE_COURTE');
       return;
     }
     setStatus('loading');
@@ -227,7 +224,7 @@ export default function Lycees({
       onSearchDone();
     } catch (err) {
       setStatus('error');
-      setError(ERROR_MESSAGES[err.message] || ERROR_MESSAGES.RESEAU);
+      setError(ERROR_KEYS[err.message] ? err.message : 'RESEAU');
     }
   };
 
@@ -249,13 +246,10 @@ export default function Lycees({
         <div className="container">
           <div className="section-head left lycees-head">
             <span className="eyebrow">
-              <MapPin size={14} /> Lycées près de moi
+              <MapPin size={14} /> {t('lycees.header.eyebrow')}
             </span>
-            <h1>Quel lycée autour de chez toi ?</h1>
-            <p>
-              Indique ton adresse ou simplement ton code postal. On te montre les lycées publics et
-              privés dans le rayon choisi, du plus proche au plus éloigné.
-            </p>
+            <h1>{t('lycees.header.title')}</h1>
+            <p>{t('lycees.header.intro')}</p>
           </div>
 
           {!profile && (
@@ -264,11 +258,10 @@ export default function Lycees({
                 <Sparkles size={18} />
               </span>
               <p>
-                <strong>Astuce :</strong> fais d’abord le test de 3 minutes pour connaître ta voie et
-                repérer les lycées qui y correspondent.
+                <strong>{t('lycees.header.tipStrong')}</strong> {t('lycees.header.tip')}
               </p>
               <button className="btn btn-small btn-primary" onClick={onGoQuiz}>
-                Faire le test
+                {t('lycees.header.ctaQuiz')}
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -277,21 +270,21 @@ export default function Lycees({
           <form className="search-card" onSubmit={runSearch}>
             <div className="search-row">
               <label className="field field-grow">
-                <span className="field-label">Ton adresse ou ton code postal</span>
+                <span className="field-label">{t('lycees.form.addressLabel')}</span>
                 <div className="input-wrap">
                   <Search size={18} />
                   <input
                     type="text"
                     value={address}
                     onChange={(event) => setAddress(event.target.value)}
-                    placeholder="Ex : 12 rue de la République, 59000 Lille"
+                    placeholder={t('lycees.form.addressPlaceholder')}
                     autoComplete="street-address"
                   />
                 </div>
               </label>
 
               <label className="field">
-                <span className="field-label">Rayon autour de toi</span>
+                <span className="field-label">{t('lycees.form.radiusLabel')}</span>
                 <select value={radius} onChange={(event) => setRadius(Number(event.target.value))}>
                   {RADIUS_OPTIONS.map((km) => (
                     <option key={km} value={km}>
@@ -303,19 +296,19 @@ export default function Lycees({
 
               <button className="btn btn-primary btn-search" type="submit" disabled={loading}>
                 {loading ? <RefreshCw size={17} className="spin" /> : <Search size={17} />}
-                {loading ? 'Recherche…' : 'Chercher'}
+                {loading ? t('lycees.form.searching') : t('lycees.form.search')}
               </button>
             </div>
 
             <div className="filters">
               <div className="filter-group">
-                <span className="filter-label">Voie</span>
+                <span className="filter-label">{t('lycees.form.voie')}</span>
                 <div className="segmented">
                   {[
-                    { id: 'all', label: 'Toutes' },
-                    { id: 'general', label: 'Général' },
-                    { id: 'techno', label: 'Techno' },
-                    { id: 'pro', label: 'Pro' },
+                    { id: 'all', label: t('lycees.form.allVoies') },
+                    { id: 'general', label: t('lycees.voieShort.general') },
+                    { id: 'techno', label: t('lycees.voieShort.techno') },
+                    { id: 'pro', label: t('lycees.voieShort.pro') },
                   ].map((option) => (
                     <button
                       key={option.id}
@@ -330,12 +323,12 @@ export default function Lycees({
               </div>
 
               <div className="filter-group">
-                <span className="filter-label">Statut</span>
+                <span className="filter-label">{t('lycees.form.statut')}</span>
                 <div className="segmented">
                   {[
-                    { id: 'all', label: 'Tous' },
-                    { id: 'Public', label: 'Public' },
-                    { id: 'Privé', label: 'Privé' },
+                    { id: 'all', label: t('lycees.form.allStatuts') },
+                    { id: 'Public', label: t('lycees.statutPublic') },
+                    { id: 'Privé', label: t('lycees.statutPrive') },
                   ].map((option) => (
                     <button
                       key={option.id}
@@ -358,7 +351,7 @@ export default function Lycees({
                   }
                 >
                   <Sparkles size={15} />
-                  Ma voie conseillée : {VOIE_LABELS[recommendedVoie]}
+                  {t('lycees.form.suggested', { voie: t(`lycees.voieLabels.${recommendedVoie}`) })}
                 </button>
               )}
 
@@ -370,7 +363,7 @@ export default function Lycees({
                   aria-pressed={savedOnly}
                 >
                   <BookmarkCheck size={15} />
-                  Mes lycées gardés ({game.lycees.length})
+                  {t('lycees.form.savedList', { count: game.lycees.length })}
                 </button>
               )}
             </div>
@@ -379,7 +372,7 @@ export default function Lycees({
           {status === 'error' && (
             <div className="alert" role="alert">
               <CircleAlert size={18} />
-              <p>{error}</p>
+              <p>{t(ERROR_KEYS[error] || ERROR_KEYS.RESEAU)}</p>
             </div>
           )}
         </div>
@@ -408,11 +401,8 @@ export default function Lycees({
               <div className="empty-icon teal">
                 <Building2 size={26} />
               </div>
-              <h2>Tes résultats apparaîtront ici.</h2>
-              <p>
-                Renseigne ton adresse ou ton code postal plus haut, puis clique sur « Chercher ».
-                Aucune inscription n’est nécessaire.
-              </p>
+              <h2>{t('lycees.idle.title')}</h2>
+              <p>{t('lycees.idle.body')}</p>
             </div>
           )}
 
@@ -420,13 +410,14 @@ export default function Lycees({
             <div className="results-block">
               <div className="results-head">
                 <div>
-                  <h2>
-                    {filtered.length} lycée{filtered.length > 1 ? 's' : ''} trouvé
-                    {filtered.length > 1 ? 's' : ''}
-                  </h2>
+                  <h2>{t('lycees.results.count', { count: filtered.length })}</h2>
                   <p>
-                    À moins de {radius} km de <strong>{origin?.city}</strong>
-                    {origin?.postcode ? ` (${origin.postcode})` : ''}, du plus proche au plus éloigné.
+                    {t('lycees.results.nearPrefix', { radius })}
+                    <strong>{origin?.city}</strong>
+                    {origin?.postcode
+                      ? t('lycees.results.nearPostcode', { postcode: origin.postcode })
+                      : ''}
+                    {t('lycees.results.nearSuffix')}
                   </p>
                 </div>
                 {(voieFilter !== 'all' || statutFilter !== 'all' || savedOnly) && (
@@ -438,7 +429,7 @@ export default function Lycees({
                       setSavedOnly(false);
                     }}
                   >
-                    Réinitialiser les filtres
+                    {t('lycees.results.resetFilters')}
                   </button>
                 )}
               </div>
@@ -448,11 +439,15 @@ export default function Lycees({
                   <div className="empty-icon">
                     <MapPin size={26} />
                   </div>
-                  <h2>{savedOnly ? 'Aucun lycée gardé avec ces filtres.' : 'Aucun lycée avec ces critères.'}</h2>
+                  <h2>
+                    {savedOnly
+                      ? t('lycees.results.emptySaved')
+                      : t('lycees.results.emptyFiltered')}
+                  </h2>
                   <p>
                     {savedOnly
-                      ? 'Enlève un filtre (voie, statut) ou ajoute des lycées à ta liste avec « Garder ce lycée ».'
-                      : 'Essaie d’élargir le rayon ou d’enlever un filtre (voie ou statut). Certains lycées n’ont pas de voie technologique ou professionnelle.'}
+                      ? t('lycees.results.emptySavedBody')
+                      : t('lycees.results.emptyFilteredBody')}
                   </p>
                 </div>
               ) : (
@@ -479,29 +474,22 @@ export default function Lycees({
                         className="btn btn-outline"
                         onClick={() => setVisibleCount((count) => count + 30)}
                       >
-                        Afficher plus de lycées ({filtered.length - visible.length} restants)
+                        {t('lycees.results.more', { count: filtered.length - visible.length })}
                       </button>
                     </div>
                   )}
 
                   <div className="results-note">
                     <p>
-                      <strong>Bon à savoir :</strong> ce fichier officiel indique la voie de chaque
-                      lycée (général, techno, pro) mais pas le détail des spécialités ni des options.
-                      Pour les spécialités, les langues ou les sections particulières, ouvre la{' '}
-                      <strong>fiche Onisep</strong> du lycée ou va à ses journées portes ouvertes. La
-                      carte scolaire de ton académie peut aussi limiter les lycées que tu peux
-                      choisir.
+                      <strong>{t('lycees.notes.goodStrong')}</strong> {t('lycees.notes.goodPrefix')}
+                      <strong>{t('lycees.notes.goodLink')}</strong>
+                      {t('lycees.notes.goodSuffix')}
                     </p>
                     <p>
-                      <strong>Liens officiels :</strong> le site du lycée et la fiche Onisep viennent
-                      de l’annuaire de l’État. Certaines fiches ne sont pas à jour : si un lien ne
-                      s’ouvre pas, cherche le lycée par son nom sur un moteur de recherche.
+                      <strong>{t('lycees.notes.officialStrong')}</strong>{' '}
+                      {t('lycees.notes.official')}
                     </p>
-                    <p>
-                      Données : Annuaire de l’éducation (Ministère de l’Éducation nationale), licence
-                      ouverte. Adresses : Base Adresse Nationale.
-                    </p>
+                    <p>{t('lycees.notes.data')}</p>
                   </div>
                 </>
               )}

@@ -1,7 +1,9 @@
 import { Github, GraduationCap, MessageCircle } from 'lucide-react';
+import { useT } from '../lib/i18n.jsx';
 
 // Pied de page commun à tous les écrans (choix du profil et application).
 export default function SiteFooter({ onOpenInfo }) {
+  const t = useT();
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -11,28 +13,24 @@ export default function SiteFooter({ onOpenInfo }) {
           </span>
           <div>
             <strong>Mission Demain</strong>
-            <p>Ton orientation après la 3ème, sans stress.</p>
+            <p>{t('chrome.footer.tagline')}</p>
           </div>
         </div>
         <div className="footer-note">
           <p>
-            Lycées : <strong>Annuaire de l’éducation</strong> (Ministère de l’Éducation nationale),
-            licence ouverte. Adresses : Base Adresse Nationale. Métiers et salaires : ordres de
-            grandeur indicatifs, à préciser sur Onisep.
+            {t('chrome.footer.sourcesBefore')}{' '}
+            <strong>{t('chrome.footer.sourcesName')}</strong> {t('chrome.footer.sourcesAfter')}
           </p>
-          <p>
-            Mission Demain donne des pistes, pas des réponses toutes faites. Pour aller plus loin,
-            parle-en à ton professeur principal, au psy-EN ou au CIO de ton secteur.
-          </p>
+          <p>{t('chrome.footer.note')}</p>
           <div className="footer-links">
             {onOpenInfo && (
               <>
                 <button type="button" onClick={() => onOpenInfo('credits')}>
-                  Crédits
+                  {t('chrome.footer.credits')}
                 </button>
                 <span aria-hidden="true">·</span>
                 <button type="button" onClick={() => onOpenInfo('donnees')}>
-                  Données personnelles
+                  {t('chrome.footer.privacy')}
                 </button>
                 <span aria-hidden="true">·</span>
               </>
@@ -40,7 +38,7 @@ export default function SiteFooter({ onOpenInfo }) {
             {onOpenInfo && (
               <button type="button" onClick={() => onOpenInfo('signaler')}>
                 <MessageCircle size={14} aria-hidden="true" />
-                Un problème ou une idée ? Écris-nous (sans compte)
+                {t('chrome.footer.contact')}
               </button>
             )}
             <a
@@ -49,7 +47,7 @@ export default function SiteFooter({ onOpenInfo }) {
               rel="noreferrer"
             >
               <Github size={14} aria-hidden="true" />
-              Ou dis-le sur GitHub
+              {t('chrome.footer.github')}
             </a>
           </div>
         </div>

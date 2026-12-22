@@ -1,0 +1,30 @@
+export default {
+  brandHome: 'Mission Demain, back to home',
+  privacyNote: 'Your answers stay on this device',
+  backHome: 'Back to home',
+  reportSource: 'Profile choice',
+  statusComplete: 'Lv. {level} · {xp} XP · {archetype}',
+  statusInProgress: 'Lv. {level} · {xp} XP · quiz to finish',
+  statusNone: 'Quiz not done yet',
+  eyebrow: 'Several people using this computer?',
+  titleExisting: 'Who are you?',
+  titleNew: 'Welcome! What’s your name?',
+  leadExisting:
+    'Pick your profile to get back your answers, XP and saved schools. Everyone has their own space.',
+  leadNew:
+    'Create your profile with your first name or a nickname. You can create more later if several people use this computer.',
+  listLabel: 'Saved profiles',
+  deleteGroupLabel: 'Delete {name}',
+  erase: 'Erase',
+  cancel: 'Cancel',
+  deleteAria: 'Delete the profile of {name}',
+  deleteTitle: 'Delete this profile',
+  newProfile: 'Create a new profile',
+  nameLabel: 'Your first name or a nickname',
+  namePlaceholder: 'e.g. Léa, Tom, Me…',
+  submitCreate: 'Create and enter',
+  submitEnter: 'Enter',
+  takenHint:
+    'This name is already taken. Choose another one, for example by adding a number.',
+  hint: 'No account, no password: everything stays in this browser.',
+};

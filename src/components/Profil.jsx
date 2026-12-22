@@ -17,27 +17,13 @@ import {
 import { DIM_META } from '../data/metiers.js';
 import { voiePrefLabel } from '../lib/orientation.js';
 import { XP } from '../lib/game.js';
+import { useT } from '../lib/i18n.jsx';
 import FicheMetier from './FicheMetier.jsx';
 
 const VOIE_INFO = {
-  general: {
-    emoji: '📚',
-    title: 'Lycée général',
-    desc: 'Tu gardes des matières générales et tu choisis 3 enseignements de spécialité en 1ère.',
-    note: 'Pour qui aime apprendre, réfléchir et se spécialiser progressivement. Ça mène à l’université, aux prépas, aux écoles ou à certains BTS.',
-  },
-  techno: {
-    emoji: '🧪',
-    title: 'Lycée technologique',
-    desc: 'Tu apprends par la pratique, avec des enseignements appliqués à un domaine.',
-    note: 'Pour qui aime le concret et les projets. Ça mène surtout à des BTS, BUT ou écoles spécialisées.',
-  },
-  pro: {
-    emoji: '🔨',
-    title: 'Lycée professionnel / CAP',
-    desc: 'Tu te formes à un métier avec beaucoup de pratique et des stages en entreprise.',
-    note: 'Pour qui veut entrer vite dans un métier ou continuer ensuite en BTS. Le CAP se fait en 2 ans, le bac pro en 3 ans.',
-  },
+  general: { emoji: '📚' },
+  techno: { emoji: '🧪' },
+  pro: { emoji: '🔨' },
 };
 
 function packSubtitle(pack) {
@@ -45,11 +31,12 @@ function packSubtitle(pack) {
 }
 
 function PackCard({ pack, featured, liked, onToggle }) {
+  const t = useT();
   return (
     <article className={`pack-card ${featured ? 'featured' : ''} ${liked ? 'liked' : ''}`}>
       <div className="pack-head">
         <div>
-          {featured && <span className="pack-star">Piste n°1 pour toi</span>}
+          {featured && <span className="pack-star">{t('profil.packs.featured')}</span>}
           <h4>{pack.nom}</h4>
           <p className="pack-sub">{packSubtitle(pack)}</p>
         </div>
@@ -58,7 +45,7 @@ function PackCard({ pack, featured, liked, onToggle }) {
 
       {pack.specs ? (
         <div className="pack-specs">
-          <span className="pack-label">Les 3 spécialités à explorer</span>
+          <span className="pack-label">{t('profil.packs.specs')}</span>
           <div className="spec-list">
             {pack.specs.map((spec) => (
               <span className="spec-chip" key={spec}>
@@ -72,7 +59,7 @@ function PackCard({ pack, featured, liked, onToggle }) {
       )}
 
       <div className="pack-examples">
-        <span className="pack-label">Exemples de métiers</span>
+        <span className="pack-label">{t('profil.packs.examples')}</span>
         <p>{pack.examples}</p>
       </div>
 
@@ -83,13 +70,14 @@ function PackCard({ pack, featured, liked, onToggle }) {
         aria-pressed={liked}
       >
         <Heart size={15} fill={liked ? 'currentColor' : 'none'} />
-        {liked ? 'Piste aimée' : `J’aime cette piste +${XP.pack} XP`}
+        {liked ? t('profil.packs.liked') : t('profil.packs.like', { xp: XP.pack })}
       </button>
     </article>
   );
 }
 
 export default function Profil(props) {
+  const t = useT();
   if (!props.profile) {
     return (
       <section className="section">
@@ -97,10 +85,10 @@ export default function Profil(props) {
           <div className="empty-icon">
             <Sparkles size={28} />
           </div>
-          <h1>Ton profil t’attend.</h1>
-          <p>Réponds à 12 questions + 2 étapes pour découvrir tes pistes de métiers et de filières.</p>
+          <h1>{t('profil.empty.title')}</h1>
+          <p>{t('profil.empty.text')}</p>
           <button className="btn btn-primary btn-lg" onClick={props.onGoQuiz}>
-            Faire le test
+            {t('profil.empty.cta')}
             <ArrowRight size={18} />
           </button>
         </div>
@@ -111,6 +99,7 @@ export default function Profil(props) {
 }
 
 function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, onRetake, onGoLycees, onGoMetiers }) {
+  const t = useT();
   const [tab, setTab] = useState(profile.recommendedVoie);
   const [openJob, setOpenJob] = useState(null);
   useEffect(() => {
@@ -133,8 +122,8 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
         <div className="container">
           <div className="profile-hero">
             <div className="profile-hero-copy">
-              <span className="eyebrow">Mon profil</span>
-              <p className="profile-kicker">Ton profil dominant</p>
+              <span className="eyebrow">{t('profil.hero.eyebrow')}</span>
+              <p className="profile-kicker">{t('profil.hero.kicker')}</p>
               <h1>
                 {profile.archetype}
                 <span className="profile-dot" style={{ background: topMeta.color }} />
@@ -157,19 +146,19 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
               <div className="profile-actions">
                 <button className="btn btn-primary" onClick={onGoLycees}>
                   <MapPin size={17} />
-                  Trouver un lycée près de moi
+                  {t('profil.hero.findLycee')}
                 </button>
                 <button className="btn btn-ghost" onClick={onRetake}>
                   <RefreshCw size={16} />
-                  Refaire le test
+                  {t('profil.hero.retake')}
                 </button>
               </div>
             </div>
 
             <div className="profile-bars">
               <div className="profile-bars-head">
-                <h2>Tes 6 élans</h2>
-                <span>Plus la barre est longue, plus ça te parle.</span>
+                <h2>{t('profil.hero.barsTitle')}</h2>
+                <span>{t('profil.hero.barsHint')}</span>
               </div>
               {profile.dimDetails.map((dim) => (
                 <div className="bar-row" key={dim.key}>
@@ -206,13 +195,10 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <BriefcaseBusiness size={14} /> Pistes de métiers
+              <BriefcaseBusiness size={14} /> {t('profil.jobs.eyebrow')}
             </span>
-            <h2>Des métiers qui pourraient te plaire</h2>
-            <p>
-              C’est un classement selon tes réponses, pas une obligation. Regarde surtout ce qui
-              t’attire et ce qui te surprend.
-            </p>
+            <h2>{t('profil.jobs.title')}</h2>
+            <p>{t('profil.jobs.text')}</p>
           </div>
 
           <div className="jobs-grid">
@@ -229,11 +215,11 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
                   <div className="job-salaire">
                     <Banknote size={14} />
                     {typeof job.salaireMin === 'number'
-                      ? `${job.salaire} brut / mois`
-                      : 'Salaire variable selon l’entreprise'}
+                      ? t('profil.jobs.salary', { salaire: job.salaire })
+                      : t('profil.jobs.salaryVariable')}
                   </div>
                   <div className="job-after">
-                    <span>Après la 3ème</span>
+                    <span>{t('profil.jobs.after')}</span>
                     <p>{job.apres}</p>
                   </div>
                   <div className="job-card-actions">
@@ -241,9 +227,9 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
                       type="button"
                       className="explore-btn"
                       onClick={() => setOpenJob(job)}
-                      aria-label={`Voir la fiche de ${job.nom}`}
+                      aria-label={t('profil.jobs.seeSheetAria', { nom: job.nom })}
                     >
-                      <BookOpen size={15} /> Voir la fiche
+                      <BookOpen size={15} /> {t('profil.jobs.seeSheet')}
                     </button>
                     <button
                       type="button"
@@ -252,7 +238,7 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
                       aria-pressed={liked}
                     >
                       <Heart size={15} fill={liked ? 'currentColor' : 'none'} />
-                      {liked ? 'Dans mes favoris' : `Favori +${XP.metier} XP`}
+                      {liked ? t('profil.jobs.liked') : t('profil.jobs.like', { xp: XP.metier })}
                     </button>
                   </div>
                 </article>
@@ -263,7 +249,7 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
           <div className="jobs-more">
             <button className="btn btn-outline" onClick={onGoMetiers}>
               <Gamepad2 size={16} />
-              Voir tous les métiers et les jeux
+              {t('profil.jobs.more')}
               <ArrowRight size={15} />
             </button>
           </div>
@@ -274,13 +260,13 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
         <div className="container">
           <div className="section-head left">
             <span className="eyebrow">
-              <Route size={14} /> Filières & spécialités
+              <Route size={14} /> {t('profil.voies.eyebrow')}
             </span>
-            <h2>Quelle voie après la 3ème ?</h2>
+            <h2>{t('profil.voies.title')}</h2>
             <p>
               {answers.voiePref === 'unsure'
-                ? 'Tu ne sais pas encore : compare les trois voies, aucune n’est fermée.'
-                : `Tu as indiqué « ${prefLabel} ». Voici comment les trois voies se comparent pour toi.`}
+                ? t('profil.voies.unsure')
+                : t('profil.voies.pref', { pref: prefLabel })}
             </p>
           </div>
 
@@ -294,26 +280,26 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
                     <span className="voie-emoji">{info.emoji}</span>
                     {isTop && (
                       <span className="voie-badge">
-                        <Sparkles size={13} /> La plus proche de ton profil
+                        <Sparkles size={13} /> {t('profil.voies.badge')}
                       </span>
                     )}
                   </div>
-                  <h3>{info.title}</h3>
-                  <p>{info.desc}</p>
+                  <h3>{t(`profil.voies.info.${voie.id}.title`)}</h3>
+                  <p>{t(`profil.voies.info.${voie.id}.desc`)}</p>
                   <div className="voie-score">
                     <div className="bar-track">
                       <i style={{ width: `${Math.max(voie.match, 5)}%` }} />
                     </div>
                     <strong>{voie.match}%</strong>
                   </div>
-                  <small>{info.note}</small>
+                  <small>{t(`profil.voies.info.${voie.id}.note`)}</small>
                 </article>
               );
             })}
           </div>
 
           <div className="pack-panel">
-            <div className="pack-tabs" role="tablist" aria-label="Choisir une voie">
+            <div className="pack-tabs" role="tablist" aria-label={t('profil.voies.tablistAria')}>
               {['general', 'techno', 'pro'].map((id) => (
                 <button
                   key={id}
@@ -322,30 +308,15 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
                   className={`pack-tab ${tab === id ? 'active' : ''}`}
                   onClick={() => setTab(id)}
                 >
-                  {VOIE_INFO[id].emoji} {VOIE_INFO[id].title}
+                  {VOIE_INFO[id].emoji} {t(`profil.voies.info.${id}.title`)}
                   {id === profile.recommendedVoie && <span className="tab-dot" />}
                 </button>
               ))}
             </div>
 
-            {tab === 'general' && (
-              <p className="pack-note">
-                Au lycée général, tu choisis 3 enseignements de spécialité en 1ère (tu peux en changer
-                en terminale). Toutes les combinaisons ne sont pas proposées dans tous les lycées.
-              </p>
-            )}
-            {tab === 'techno' && (
-              <p className="pack-note">
-                En voie technologique, tu choisis une série dès la 2de ou la 1ère selon les lycées. Les
-                enseignements sont concrets et appliqués.
-              </p>
-            )}
-            {tab === 'pro' && (
-              <p className="pack-note">
-                En voie professionnelle, tu choisis un métier : CAP en 2 ans ou bac pro en 3 ans, avec
-                des périodes de stage. Beaucoup de familles de métiers sont proposées.
-              </p>
-            )}
+            {tab === 'general' && <p className="pack-note">{t('profil.voies.notes.general')}</p>}
+            {tab === 'techno' && <p className="pack-note">{t('profil.voies.notes.techno')}</p>}
+            {tab === 'pro' && <p className="pack-note">{t('profil.voies.notes.pro')}</p>}
 
             <div className="pack-grid">
               {activePacks.map((pack, index) => (
@@ -367,30 +338,24 @@ function ProfilContent({ profile, answers, game, onToggleMetier, onTogglePack, o
           <div className="cta-band cta-band-green">
             <div>
               <span className="cta-eyebrow">
-                <School size={15} /> Prochaine étape
+                <School size={15} /> {t('profil.cta.eyebrow')}
               </span>
-              <h2>Et près de chez toi ?</h2>
-              <p>
-                Renseigne ton adresse ou ton code postal et découvre les lycées autour de toi qui
-                proposent la voie qui t’intéresse.
-              </p>
+              <h2>{t('profil.cta.title')}</h2>
+              <p>{t('profil.cta.text')}</p>
             </div>
             <button className="btn btn-light btn-lg" onClick={onGoLycees}>
-              <MapPin size={18} />
-              Chercher mon lycée
+              <MapPin size={18} /> {t('profil.cta.button')}
             </button>
           </div>
 
           <div className="small-note">
             <Compass size={17} />
             <p>
-              Ces pistes sont un point de départ, pas un verdict. Un·e conseiller·ère d’orientation
-              (psy-EN) ou ton professeur principal peut t’aider à les préciser. Tu peux aussi explorer
-              les métiers sur{' '}
+              {t('profil.note.before')}{' '}
               <a href="https://www.onisep.fr/metiers" target="_blank" rel="noreferrer">
-                Onisep.fr <ExternalLink size={12} />
+                {t('profil.note.link')} <ExternalLink size={12} />
               </a>
-              .
+              {t('profil.note.after')}
             </p>
           </div>
         </div>

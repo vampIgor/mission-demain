@@ -19,6 +19,8 @@ import Resultats from './Resultats.jsx';
 import QuestDock from './QuestDock.jsx';
 import InfoPage from './InfoPage.jsx';
 import SiteFooter from './SiteFooter.jsx';
+import LanguageSelect from './LanguageSelect.jsx';
+import { I18nProvider, useI18n } from '../lib/i18n.jsx';
 import { computeProfile, emptyAnswers, isQuizComplete } from '../lib/orientation.js';
 import { addToList, badgeList, levelInfo, toggleInList, xpTotal } from '../lib/game.js';
 import { compactLycee } from '../lib/lycees.js';
@@ -31,18 +33,16 @@ import {
   saveSavedLycees,
 } from '../lib/profiles.js';
 
-// Nom lisible de chaque écran, joint au formulaire de signalement.
-const VIEW_LABELS = {
-  accueil: 'Accueil',
-  quiz: 'Quiz',
-  profil: 'Mon profil',
-  metiers: 'Métiers',
-  lycees: 'Lycées',
-  resultats: 'Résultats',
-  quetes: 'Quêtes',
-};
+export default function ProfileApp(props) {
+  return (
+    <I18nProvider lang={props.lang}>
+      <ProfileAppInner {...props} />
+    </I18nProvider>
+  );
+}
 
-export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
+function ProfileAppInner({ profile, onUpdate, onSwitchProfile, onSetLanguage }) {
+  const { lang, t } = useI18n();
   const [view, setView] = useState('accueil');
   const [answers, setAnswers] = useState(profile.answers);
   const [game, setGame] = useState(profile.game);
@@ -104,13 +104,13 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
     prevLevel.current = level.index;
     if (gained <= 0 && !leveledUp) return;
     const text = leveledUp
-      ? `Niveau ${level.index + 1} : ${level.name} ${level.emoji}`
+      ? t('common.toastLevel', { level: level.index + 1, name: level.name, emoji: level.emoji })
       : gained > 0
-        ? `+${gained} XP`
+        ? t('common.toastXp', { xp: gained })
         : '';
     if (!text) return;
     setToastQueue((list) => [...list, { id: (toastSeq.current += 1), kind: 'xp', text, leveledUp }]);
-  }, [xp, level]);
+  }, [xp, level, t]);
 
   // Les messages passent l'un après l'autre : un badge débloqué, puis le gain d'XP ou le niveau.
   useEffect(() => {
@@ -219,11 +219,11 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
   };
 
   const navItems = [
-    { id: 'accueil', label: 'Accueil', icon: Compass, action: () => goTo('accueil') },
-    { id: 'profil', label: 'Mon profil', icon: Heart, action: openProfil },
-    { id: 'metiers', label: 'Métiers', icon: BriefcaseBusiness, action: () => goTo('metiers') },
-    { id: 'lycees', label: 'Lycées', icon: MapPin, action: () => goTo('lycees') },
-    { id: 'resultats', label: 'Résultats', icon: ListChecks, action: () => goTo('resultats') },
+    { id: 'accueil', label: t('common.nav.home'), icon: Compass, action: () => goTo('accueil') },
+    { id: 'profil', label: t('common.nav.profil'), icon: Heart, action: openProfil },
+    { id: 'metiers', label: t('common.nav.metiers'), icon: BriefcaseBusiness, action: () => goTo('metiers') },
+    { id: 'lycees', label: t('common.nav.lycees'), icon: MapPin, action: () => goTo('lycees') },
+    { id: 'resultats', label: t('common.nav.resultats'), icon: ListChecks, action: () => goTo('resultats') },
   ];
   const activeNav =
     view === 'quiz'
@@ -237,7 +237,7 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
       <div className="top-sticky">
         <header className="topbar">
           <div className="container topbar-inner">
-            <button className="brand" onClick={() => goTo('accueil')} aria-label="Mission Demain, retour à l’accueil">
+            <button className="brand" onClick={() => goTo('accueil')} aria-label={t('common.brandHome')}>
               <span className="brand-mark">
                 <GraduationCap size={20} strokeWidth={2.2} />
               </span>
@@ -263,11 +263,13 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
               })}
             </nav>
 
+            <LanguageSelect lang={lang} onChange={onSetLanguage} />
+
             <button
               className="profile-chip"
               onClick={onSwitchProfile}
-              aria-label={`Profil de ${profile.name}. Changer de profil.`}
-              title="Changer de profil"
+              aria-label={t('common.switchProfile', { name: profile.name })}
+              title={t('common.switchProfile', { name: profile.name })}
             >
               <span className="profile-avatar" aria-hidden="true">
                 {profileInitial(profile.name)}
@@ -290,7 +292,7 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
             )}
             {toast.kind === 'badge' ? (
               <span className="xp-toast-body">
-                <span className="xp-toast-cap">Badge débloqué</span>
+                <span className="xp-toast-cap">{t('common.toastBadge')}</span>
                 <span className="xp-toast-text">{toast.badge.label}</span>
                 <span className="xp-toast-sub">{toast.badge.desc}</span>
               </span>
@@ -300,6 +302,12 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
           </div>
         )}
       </div>
+
+      {lang !== 'fr' && (
+        <div className="lang-notice" role="note">
+          <div className="container">{t('common.contentNotice')}</div>
+        </div>
+      )}
 
       <main>
         {view === 'accueil' && (
@@ -392,9 +400,9 @@ export default function ProfileApp({ profile, onUpdate, onSwitchProfile }) {
           <InfoPage
             page={view}
             onBack={() => goTo(lastMainView.current)}
-            backLabel="Retour à l’application"
+            backLabel={t('common.backApp')}
             onOpenPage={(page) => goTo(page)}
-            reportSource={VIEW_LABELS[lastMainView.current] || lastMainView.current}
+            reportSource={t(`common.sources.${lastMainView.current}`)}
           />
         )}
       </main>

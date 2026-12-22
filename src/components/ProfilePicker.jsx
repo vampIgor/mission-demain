@@ -8,20 +8,33 @@ import {
   isNameTaken,
   profileInitial,
 } from '../lib/profiles.js';
+import { I18nProvider, useT } from '../lib/i18n.jsx';
 import InfoPage from './InfoPage.jsx';
+import LanguageSelect from './LanguageSelect.jsx';
 import SiteFooter from './SiteFooter.jsx';
 
-function profileStatus(profile) {
+function profileStatus(profile, t) {
   const xp = xpTotal(profile.game);
   const level = levelInfo(xp);
   if (isQuizComplete(profile.answers)) {
     const { archetype } = computeProfile(profile.answers);
-    return `Niv. ${level.index + 1} · ${xp} XP · ${archetype}`;
+    return t('picker.statusComplete', { level: level.index + 1, xp, archetype });
   }
-  return xp > 0 ? `Niv. ${level.index + 1} · ${xp} XP · test à finir` : 'Test pas encore fait';
+  return xp > 0
+    ? t('picker.statusInProgress', { level: level.index + 1, xp })
+    : t('picker.statusNone');
 }
 
-export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }) {
+export default function ProfilePicker(props) {
+  return (
+    <I18nProvider lang={props.lang}>
+      <ProfilePickerInner {...props} />
+    </I18nProvider>
+  );
+}
+
+function ProfilePickerInner({ profiles, onSelect, onCreate, onDelete, lang, onChangeLang }) {
+  const t = useT();
   const [name, setName] = useState('');
   const [confirmId, setConfirmId] = useState(null);
   const [info, setInfo] = useState(null);
@@ -31,8 +44,8 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
   const taken = isNameTaken(profiles, clean);
 
   const entries = useMemo(
-    () => profiles.map((profile) => ({ profile, status: profileStatus(profile) })),
-    [profiles]
+    () => profiles.map((profile) => ({ profile, status: profileStatus(profile, t) })),
+    [profiles, t]
   );
 
   // Si le dernier profil vient d'être supprimé, le champ redevient le point de départ.
@@ -55,7 +68,7 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
               type="button"
               className="brand"
               onClick={() => setInfo(null)}
-              aria-label="Mission Demain, retour à l’accueil"
+              aria-label={t('picker.brandHome')}
             >
               <span className="brand-mark">
                 <GraduationCap size={20} strokeWidth={2.2} />
@@ -64,16 +77,17 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                 Mission <span>Demain</span>
               </span>
             </button>
-            <span className="picker-top-note">Tes réponses restent sur cet appareil</span>
+            <LanguageSelect lang={lang} onChange={onChangeLang} />
+            <span className="picker-top-note">{t('picker.privacyNote')}</span>
           </div>
         </header>
         <main className="legal-main">
           <InfoPage
             page={info}
             onBack={() => setInfo(null)}
-            backLabel="Retour à l’accueil"
+            backLabel={t('picker.backHome')}
             onOpenPage={setInfo}
-            reportSource="Choix du profil"
+            reportSource={t('picker.reportSource')}
           />
         </main>
         <SiteFooter onOpenInfo={setInfo} />
@@ -93,7 +107,8 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
               Mission <span>Demain</span>
             </span>
           </div>
-          <span className="picker-top-note">Tes réponses restent sur cet appareil</span>
+          <LanguageSelect lang={lang} onChange={onChangeLang} />
+          <span className="picker-top-note">{t('picker.privacyNote')}</span>
         </div>
       </header>
 
@@ -101,17 +116,15 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
         <div className="container">
           <div className="picker-card">
             <span className="eyebrow">
-              <Users size={14} /> Plusieurs personnes sur cet ordinateur ?
+              <Users size={14} /> {t('picker.eyebrow')}
             </span>
-            <h1>{hasProfiles ? 'Qui es-tu ?' : 'Bienvenue ! Comment tu t’appelles ?'}</h1>
+            <h1>{hasProfiles ? t('picker.titleExisting') : t('picker.titleNew')}</h1>
             <p className="picker-lead">
-              {hasProfiles
-                ? 'Choisis ton profil pour retrouver tes réponses, tes XP et tes lycées gardés. Chacun a son propre espace.'
-                : 'Crée ton profil avec ton prénom ou un surnom. Tu pourras en créer d’autres plus tard si vous êtes plusieurs à utiliser cet ordinateur.'}
+              {hasProfiles ? t('picker.leadExisting') : t('picker.leadNew')}
             </p>
 
             {hasProfiles && (
-              <ul className="picker-list" aria-label="Profils enregistrés">
+              <ul className="picker-list" aria-label={t('picker.listLabel')}>
                 {entries.map(({ profile, status }) => {
                   const confirming = confirmId === profile.id;
                   return (
@@ -134,7 +147,11 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                       </button>
 
                       {confirming ? (
-                        <span className="picker-confirm" role="group" aria-label={`Supprimer ${profile.name}`}>
+                        <span
+                          className="picker-confirm"
+                          role="group"
+                          aria-label={t('picker.deleteGroupLabel', { name: profile.name })}
+                        >
                           <button
                             type="button"
                             className="picker-confirm-yes"
@@ -143,14 +160,14 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                               onDelete(profile.id);
                             }}
                           >
-                            Effacer
+                            {t('picker.erase')}
                           </button>
                           <button
                             type="button"
                             className="picker-confirm-no"
                             onClick={() => setConfirmId(null)}
                           >
-                            Annuler
+                            {t('picker.cancel')}
                           </button>
                         </span>
                       ) : (
@@ -158,8 +175,8 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                           type="button"
                           className="picker-delete"
                           onClick={() => setConfirmId(profile.id)}
-                          aria-label={`Supprimer le profil de ${profile.name}`}
-                          title="Supprimer ce profil"
+                          aria-label={t('picker.deleteAria', { name: profile.name })}
+                          title={t('picker.deleteTitle')}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -174,11 +191,11 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
               <label className="picker-form-title" htmlFor="picker-name">
                 {hasProfiles ? (
                   <>
-                    <UserPlus size={16} /> Créer un nouveau profil
+                    <UserPlus size={16} /> {t('picker.newProfile')}
                   </>
                 ) : (
                   <>
-                    <UserPlus size={16} /> Ton prénom ou un surnom
+                    <UserPlus size={16} /> {t('picker.nameLabel')}
                   </>
                 )}
               </label>
@@ -189,7 +206,7 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                   type="text"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder="Ex : Léa, Tom, Moi…"
+                  placeholder={t('picker.namePlaceholder')}
                   maxLength={MAX_PROFILE_NAME}
                   autoComplete="off"
                   autoFocus={!hasProfiles}
@@ -197,7 +214,7 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                   aria-invalid={taken}
                 />
                 <button className="btn btn-primary" type="submit" disabled={!clean || taken}>
-                  {hasProfiles ? 'Créer et entrer' : 'Entrer'}
+                  {hasProfiles ? t('picker.submitCreate') : t('picker.submitEnter')}
                   <ArrowRight size={17} />
                 </button>
               </div>
@@ -206,9 +223,7 @@ export default function ProfilePicker({ profiles, onSelect, onCreate, onDelete }
                 className={`picker-hint ${taken ? 'error' : ''}`}
                 aria-live="polite"
               >
-                {taken
-                  ? 'Ce nom est déjà utilisé. Choisis-en un autre, par exemple en ajoutant un chiffre.'
-                  : 'Pas de compte, pas de mot de passe : tout reste dans ce navigateur.'}
+                {taken ? t('picker.takenHint') : t('picker.hint')}
               </p>
             </form>
           </div>
