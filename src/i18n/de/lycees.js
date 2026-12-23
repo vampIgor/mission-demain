@@ -19,6 +19,23 @@ export default {
   },
   statutPublic: 'Öffentlich',
   statutPrive: 'Privat',
+  natures: {
+    lyceeGeneral: 'Allgemeinbildendes Gymnasium',
+    lyceeTechno: 'Technologisches Gymnasium',
+    lyceeGeneralTechno: 'Allgemeinbildendes und technologisches Gymnasium',
+    lyceePolyvalent: 'Polyvalentes Gymnasium',
+    lyceePro: 'Berufsbildendes Gymnasium',
+    lyceeAgricole: 'Landwirtschaftliches Gymnasium mit allgemeinbildendem, technologischem und berufsbildendem Zweig',
+    lyceeClimatique: 'Klimatisches Gymnasium',
+    lyceeExperimental: 'Experimentelles Gymnasium',
+    sectionPro: 'Berufsbildende Sektion',
+    sectionGeneralTechno: 'Allgemeinbildende und technologische Sektion',
+    ecoleStsCpge: 'Schule nur mit STS- und/oder CPGE-Klassen',
+    college: 'Sekundarstufe I (Collège)',
+    ecoleProSpecialisee: 'Spezialisierte Berufsschule',
+    ecoleSecondaireSpecialisee: 'Spezialisierte Sekundarschule (2. Zyklus)',
+    cetad: 'CETAD (TOM)',
+  },
   distance: {
     meters: '{value} m',
     km: '{value} km',
@@ -88,7 +105,7 @@ export default {
       ' des Gymnasiums oder geh zu seinem Tag der offenen Tür. Auch die Schulbezirksgrenzen deiner Académie können einschränken, welche Gymnasien du wählen kannst.',
     officialStrong: 'Offizielle Links:',
     official:
-      'die Website des Gymnasiums und das Onisep-Profil stammen aus dem Verzeichnis des Staates. Manche Profile sind nicht aktuell: Wenn ein Link nicht öffnet, suche das Gymnasium mit einer Suchmaschine nach seinem Namen.',
+      'die Website des Gymnasiums und das Onisep-Profil stammen aus dem Verzeichnis des Staates. Das Onisep-Profil ist auf Französisch. Manche Profile sind nicht aktuell: Wenn ein Link nicht öffnet, suche das Gymnasium mit einer Suchmaschine nach seinem Namen.',
     data: 'Daten: Annuaire de l’éducation (französisches Bildungsministerium), Open Licence. Adressen: Base Adresse Nationale.',
   },
   compare: {
@@ -127,7 +144,7 @@ export default {
     yesCantine: 'Ja, Mensa',
     onisepLink: 'Onisep-Profil ansehen',
     noteStrong: 'Spezialfächer und Tage der offenen Tür:',
-    note: 'das Annuaire de l’éducation gibt diese Informationen nicht. Öffne das Onisep-Profil des Gymnasiums oder seine Website, um sie zu erfahren. Die Daten stammen aus deiner gespeicherten Liste: Es wird nichts erneut im Internet abgefragt.',
+    note: 'das Annuaire de l’éducation gibt diese Informationen nicht. Öffne das Onisep-Profil des Gymnasiums oder seine Website, um sie zu erfahren. Die Daten stammen aus deiner gespeicherten Liste: Es wird nichts erneut im Internet abgefragt. Das Onisep-Profil ist auf Französisch.',
     close: 'Schließen',
   },
   carnet: {

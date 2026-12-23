@@ -77,8 +77,8 @@ Tout tient dans le navigateur : **pas de compte, pas de serveur, pas de mot de p
 
 - Langues proposées : français (par défaut), anglais, espagnol, italien, portugais et allemand.
 - Le sélecteur est dans l’en-tête de l’application et sur l’écran de choix des profils. Chaque profil garde sa langue ; un nouveau profil reprend la langue choisie sur l’appareil.
-- Traduits : l’interface (menus, boutons, messages, formulaires), le test, les jeux et les résumés.
-- Encore en français : les données des lycées (et les propos cités des témoignages). Un bandeau le rappelle quand la langue n’est pas le français.
+- Traduits : l’interface (menus, boutons, messages, formulaires), le test, les jeux, les résumés, les fiches métiers, les filières, les pages Crédits et Données personnelles et le type d’établissement des lycées (`libelle_nature`).
+- Encore en français : les données des lycées (noms, adresses, fiches Onisep) et les propos cités des témoignages. Un bandeau le rappelle quand la langue n’est pas le français ; une note le précise pour les liens Onisep et dans les fiches métiers.
 - Les dates et les nombres s’affichent au format de la langue choisie.
 
 </details>

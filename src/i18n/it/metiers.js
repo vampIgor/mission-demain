@@ -63,6 +63,8 @@ export default {
       'Ordine di grandezza: dipende dalla regione, dall’azienda e dall’esperienza.',
     testimonial: 'Testimonianza',
     testimonialNote: 'Esempio realistico scritto per il sito.',
+    testimonialLang: 'Testimonianza in francese.',
+    linksNote: 'Le schede Onisep sono in francese.',
     liked: 'Nei miei preferiti',
     addFav: 'Aggiungi ai miei preferiti +{xp} XP',
     close: 'Chiudi',

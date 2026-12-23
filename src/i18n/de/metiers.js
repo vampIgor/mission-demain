@@ -63,6 +63,8 @@ export default {
       'Richtwert: Es hängt von Region, Unternehmen und Erfahrung ab.',
     testimonial: 'Erfahrungsbericht',
     testimonialNote: 'Realistisches Beispiel, für die Website geschrieben.',
+    testimonialLang: 'Erfahrungsbericht auf Französisch.',
+    linksNote: 'Die Onisep-Profile sind auf Französisch.',
     liked: 'In meinen Favoriten',
     addFav: 'Zu meinen Favoriten hinzufügen +{xp} XP',
     close: 'Schließen',

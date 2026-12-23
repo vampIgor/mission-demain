@@ -174,6 +174,39 @@ function triState(value) {
   return null;
 }
 
+// Types d’établissement de l’Annuaire de l’éducation : ils arrivent en majuscules,
+// sans accents ni apostrophes. On les associe à une clé de traduction.
+const NATURES_LYCEES = {
+  'LYCEE D ENSEIGNEMENT GENERAL': 'lyceeGeneral',
+  'LYCEE D ENSEIGNEMENT TECHNOLOGIQUE': 'lyceeTechno',
+  'LYCEE ENSEIGNT GENERAL ET TECHNOLOGIQUE': 'lyceeGeneralTechno',
+  'LYCEE POLYVALENT': 'lyceePolyvalent',
+  'LYCEE PROFESSIONNEL': 'lyceePro',
+  'LYCEE ENS GENERAL TECHNO PROF AGRICOLE': 'lyceeAgricole',
+  'LYCEE CLIMATIQUE': 'lyceeClimatique',
+  'LYCEE EXPERIMENTAL': 'lyceeExperimental',
+  'SECTION D ENSEIGNEMENT PROFESSIONNEL': 'sectionPro',
+  'SECTION ENSEIGT GENERAL ET TECHNOLOGIQUE': 'sectionGeneralTechno',
+  'ECOLES COMPOSEES UNIQT DE STS ET OU CPGE': 'ecoleStsCpge',
+  'COLLEGE': 'college',
+  'ECOLE PROFESSIONNELLE SPECIALISEE': 'ecoleProSpecialisee',
+  'ECOLE SECONDAIRE SPECIALISEE (2 D CYCLE)': 'ecoleSecondaireSpecialisee',
+  'CETAD (TOM)': 'cetad',
+};
+
+// Traduit le type d’établissement ; un libellé inconnu reste tel quel.
+export function localiserNatureLycee(libelle, t) {
+  const raw = String(libelle || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+  const key = NATURES_LYCEES[raw];
+  return key ? t(`lycees.natures.${key}`) : libelle || '';
+}
+
 // Version allégée d'un lycée, gardée sur l'appareil pour la page « Mes résultats ».
 export function compactLycee(lycee) {
   return {

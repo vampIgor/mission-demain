@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Idioma del sitio',
   contentNotice:
-    'Algunos contenidos detallados (los institutos) siguen en francés por ahora.',
+    'Algunos contenidos detallados (los institutos y las páginas Onisep) siguen en francés por ahora.',
   brandHome: 'Mission Demain, volver al inicio',
   nav: {
     home: 'Inicio',

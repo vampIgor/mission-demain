@@ -18,7 +18,13 @@ import {
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
-import { fetchLyceesNear, geocodeAddress, hasVoie, lyceeVoies } from '../lib/lycees.js';
+import {
+  fetchLyceesNear,
+  geocodeAddress,
+  hasVoie,
+  localiserNatureLycee,
+  lyceeVoies,
+} from '../lib/lycees.js';
 import { LYCEE_RADIUS_OPTIONS as RADIUS_OPTIONS, loadLyceesPrefs, saveLyceesPrefs } from '../lib/profiles.js';
 import { useI18n } from '../lib/i18n.jsx';
 
@@ -90,7 +96,7 @@ function LyceeCard({ lycee, recommendedVoie, saved, onToggleSave, onOpenOnisep }
         </div>
 
         <h3>{lycee.nom_etablissement}</h3>
-        <p className="lycee-nature">{lycee.libelle_nature}</p>
+        <p className="lycee-nature">{localiserNatureLycee(lycee.libelle_nature, t)}</p>
         <p className="lycee-address">
           <MapPin size={15} />
           {address || lycee.nom_commune}

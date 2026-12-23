@@ -3,11 +3,11 @@ import { Banknote, BriefcaseBusiness, ExternalLink, Heart, Quote, Route, X } fro
 import { metierById, metierLinks } from '../data/metiers.js';
 import { MEDIAS_METIERS, metierPhotoUrl } from '../data/metiers-medias.js';
 import { XP } from '../lib/game.js';
-import { useT } from '../lib/i18n.jsx';
+import { useI18n } from '../lib/i18n.jsx';
 import { localiserMetier } from '../lib/localiser.js';
 
 export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
-  const t = useT();
+  const { t, lang } = useI18n();
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -114,7 +114,10 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
               <p>«&nbsp;{temoignage.texte}&nbsp;»</p>
               <footer>{temoignage.auteur}</footer>
             </blockquote>
-            <small>{t('metiers.fiche.testimonialNote')}</small>
+            <small>
+              {t('metiers.fiche.testimonialNote')}
+              {lang !== 'fr' && <> {t('metiers.fiche.testimonialLang')}</>}
+            </small>
           </div>
         )}
 
@@ -126,6 +129,10 @@ export default function FicheMetier({ job, match, liked, onToggle, onClose }) {
             </a>
           ))}
         </div>
+
+        {lang !== 'fr' && links.length > 0 && (
+          <p className="fiche-links-note">{t('metiers.fiche.linksNote')}</p>
+        )}
 
         <div className="fiche-actions">
           <button

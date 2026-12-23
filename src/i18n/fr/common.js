@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Langue du site',
   contentNotice:
-    'Certains contenus détaillés (les lycées) restent en français pour l’instant.',
+    'Certains contenus détaillés (les lycées et les pages Onisep) restent en français pour l’instant.',
   brandHome: 'Mission Demain, retour à l’accueil',
   nav: {
     home: 'Accueil',

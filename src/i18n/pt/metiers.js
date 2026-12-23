@@ -63,6 +63,8 @@ export default {
       'Valor aproximado: depende da região, da empresa e da experiência.',
     testimonial: 'Testemunho',
     testimonialNote: 'Exemplo realista escrito para o site.',
+    testimonialLang: 'Testemunho em francês.',
+    linksNote: 'As fichas Onisep estão em francês.',
     liked: 'Nos meus favoritos',
     addFav: 'Adicionar aos meus favoritos +{xp} XP',
     close: 'Fechar',
