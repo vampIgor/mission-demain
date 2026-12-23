@@ -1,7 +1,7 @@
 export default {
   langLabel: 'Sprache der Website',
   contentNotice:
-    'Einige ausführliche Inhalte (die Gymnasien) gibt es vorerst nur auf Französisch.',
+    'Einige ausführliche Inhalte (die Gymnasien und die Onisep-Seiten) gibt es vorerst nur auf Französisch.',
   brandHome: 'Mission Demain, zurück zur Startseite',
   nav: {
     home: 'Start',

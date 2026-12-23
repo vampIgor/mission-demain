@@ -19,6 +19,23 @@ export default {
   },
   statutPublic: 'Público',
   statutPrive: 'Privado',
+  natures: {
+    lyceeGeneral: 'Liceu geral',
+    lyceeTechno: 'Liceu tecnológico',
+    lyceeGeneralTechno: 'Liceu geral e tecnológico',
+    lyceePolyvalent: 'Liceu polivalente',
+    lyceePro: 'Liceu profissional',
+    lyceeAgricole: 'Liceu agrícola de ensino geral, tecnológico e profissional',
+    lyceeClimatique: 'Liceu climático',
+    lyceeExperimental: 'Liceu experimental',
+    sectionPro: 'Secção de ensino profissional',
+    sectionGeneralTechno: 'Secção de ensino geral e tecnológico',
+    ecoleStsCpge: 'Escola composta apenas por turmas de STS e/ou CPGE',
+    college: 'Escola básica',
+    ecoleProSpecialisee: 'Escola profissional especializada',
+    ecoleSecondaireSpecialisee: 'Escola secundária especializada (2.º ciclo)',
+    cetad: 'CETAD (TOM)',
+  },
   distance: {
     meters: '{value} m',
     km: '{value} km',
@@ -88,7 +105,7 @@ export default {
       ' do liceu ou vai aos dias abertos. O mapa escolar da tua academia também pode limitar os liceus que podes escolher.',
     officialStrong: 'Links oficiais:',
     official:
-      'o site do liceu e a ficha Onisep vêm do diretório do Estado. Algumas fichas não estão atualizadas: se um link não abrir, procura o liceu pelo nome num motor de pesquisa.',
+      'o site do liceu e a ficha Onisep vêm do diretório do Estado. A ficha Onisep está em francês. Algumas fichas não estão atualizadas: se um link não abrir, procura o liceu pelo nome num motor de pesquisa.',
     data: 'Dados: Annuaire de l’éducation (Ministério da Educação nacional francês), licença aberta. Moradas: Base Adresse Nationale.',
   },
   compare: {
@@ -127,7 +144,7 @@ export default {
     yesCantine: 'Sim, cantina',
     onisepLink: 'Ver a ficha Onisep',
     noteStrong: 'Especialidades e dias abertos:',
-    note: 'a Annuaire de l’éducation não dá estas informações. Abre a ficha Onisep do liceu ou o seu site para as conheceres. Os dados vêm da tua lista guardada: não é pedido nada novamente na Internet.',
+    note: 'a Annuaire de l’éducation não dá estas informações. Abre a ficha Onisep do liceu ou o seu site para as conheceres. Os dados vêm da tua lista guardada: não é pedido nada novamente na Internet. A ficha Onisep está em francês.',
     close: 'Fechar',
   },
   carnet: {

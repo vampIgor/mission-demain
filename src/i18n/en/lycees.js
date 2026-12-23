@@ -19,6 +19,23 @@ export default {
   },
   statutPublic: 'Public',
   statutPrive: 'Private',
+  natures: {
+    lyceeGeneral: 'General lycée',
+    lyceeTechno: 'Technological lycée',
+    lyceeGeneralTechno: 'General and technological lycée',
+    lyceePolyvalent: 'Comprehensive lycée',
+    lyceePro: 'Vocational lycée',
+    lyceeAgricole: 'General, technological and vocational agricultural lycée',
+    lyceeClimatique: 'Climatic lycée',
+    lyceeExperimental: 'Experimental lycée',
+    sectionPro: 'Vocational education section',
+    sectionGeneralTechno: 'General and technological education section',
+    ecoleStsCpge: 'School with STS and/or CPGE classes only',
+    college: 'Lower secondary school',
+    ecoleProSpecialisee: 'Specialised vocational school',
+    ecoleSecondaireSpecialisee: 'Specialised secondary school (2nd cycle)',
+    cetad: 'CETAD (TOM)',
+  },
   distance: {
     meters: '{value} m',
     km: '{value} km',
@@ -88,7 +105,7 @@ export default {
       ' for the school or go to its open days. The school map of your académie can also limit which schools you can choose.',
     officialStrong: 'Official links:',
     official:
-      'the school website and the Onisep sheet come from the state directory. Some sheets are out of date: if a link doesn’t open, search for the school by name in a search engine.',
+      'the school website and the Onisep sheet come from the state directory. The Onisep sheet is in French. Some sheets are out of date: if a link doesn’t open, search for the school by name in a search engine.',
     data: 'Data: Annuaire de l’éducation (French Ministry of Education), open licence. Addresses: Base Adresse Nationale.',
   },
   compare: {
@@ -127,7 +144,7 @@ export default {
     yesCantine: 'Yes, canteen',
     onisepLink: 'See the Onisep sheet',
     noteStrong: 'Specialities and open days:',
-    note: 'the Annuaire de l’éducation doesn’t give this information. Open the school’s Onisep sheet or website to find out. The data comes from your saved list: nothing is fetched from the internet again.',
+    note: 'the Annuaire de l’éducation doesn’t give this information. Open the school’s Onisep sheet or website to find out. The data comes from your saved list: nothing is fetched from the internet again. The Onisep sheet is in French.',
     close: 'Close',
   },
   carnet: {

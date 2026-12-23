@@ -63,6 +63,8 @@ export default {
       'Ordre de grandeur : ça dépend de la région, de l’entreprise et de l’expérience.',
     testimonial: 'Témoignage',
     testimonialNote: 'Exemple réaliste rédigé pour le site.',
+    testimonialLang: 'Témoignage en français.',
+    linksNote: 'Les fiches Onisep sont en français.',
     liked: 'Dans mes favoris',
     addFav: 'Ajouter à mes favoris +{xp} XP',
     close: 'Fermer',

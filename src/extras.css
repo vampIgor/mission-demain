@@ -416,6 +416,12 @@
   margin-top: 16px;
 }
 
+.fiche-links-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
 .fiche-actions {
   display: flex;
   flex-wrap: wrap;

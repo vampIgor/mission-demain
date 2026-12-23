@@ -63,6 +63,8 @@ export default {
       'Rough estimate: it depends on the region, the company and experience.',
     testimonial: 'Testimonial',
     testimonialNote: 'Realistic example written for the site.',
+    testimonialLang: 'Testimonial in French.',
+    linksNote: 'Onisep sheets are in French.',
     liked: 'In my favourites',
     addFav: 'Add to my favourites +{xp} XP',
     close: 'Close',

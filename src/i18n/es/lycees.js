@@ -19,6 +19,23 @@ export default {
   },
   statutPublic: 'Público',
   statutPrive: 'Privado',
+  natures: {
+    lyceeGeneral: 'Instituto general',
+    lyceeTechno: 'Instituto tecnológico',
+    lyceeGeneralTechno: 'Instituto general y tecnológico',
+    lyceePolyvalent: 'Instituto polivalente',
+    lyceePro: 'Instituto profesional',
+    lyceeAgricole: 'Instituto agrícola de enseñanza general, tecnológica y profesional',
+    lyceeClimatique: 'Instituto climático',
+    lyceeExperimental: 'Instituto experimental',
+    sectionPro: 'Sección de enseñanza profesional',
+    sectionGeneralTechno: 'Sección de enseñanza general y tecnológica',
+    ecoleStsCpge: 'Escuela compuesta solo por clases de STS y/o CPGE',
+    college: 'Colegio de secundaria',
+    ecoleProSpecialisee: 'Escuela profesional especializada',
+    ecoleSecondaireSpecialisee: 'Escuela secundaria especializada (2.º ciclo)',
+    cetad: 'CETAD (TOM)',
+  },
   distance: {
     meters: '{value} m',
     km: '{value} km',
@@ -88,7 +105,7 @@ export default {
       ' del instituto o ve a sus jornadas de puertas abiertas. El mapa escolar de tu academia francesa también puede limitar los institutos que puedes elegir.',
     officialStrong: 'Enlaces oficiales:',
     official:
-      'la web del instituto y la ficha Onisep vienen del directorio del Estado. Algunas fichas no están al día: si un enlace no se abre, busca el instituto por su nombre en un buscador.',
+      'la web del instituto y la ficha Onisep vienen del directorio del Estado. La ficha Onisep está en francés. Algunas fichas no están al día: si un enlace no se abre, busca el instituto por su nombre en un buscador.',
     data: 'Datos: Annuaire de l’éducation (Ministerio de Educación nacional de Francia), licencia abierta. Direcciones: Base Adresse Nationale.',
   },
   compare: {
@@ -127,7 +144,7 @@ export default {
     yesCantine: 'Sí, comedor',
     onisepLink: 'Ver la ficha Onisep',
     noteStrong: 'Especialidades y jornadas de puertas abiertas:',
-    note: 'el Annuaire de l’éducation no da esta información. Abre la ficha Onisep del instituto o su web para conocerlas. Los datos vienen de tu lista guardada: no se vuelve a pedir nada a Internet.',
+    note: 'el Annuaire de l’éducation no da esta información. Abre la ficha Onisep del instituto o su web para conocerlas. Los datos vienen de tu lista guardada: no se vuelve a pedir nada a Internet. La ficha Onisep está en francés.',
     close: 'Cerrar',
   },
   carnet: {

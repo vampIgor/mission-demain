@@ -63,6 +63,8 @@ export default {
       'Orden de magnitud: depende de la región, de la empresa y de la experiencia.',
     testimonial: 'Testimonio',
     testimonialNote: 'Ejemplo realista escrito para el sitio.',
+    testimonialLang: 'Testimonio en francés.',
+    linksNote: 'Las fichas Onisep están en francés.',
     liked: 'En mis favoritos',
     addFav: 'Añadir a mis favoritos +{xp} XP',
     close: 'Cerrar',

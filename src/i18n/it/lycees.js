@@ -19,6 +19,23 @@ export default {
   },
   statutPublic: 'Pubblico',
   statutPrive: 'Privato',
+  natures: {
+    lyceeGeneral: 'Liceo generale',
+    lyceeTechno: 'Liceo tecnologico',
+    lyceeGeneralTechno: 'Liceo generale e tecnologico',
+    lyceePolyvalent: 'Liceo polivalente',
+    lyceePro: 'Liceo professionale',
+    lyceeAgricole: 'Liceo agricolo di insegnamento generale, tecnologico e professionale',
+    lyceeClimatique: 'Liceo climatico',
+    lyceeExperimental: 'Liceo sperimentale',
+    sectionPro: 'Sezione di insegnamento professionale',
+    sectionGeneralTechno: 'Sezione di insegnamento generale e tecnologico',
+    ecoleStsCpge: 'Scuola composta solo da classi STS e/o CPGE',
+    college: 'Scuola media',
+    ecoleProSpecialisee: 'Scuola professionale specializzata',
+    ecoleSecondaireSpecialisee: 'Scuola secondaria specializzata (2º ciclo)',
+    cetad: 'CETAD (TOM)',
+  },
   distance: {
     meters: '{value} m',
     km: '{value} km',
@@ -88,7 +105,7 @@ export default {
       ' del liceo oppure vai alle sue giornate di scuola aperta. La mappa scolastica (carte scolaire) della tua académie può anche limitare i licei che puoi scegliere.',
     officialStrong: 'Link ufficiali:',
     official:
-      'il sito del liceo e la scheda Onisep vengono dall’annuario dello Stato. Alcune schede non sono aggiornate: se un link non si apre, cerca il liceo per nome su un motore di ricerca.',
+      'il sito del liceo e la scheda Onisep vengono dall’annuario dello Stato. La scheda Onisep è in francese. Alcune schede non sono aggiornate: se un link non si apre, cerca il liceo per nome su un motore di ricerca.',
     data: 'Dati: Annuaire de l’éducation (Ministero dell’Istruzione francese), licenza aperta. Indirizzi: Base Adresse Nationale.',
   },
   compare: {
@@ -127,7 +144,7 @@ export default {
     yesCantine: 'Sì, mensa',
     onisepLink: 'Vedi la scheda Onisep',
     noteStrong: 'Specialità e giornate di scuola aperta:',
-    note: 'l’Annuaire de l’éducation non dà queste informazioni. Apri la scheda Onisep del liceo o il suo sito per conoscerle. I dati vengono dalla tua lista salvata: non viene richiesto nulla su Internet.',
+    note: 'l’Annuaire de l’éducation non dà queste informazioni. Apri la scheda Onisep del liceo o il suo sito per conoscerle. I dati vengono dalla tua lista salvata: non viene richiesto nulla su Internet. La scheda Onisep è in francese.',
     close: 'Chiudi',
   },
   carnet: {
